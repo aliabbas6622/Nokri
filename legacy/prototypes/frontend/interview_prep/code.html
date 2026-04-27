@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,700;0,800;1,400;1,800&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "surface-container-high": "#ebe7e6",
+                "secondary-fixed": "#e7e2d8",
+                "surface": "#ffffff",
+                "tertiary-fixed-dim": "#cac5c8",
+                "surface-container-lowest": "#ffffff",
+                "background": "#fdf8f7",
+                "on-primary": "#ffffff",
+                "surface-dim": "#ddd9d8",
+                "surface-bright": "#fdf8f7",
+                "on-secondary-container": "#65625a",
+                "surface-container-low": "#f7f3f1",
+                "error": "#ba1a1a",
+                "primary-fixed": "#e6e2dc",
+                "status-success": "#4ade80",
+                "primary-container": "#1d1b18",
+                "inverse-primary": "#cac6c1",
+                "inverse-surface": "#313030",
+                "text-on-dark": "#ffffff",
+                "outline-variant": "#cbc6bd",
+                "secondary-container": "#e4dfd5",
+                "on-tertiary-fixed-variant": "#494648",
+                "on-tertiary-container": "#878385",
+                "primary": "#000000",
+                "border-subtle": "#e8e6e0",
+                "secondary": "#615e56",
+                "inverse-on-surface": "#f4f0ef",
+                "on-primary-fixed": "#1d1b18",
+                "outline": "#7a776f",
+                "tertiary-fixed": "#e7e1e3",
+                "on-primary-container": "#86837f",
+                "surface-tint": "#605e5a",
+                "on-error-container": "#93000a",
+                "on-tertiary": "#ffffff",
+                "text-muted-dark": "rgba(255, 255, 255, 0.55)",
+                "on-background": "#1c1b1b",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed": "#1d1c16",
+                "on-secondary-fixed-variant": "#49473f",
+                "secondary-fixed-dim": "#cbc6bc",
+                "surface-variant": "#e6e2e0",
+                "on-secondary": "#ffffff",
+                "tag-bg": "#f0ede6",
+                "surface-container-highest": "#e6e2e0",
+                "on-primary-fixed-variant": "#484743",
+                "bg-base": "#fafaf8",
+                "on-surface": "#1c1b1b",
+                "on-tertiary-fixed": "#1d1b1d",
+                "tertiary": "#000000",
+                "on-error": "#ffffff",
+                "primary-fixed-dim": "#cac6c1",
+                "tertiary-container": "#1d1b1d",
+                "surface-container": "#f1edec",
+                "on-surface-variant": "#494740"
+            },
+            fontFamily: {
+                "h2": ["Newsreader"],
+                "body-sm": ["Work Sans"],
+                "h1": ["Newsreader"],
+                "body-md": ["Work Sans"],
+                "label-caps": ["Work Sans"],
+                "body-lg": ["Work Sans"],
+                "h3": ["Work Sans"]
+            }
+        }
+    }
+}
+</script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body { background-color: #fafaf8; }
+    .star-card { transition: all 0.2s ease; }
+    .star-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+    .story-expand { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .story-expand.expanded { max-height: 500px; }
+    .tag { transition: all 0.15s ease; }
+    .tag:hover { background: #ebe7e6; }
+    .question-pill { transition: all 0.15s ease; }
+    .question-pill:hover { background: #e6e2e0; }
+    .practice-card { transition: all 0.2s ease; }
+    .practice-card:hover { border-color: #1a1916; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-on-background">
+<!-- TopAppBar -->
+<header class="bg-[#fafaf8] flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 border-b border-[#e8e6e0]">
+    <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined cursor-pointer text-primary">menu</span>
+        <span class="font-serif text-xl font-black text-[#1a1916]">Nokri</span>
+    </div>
+    <div class="flex items-center gap-3">
+        <button class="p-2 rounded-lg hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-secondary">notifications</span>
+        </button>
+        <div class="w-8 h-8 rounded-full overflow-hidden border border-border-subtle">
+            <img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCghX-FfAnqxOx2V21TsfOm53iUggv5irLo63D-X9qG32Ahhjmb6fEICUyhByLpWQcN6Z3XuDmg854clpMkADhYjaQ54Baz7B08iAfAdjAIbwuEh0zyLI4GUi_tTAx1QNx4tGsLelJMSDwDJPkRaJKe0As95CoMaKbqRWmkO6B0Zscc8ZMK5ez4HHwntuh5UjsUuocembHrHdmzTsnXQkq-S522G0xAQWPdrTRhRPRVtP79qFuJ_BUbuE4E6x8wcxgKwQ0TkQIp"/>
+        </div>
+    </div>
+</header>
+
+<main class="flex-1 max-w-[960px] mx-auto w-full px-6 py-8 pb-32">
+    <!-- Page Header -->
+    <section class="mb-8">
+        <div class="flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 rounded-full bg-status-success"></span>
+            <span class="font-label-caps text-[10px] uppercase tracking-wider text-secondary">Interview Prep Active</span>
+        </div>
+        <h1 class="font-h1 text-h2 mb-2">Interview Prep</h1>
+        <p class="font-body-lg text-secondary">Master your STAR stories and practice for every question.</p>
+    </section>
+
+    <!-- Master STAR Stories -->
+    <section class="mb-10">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="font-h3 text-h3 mb-1">Your STAR Stories</h2>
+                <p class="font-body-sm text-secondary">5 master stories ready to deploy</p>
+            </div>
+            <button class="bg-primary text-white px-4 py-2 rounded-lg font-label-caps text-[10px] uppercase tracking-wider flex items-center gap-2 hover:opacity-85 transition-opacity">
+                <span class="material-symbols-outlined text-[16px]">add</span>
+                Add Story
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3">
+            <!-- Story Card 1 -->
+            <div class="star-card bg-white border border-border-subtle rounded-xl overflow-hidden">
+                <div class="p-5 cursor-pointer" onclick="toggleStory(this)">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2 py-0.5 bg-tag-bg rounded text-[10px] font-label-caps uppercase">Leadership</span>
+                                <span class="px-2 py-0.5 bg-secondary-fixed rounded text-[10px] font-label-caps uppercase">Used twice</span>
+                            </div>
+                            <h3 class="font-h3 text-body-md mb-1">Led cross-functional team through API migration</h3>
+                            <p class="font-body-sm text-secondary line-clamp-2">Coordinated 4 engineering teams to migrate legacy REST APIs to GraphQL, reducing latency by 40%...</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="p-2 hover:bg-bg-base rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-[20px] text-secondary">edit</span>
+                            </button>
+                            <span class="material-symbols-outlined text-secondary story-chevron transition-transform">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-expand border-t border-border-subtle bg-bg-base">
+                    <div class="p-5 grid grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Situation</h4>
+                            <p class="font-body-sm text-[13px]">Our team was facing significant latency issues with the existing REST API architecture as user traffic increased 3x over 6 months.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Task</h4>
+                            <p class="font-body-sm text-[13px]">As tech lead, I was tasked with architecting and executing a migration strategy without disrupting existing customers.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Action</h4>
+                            <p class="font-body-sm text-[13px]">Coordinated 4 engineering teams, implemented feature flags for gradual rollout, and ran parallel systems for 3 months during transition.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Result</h4>
+                            <p class="font-body-sm text-[13px]">40% latency reduction, 99.99% uptime during migration, and adopted as the standard pattern across the organization.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Card 2 -->
+            <div class="star-card bg-white border border-border-subtle rounded-xl overflow-hidden">
+                <div class="p-5 cursor-pointer" onclick="toggleStory(this)">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2 py-0.5 bg-tag-bg rounded text-[10px] font-label-caps uppercase">Conflict</span>
+                                <span class="px-2 py-0.5 bg-secondary-fixed rounded text-[10px] font-label-caps uppercase">Used once</span>
+                            </div>
+                            <h3 class="font-h3 text-body-md mb-1">Resolved design-system vs velocity conflict</h3>
+                            <p class="font-body-sm text-secondary line-clamp-2">Navigated a heated disagreement between platform teams wanting strict design system adherence and product teams...</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="p-2 hover:bg-bg-base rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-[20px] text-secondary">edit</span>
+                            </button>
+                            <span class="material-symbols-outlined text-secondary story-chevron transition-transform">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-expand border-t border-border-subtle bg-bg-base">
+                    <div class="p-5 grid grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Situation</h4>
+                            <p class="font-body-sm text-[13px]">Platform teams enforced strict design system rules while product teams needed rapid iteration on customer features.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Task</h4>
+                            <p class="font-body-sm text-[13px]">Find a resolution that maintained engineering velocity while preserving design consistency.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Action</h4>
+                            <p class="font-body-sm text-[13px]">Proposed a tiered component library with "stable" and "experimental" tiers, creating clear upgrade paths.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Result</h4>
+                            <p class="font-body-sm text-[13px]">Reduced design-related bugs by 60%, improved platform NPS from 23 to 47, became company standard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Card 3 -->
+            <div class="star-card bg-white border border-border-subtle rounded-xl overflow-hidden">
+                <div class="p-5 cursor-pointer" onclick="toggleStory(this)">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2 py-0.5 bg-tag-bg rounded text-[10px] font-label-caps uppercase">Technical</span>
+                                <span class="px-2 py-0.5 bg-secondary-fixed rounded text-[10px] font-label-caps uppercase">New</span>
+                            </div>
+                            <h3 class="font-h3 text-body-md mb-1">Scaled infrastructure from 10k to 1M users</h3>
+                            <p class="font-body-sm text-secondary line-clamp-2">Architected a complete infrastructure overhaul to handle 100x traffic growth during a viral product moment...</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="p-2 hover:bg-bg-base rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-[20px] text-secondary">edit</span>
+                            </button>
+                            <span class="material-symbols-outlined text-secondary story-chevron transition-transform">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-expand border-t border-border-subtle bg-bg-base">
+                    <div class="p-5 grid grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Situation</h4>
+                            <p class="font-body-sm text-[13px]">Our product hit the front page of HN and traffic spiked 100x in 48 hours, causing complete service outage.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Task</h4>
+                            <p class="font-body-sm text-[13px]">Restructure the entire backend to handle massive scale while maintaining cost efficiency.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Action</h4>
+                            <p class="font-body-sm text-[13px]">Implemented aggressive caching, database read replicas, CDN for static assets, and auto-scaling policies.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Result</h4>
+                            <p class="font-body-sm text-[13px]">100x scale achieved, infrastructure costs only increased 3x, system remained stable through subsequent spikes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Card 4 -->
+            <div class="star-card bg-white border border-border-subtle rounded-xl overflow-hidden">
+                <div class="p-5 cursor-pointer" onclick="toggleStory(this)">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2 py-0.5 bg-tag-bg rounded text-[10px] font-label-caps uppercase">Mentorship</span>
+                                <span class="px-2 py-0.5 bg-secondary-fixed rounded text-[10px] font-label-caps uppercase">Used once</span>
+                            </div>
+                            <h3 class="font-h3 text-body-md mb-1">Grew junior engineer to senior in 18 months</h3>
+                            <p class="font-body-sm text-secondary line-clamp-2">Mentored a new grad through systematic skill development, code reviews, and increasing responsibility...</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="p-2 hover:bg-bg-base rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-[20px] text-secondary">edit</span>
+                            </button>
+                            <span class="material-symbols-outlined text-secondary story-chevron transition-transform">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-expand border-t border-border-subtle bg-bg-base">
+                    <div class="p-5 grid grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Situation</h4>
+                            <p class="font-body-sm text-[13px]">A new grad joined our team struggling with code reviews and系统工程 design.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Task</h4>
+                            <p class="font-body-sm text-[13px]">Create a structured growth plan to accelerate their path to senior-level contributions.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Action</h4>
+                            <p class="font-body-sm text-[13px]">Weekly 1:1 mentoring, pairing on complex projects, gradual ownership of critical systems.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Result</h4>
+                            <p class="font-body-sm text-[13px]">Promoted to senior in 18 months (typically takes 3+ years), now mentors others themselves.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Card 5 -->
+            <div class="star-card bg-white border border-border-subtle rounded-xl overflow-hidden">
+                <div class="p-5 cursor-pointer" onclick="toggleStory(this)">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="px-2 py-0.5 bg-tag-bg rounded text-[10px] font-label-caps uppercase">Failure</span>
+                                <span class="px-2 py-0.5 bg-error-container rounded text-[10px] font-label-caps uppercase">Not used</span>
+                            </div>
+                            <h3 class="font-h3 text-body-md mb-1">Post-mortem on data migration failure</h3>
+                            <p class="font-body-sm text-secondary line-clamp-2">Learned critical lessons from a failed database migration that caused 4 hours of downtime...</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="p-2 hover:bg-bg-base rounded-lg transition-colors">
+                                <span class="material-symbols-outlined text-[20px] text-secondary">edit</span>
+                            </button>
+                            <span class="material-symbols-outlined text-secondary story-chevron transition-transform">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-expand border-t border-border-subtle bg-bg-base">
+                    <div class="p-5 grid grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Situation</h4>
+                            <p class="font-body-sm text-[13px]">A routine schema migration was deployed without adequate testing, causing cascading failures in production.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Task</h4>
+                            <p class="font-body-sm text-[13px]">Lead incident response and then implement systemic changes to prevent recurrence.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Action</h4>
+                            <p class="font-body-sm text-[13px]">Established mandatory staging validation, blue-green deployment, and automated rollback procedures.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Result</h4>
+                            <p class="font-body-sm text-[13px]">Zero post-migration incidents in 2 years, process adopted org-wide as standard practice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Question Practice -->
+    <section>
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="font-h3 text-h3 mb-1">Practice Questions</h2>
+                <p class="font-body-sm text-secondary">Based on your target roles</p>
+            </div>
+            <div class="flex gap-2">
+                <button class="px-3 py-1.5 bg-primary text-white rounded-lg font-label-caps text-[10px] uppercase tracking-wider">All</button>
+                <button class="px-3 py-1.5 bg-surface border border-border-subtle rounded-lg font-label-caps text-[10px] uppercase tracking-wider text-secondary hover:bg-bg-base transition-colors">Leadership</button>
+                <button class="px-3 py-1.5 bg-surface border border-border-subtle rounded-lg font-label-caps text-[10px] uppercase tracking-wider text-secondary hover:bg-bg-base transition-colors">Technical</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3">
+            <!-- Question Card 1 -->
+            <div class="practice-card bg-white border border-border-subtle rounded-xl p-5">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-secondary">help</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-body-md mb-3">"Tell me about a time you had to influence a stakeholder who didn't share your vision. How did you build consensus?"</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag px-2 py-1 bg-tag-bg rounded text-[10px] font-label-caps uppercase cursor-pointer">Leadership</span>
+                            <span class="tag px-2 py-1 bg-secondary-fixed rounded text-[10px] font-label-caps uppercase cursor-pointer">Influence</span>
+                            <span class="tag px-2 py-1 bg-surface-container text-[10px] font-label-caps uppercase cursor-pointer text-secondary hover:bg-bg-base">→ Use story: Conflict</span>
+                        </div>
+                    </div>
+                    <button class="p-2 hover:bg-bg-base rounded-lg transition-colors flex-shrink-0">
+                        <span class="material-symbols-outlined text-secondary">bookmark_border</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Card 2 -->
+            <div class="practice-card bg-white border border-border-subtle rounded-xl p-5">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-secondary">psychology</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-body-md mb-3">"Describe a technical challenge you faced and how you solved it. What would you do differently?"</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag px-2 py-1 bg-tag-bg rounded text-[10px] font-label-caps uppercase cursor-pointer">Technical</span>
+                            <span class="tag px-2 py-1 bg-secondary-fixed rounded text-[10px] font-label-caps uppercase cursor-pointer">Problem Solving</span>
+                            <span class="tag px-2 py-1 bg-surface-container text-[10px] font-label-caps uppercase cursor-pointer text-secondary hover:bg-bg-base">→ Use story: API Migration</span>
+                        </div>
+                    </div>
+                    <button class="p-2 hover:bg-bg-base rounded-lg transition-colors flex-shrink-0">
+                        <span class="material-symbols-outlined text-secondary">bookmark_border</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Card 3 -->
+            <div class="practice-card bg-white border border-border-subtle rounded-xl p-5">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-secondary">group</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-body-md mb-3">"Tell me about a time you mentored someone. What was your approach and what were the outcomes?"</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag px-2 py-1 bg-tag-bg rounded text-[10px] font-label-caps uppercase cursor-pointer">Leadership</span>
+                            <span class="tag px-2 py-1 bg-secondary-fixed rounded text-[10px] font-label-caps uppercase cursor-pointer">Mentorship</span>
+                            <span class="tag px-2 py-1 bg-surface-container text-[10px] font-label-caps uppercase cursor-pointer text-secondary hover:bg-bg-base">→ Use story: Junior Engineer</span>
+                        </div>
+                    </div>
+                    <button class="p-2 hover:bg-bg-base rounded-lg transition-colors flex-shrink-0">
+                        <span class="material-symbols-outlined text-secondary">bookmark</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Card 4 -->
+            <div class="practice-card bg-white border border-border-subtle rounded-xl p-5">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-secondary">trending_up</span>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-body-md mb-3">"Describe a situation where you had to make a decision with incomplete information. How did you approach it?"</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag px-2 py-1 bg-tag-bg rounded text-[10px] font-label-caps uppercase cursor-pointer">Leadership</span>
+                            <span class="tag px-2 py-1 bg-secondary-fixed rounded text-[10px] font-label-caps uppercase cursor-pointer">Decision Making</span>
+                            <span class="tag px-2 py-1 bg-surface-container text-[10px] font-label-caps uppercase cursor-pointer text-secondary hover:bg-bg-base">→ Use story: Infrastructure</span>
+                        </div>
+                    </div>
+                    <button class="p-2 hover:bg-bg-base rounded-lg transition-colors flex-shrink-0">
+                        <span class="material-symbols-outlined text-secondary">bookmark_border</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full bg-[#fafaf8] flex justify-around items-center h-16 z-50 border-t border-border-subtle">
+    <div class="flex flex-col items-center gap-1 text-zinc-500">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Dash</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-zinc-500">
+        <span class="material-symbols-outlined">analytics</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Eval</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-zinc-500">
+        <span class="material-symbols-outlined">edit_note</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Lab</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-zinc-500">
+        <span class="material-symbols-outlined">assignment</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Track</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest">Prep</span>
+    </div>
+</nav>
+
+<script>
+function toggleStory(element) {
+    const card = element.closest('.star-card');
+    const expandDiv = card.querySelector('.story-expand');
+    const chevron = card.querySelector('.story-chevron');
+
+    if (expandDiv.classList.contains('expanded')) {
+        expandDiv.classList.remove('expanded');
+        chevron.style.transform = 'rotate(0deg)';
+    } else {
+        expandDiv.classList.add('expanded');
+        chevron.style.transform = 'rotate(180deg)';
+    }
+}
+</script>
+</body>
+</html>

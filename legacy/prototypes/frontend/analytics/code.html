@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,700;0,800;1,400;1,800&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "surface-container-high": "#ebe7e6",
+                "secondary-fixed": "#e7e2d8",
+                "surface": "#ffffff",
+                "tertiary-fixed-dim": "#cac5c8",
+                "surface-container-lowest": "#ffffff",
+                "background": "#fdf8f7",
+                "on-primary": "#ffffff",
+                "surface-dim": "#ddd9d8",
+                "surface-bright": "#fdf8f7",
+                "on-secondary-container": "#65625a",
+                "surface-container-low": "#f7f3f1",
+                "error": "#ba1a1a",
+                "primary-fixed": "#e6e2dc",
+                "status-success": "#4ade80",
+                "primary-container": "#1d1b18",
+                "inverse-primary": "#cac6c1",
+                "inverse-surface": "#313030",
+                "text-on-dark": "#ffffff",
+                "outline-variant": "#cbc6bd",
+                "secondary-container": "#e4dfd5",
+                "on-tertiary-fixed-variant": "#494648",
+                "on-tertiary-container": "#878385",
+                "primary": "#000000",
+                "border-subtle": "#e8e6e0",
+                "secondary": "#615e56",
+                "inverse-on-surface": "#f4f0ef",
+                "on-primary-fixed": "#1d1b18",
+                "outline": "#7a776f",
+                "tertiary-fixed": "#e7e1e3",
+                "on-primary-container": "#86837f",
+                "surface-tint": "#605e5a",
+                "on-error-container": "#93000a",
+                "on-tertiary": "#ffffff",
+                "text-muted-dark": "rgba(255, 255, 255, 0.55)",
+                "on-background": "#1c1b1b",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed": "#1d1c16",
+                "on-secondary-fixed-variant": "#49473f",
+                "secondary-fixed-dim": "#cbc6bc",
+                "surface-variant": "#e6e2e0",
+                "on-secondary": "#ffffff",
+                "tag-bg": "#f0ede6",
+                "surface-container-highest": "#e6e2e0",
+                "on-primary-fixed-variant": "#484743",
+                "bg-base": "#fafaf8",
+                "on-surface": "#1c1b1b",
+                "on-tertiary-fixed": "#1d1b1d",
+                "tertiary": "#000000",
+                "on-error": "#ffffff",
+                "primary-fixed-dim": "#cac6c1",
+                "tertiary-container": "#1d1b1d",
+                "surface-container": "#f1edec",
+                "on-surface-variant": "#494740"
+            },
+            fontFamily: {
+                "h2": ["Newsreader"],
+                "body-sm": ["Work Sans"],
+                "h1": ["Newsreader"],
+                "body-md": ["Work Sans"],
+                "label-caps": ["Work Sans"],
+                "body-lg": ["Work Sans"],
+                "h3": ["Work Sans"]
+            }
+        }
+    }
+}
+</script>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    body { background-color: #fafaf8; }
+    .bar-animate { animation: growBar 1s ease-out forwards; }
+    @keyframes growBar { from { height: 0; } }
+</style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-on-background">
+<!-- TopAppBar -->
+<header class="bg-[#fafaf8] flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 border-b border-[#e8e6e0]">
+    <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined cursor-pointer text-primary">menu</span>
+        <span class="font-serif text-xl font-black text-[#1a1916]">Nokri</span>
+    </div>
+    <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1 bg-surface-container px-3 py-1.5 rounded-lg">
+            <span class="material-symbols-outlined text-[18px] text-secondary">calendar_today</span>
+            <span class="font-body-sm text-[13px]">Last 30 days</span>
+            <span class="material-symbols-outlined text-[16px] text-secondary">expand_more</span>
+        </div>
+        <button class="p-2 rounded-lg hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-secondary">download</span>
+        </button>
+    </div>
+</header>
+
+<main class="flex-1 max-w-[960px] mx-auto w-full px-6 py-8 pb-32">
+    <!-- Page Header -->
+    <section class="mb-8">
+        <h1 class="font-h1 text-h2 mb-2">Analytics</h1>
+        <p class="font-body-lg text-secondary">Track your job search performance and identify areas to improve.</p>
+    </section>
+
+    <!-- Key Metrics Grid -->
+    <section class="grid grid-cols-4 gap-px bg-border-subtle border border-border-subtle rounded-xl overflow-hidden mb-8">
+        <div class="bg-white p-5 text-center">
+            <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Total Applications</p>
+            <p class="font-h1 text-[36px] text-primary">47</p>
+            <p class="font-body-sm text-status-success mt-1">+12 this month</p>
+        </div>
+        <div class="bg-white p-5 text-center">
+            <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Response Rate</p>
+            <p class="font-h1 text-[36px] text-primary">34%</p>
+            <p class="font-body-sm text-secondary mt-1">16 responses</p>
+        </div>
+        <div class="bg-white p-5 text-center">
+            <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Interviews</p>
+            <p class="font-h1 text-[36px] text-primary">8</p>
+            <p class="font-body-sm text-status-success mt-1">+3 this month</p>
+        </div>
+        <div class="bg-white p-5 text-center">
+            <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Offers</p>
+            <p class="font-h1 text-[36px] text-primary">2</p>
+            <p class="font-body-sm text-secondary mt-1">1 pending</p>
+        </div>
+    </section>
+
+    <!-- Conversion Funnel -->
+    <section class="bg-white border border-border-subtle rounded-xl p-6 mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="font-h3 text-h3 mb-1">Conversion Funnel</h2>
+                <p class="font-body-sm text-secondary">Your pipeline from application to offer</p>
+            </div>
+            <span class="font-label-caps text-[10px] uppercase tracking-wider text-status-success">47% Interview Rate</span>
+        </div>
+        <div class="space-y-4">
+            <!-- Stage 1 -->
+            <div class="flex items-center gap-4">
+                <div class="w-28 text-right">
+                    <span class="font-h3 text-body-md">Applied</span>
+                </div>
+                <div class="flex-1 h-10 bg-secondary-fixed rounded-lg overflow-hidden relative">
+                    <div class="h-full bg-primary rounded-lg bar-animate" style="width: 100%"></div>
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-caps text-[11px] text-on-primary">47</span>
+                </div>
+            </div>
+            <!-- Stage 2 -->
+            <div class="flex items-center gap-4">
+                <div class="w-28 text-right">
+                    <span class="font-h3 text-body-md">Screening</span>
+                </div>
+                <div class="flex-1 h-10 bg-secondary-fixed rounded-lg overflow-hidden relative">
+                    <div class="h-full bg-primary rounded-lg bar-animate" style="width: 62%"></div>
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-caps text-[11px] text-on-primary">29</span>
+                </div>
+            </div>
+            <!-- Stage 3 -->
+            <div class="flex items-center gap-4">
+                <div class="w-28 text-right">
+                    <span class="font-h3 text-body-md">Technical</span>
+                </div>
+                <div class="flex-1 h-10 bg-secondary-fixed rounded-lg overflow-hidden relative">
+                    <div class="h-full bg-primary rounded-lg bar-animate" style="width: 38%"></div>
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-caps text-[11px] text-on-primary">18</span>
+                </div>
+            </div>
+            <!-- Stage 4 -->
+            <div class="flex items-center gap-4">
+                <div class="w-28 text-right">
+                    <span class="font-h3 text-body-md">Final</span>
+                </div>
+                <div class="flex-1 h-10 bg-secondary-fixed rounded-lg overflow-hidden relative">
+                    <div class="h-full bg-primary rounded-lg bar-animate" style="width: 17%"></div>
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-caps text-[11px] text-on-primary">8</span>
+                </div>
+            </div>
+            <!-- Stage 5 -->
+            <div class="flex items-center gap-4">
+                <div class="w-28 text-right">
+                    <span class="font-h3 text-body-md">Offer</span>
+                </div>
+                <div class="flex-1 h-10 bg-secondary-fixed rounded-lg overflow-hidden relative">
+                    <div class="h-full bg-status-success rounded-lg bar-animate" style="width: 4%"></div>
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label-caps text-[11px] text-status-success">2</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Column Layout -->
+    <div class="grid grid-cols-2 gap-6 mb-8">
+        <!-- Grade Distribution -->
+        <section class="bg-white border border-border-subtle rounded-xl p-6">
+            <h2 class="font-h3 text-h3 mb-6">Grade Distribution</h2>
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 bg-status-success/10 rounded flex items-center justify-center font-serif font-bold text-sm">A</span>
+                    <div class="flex-1 h-6 bg-surface-container rounded-full overflow-hidden">
+                        <div class="h-full bg-status-success rounded-full" style="width: 25%"></div>
+                    </div>
+                    <span class="font-label-caps text-[11px] text-secondary w-8">25%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 bg-primary/10 rounded flex items-center justify-center font-serif font-bold text-sm">B</span>
+                    <div class="flex-1 h-6 bg-surface-container rounded-full overflow-hidden">
+                        <div class="h-full bg-primary/60 rounded-full" style="width: 40%"></div>
+                    </div>
+                    <span class="font-label-caps text-[11px] text-secondary w-8">40%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 bg-secondary/20 rounded flex items-center justify-center font-serif font-bold text-sm">C</span>
+                    <div class="flex-1 h-6 bg-surface-container rounded-full overflow-hidden">
+                        <div class="h-full bg-secondary/60 rounded-full" style="width: 23%"></div>
+                    </div>
+                    <span class="font-label-caps text-[11px] text-secondary w-8">23%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 bg-error/10 rounded flex items-center justify-center font-serif font-bold text-sm">D</span>
+                    <div class="flex-1 h-6 bg-surface-container rounded-full overflow-hidden">
+                        <div class="h-full bg-error/60 rounded-full" style="width: 12%"></div>
+                    </div>
+                    <span class="font-label-caps text-[11px] text-secondary w-8">12%</span>
+                </div>
+            </div>
+            <p class="font-body-sm text-secondary text-[12px] mt-4">You're targeting high-quality roles. 65% are A or B grade.</p>
+        </section>
+
+        <!-- Application Velocity -->
+        <section class="bg-white border border-border-subtle rounded-xl p-6">
+            <h2 class="font-h3 text-h3 mb-6">Weekly Velocity</h2>
+            <div class="flex items-end justify-between h-32 gap-2">
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-fixed rounded-t h-[40%]" title="3 apps"></div>
+                    <span class="font-label-caps text-[9px] text-secondary">W1</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-fixed rounded-t h-[55%]" title="4 apps"></div>
+                    <span class="font-label-caps text-[9px] text-secondary">W2</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-fixed rounded-t h-[70%]" title="5 apps"></div>
+                    <span class="font-label-caps text-[9px] text-secondary">W3</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-fixed rounded-t h-[45%]" title="3 apps"></div>
+                    <span class="font-label-caps text-[9px] text-secondary">W4</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-fixed rounded-t h-[85%]" title="6 apps"></div>
+                    <span class="font-label-caps text-[9px] text-secondary">W5</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-fixed rounded-t h-[60%]" title="4 apps"></div>
+                    <span class="font-label-caps text-[9px] text-secondary">W6</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-secondary-fixed rounded-t h-[75%]" title="5 apps"></div>
+                    <span class="font-label-caps text-[9px] text-secondary">W7</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center gap-2">
+                    <div class="w-full bg-primary rounded-t h-[100%]" title="7 apps"></div>
+                    <span class="font-label-caps text-[9px] text-secondary font-bold">W8</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between mt-4 pt-4 border-t border-border-subtle">
+                <div>
+                    <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary">Average</p>
+                    <p class="font-h3 text-body-md">4.6<span class="text-secondary">/week</span></p>
+                </div>
+                <div class="text-right">
+                    <p class="font-label-caps text-[10px] uppercase tracking-wider text-status-success">+12%</p>
+                    <p class="font-h3 text-body-md">vs last month</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Company Breakdown -->
+    <section class="bg-white border border-border-subtle rounded-xl p-6 mb-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="font-h3 text-h3">Application by Company</h2>
+            <button class="font-label-caps text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors">View all</button>
+        </div>
+        <div class="space-y-3">
+            <div class="flex items-center gap-4 p-3 hover:bg-bg-base rounded-lg transition-colors cursor-pointer">
+                <div class="w-10 h-10 bg-surface-container rounded-lg flex items-center justify-center font-serif font-bold text-sm">L</div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-h3 text-body-md">Linear</span>
+                        <span class="font-label-caps text-[11px] text-secondary">5 applications</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full bg-status-success rounded-full" style="width: 80%"></div>
+                        </div>
+                        <span class="font-label-caps text-[10px] text-status-success">80% response</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 p-3 hover:bg-bg-base rounded-lg transition-colors cursor-pointer">
+                <div class="w-10 h-10 bg-surface-container rounded-lg flex items-center justify-center font-serif font-bold text-sm">S</div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-h3 text-body-md">Stripe</span>
+                        <span class="font-label-caps text-[11px] text-secondary">4 applications</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full bg-status-success rounded-full" style="width: 50%"></div>
+                        </div>
+                        <span class="font-label-caps text-[10px] text-status-success">50% response</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 p-3 hover:bg-bg-base rounded-lg transition-colors cursor-pointer">
+                <div class="w-10 h-10 bg-surface-container rounded-lg flex items-center justify-center font-serif font-bold text-sm">V</div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-h3 text-body-md">Vercel</span>
+                        <span class="font-label-caps text-[11px] text-secondary">3 applications</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full bg-primary/60 rounded-full" style="width: 33%"></div>
+                        </div>
+                        <span class="font-label-caps text-[10px] text-secondary">33% response</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 p-3 hover:bg-bg-base rounded-lg transition-colors cursor-pointer">
+                <div class="w-10 h-10 bg-surface-container rounded-lg flex items-center justify-center font-serif font-bold text-sm">F</div>
+                <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                        <span class="font-h3 text-body-md">Figma</span>
+                        <span class="font-label-caps text-[11px] text-secondary">2 applications</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full bg-primary/60 rounded-full" style="width: 50%"></div>
+                        </div>
+                        <span class="font-label-caps text-[10px] text-secondary">50% response</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights -->
+    <section class="bg-primary-container border border-primary rounded-xl p-6">
+        <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+            <div>
+                <h3 class="font-label-caps text-[11px] uppercase tracking-wider text-on-primary-container mb-2">AI Insights</h3>
+                <p class="font-body-md text-surface-container-low leading-relaxed mb-3">Your response rate from Linear (80%) is significantly above your average (34%). This suggests your profile is well-aligned with their hiring bar. Consider applying to more companies with similar technical cultures like Notion, Ramp, or Loom.</p>
+                <button class="font-label-caps text-[11px] uppercase tracking-wider text-on-primary-container underline underline-offset-2">Apply to similar companies</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full bg-[#fafaf8] flex justify-around items-center h-16 z-50 border-t border-border-subtle">
+    <div class="flex flex-col items-center gap-1 text-zinc-500">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Dash</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest">Analytics</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-zinc-500">
+        <span class="material-symbols-outlined">edit_note</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Lab</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-zinc-500">
+        <span class="material-symbols-outlined">assignment</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Track</span>
+    </div>
+    <div class="flex flex-col items-center gap-1 text-zinc-500">
+        <span class="material-symbols-outlined">psychology</span>
+        <span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Prep</span>
+    </div>
+</nav>
+</body>
+</html>

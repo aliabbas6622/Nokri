@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#ebe7e6",
+                        "secondary-fixed": "#e7e2d8",
+                        "surface": "#ffffff",
+                        "tertiary-fixed-dim": "#cac5c8",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fdf8f7",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#ddd9d8",
+                        "surface-bright": "#fdf8f7",
+                        "on-secondary-container": "#65625a",
+                        "surface-container-low": "#f7f3f1",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e6e2dc",
+                        "status-success": "#4ade80",
+                        "primary-container": "#1d1b18",
+                        "inverse-primary": "#cac6c1",
+                        "inverse-surface": "#313030",
+                        "text-on-dark": "#ffffff",
+                        "outline-variant": "#cbc6bd",
+                        "secondary-container": "#e4dfd5",
+                        "on-tertiary-fixed-variant": "#494648",
+                        "on-tertiary-container": "#878385",
+                        "primary": "#000000",
+                        "border-subtle": "#e8e6e0",
+                        "secondary": "#615e56",
+                        "inverse-on-surface": "#f4f0ef",
+                        "on-primary-fixed": "#1d1b18",
+                        "outline": "#7a776f",
+                        "tertiary-fixed": "#e7e1e3",
+                        "on-primary-container": "#86837f",
+                        "surface-tint": "#605e5a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "text-muted-dark": "rgba(255, 255, 255, 0.55)",
+                        "on-background": "#1c1b1b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#1d1c16",
+                        "on-secondary-fixed-variant": "#49473f",
+                        "secondary-fixed-dim": "#cbc6bc",
+                        "surface-variant": "#e6e2e0",
+                        "on-secondary": "#ffffff",
+                        "tag-bg": "#f0ede6",
+                        "surface-container-highest": "#e6e2e0",
+                        "on-primary-fixed-variant": "#484743",
+                        "bg-base": "#fafaf8",
+                        "on-surface": "#1c1b1b",
+                        "on-tertiary-fixed": "#1d1b1d",
+                        "tertiary": "#000000",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#cac6c1",
+                        "tertiary-container": "#1d1b1d",
+                        "surface-container": "#f1edec",
+                        "on-surface-variant": "#494740"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-max": "960px",
+                        "gutter": "48px",
+                        "section-padding": "80px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Newsreader"],
+                        "body-sm": ["Work Sans"],
+                        "h1": ["Newsreader"],
+                        "body-md": ["Work Sans"],
+                        "label-caps": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "h3": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "h2": ["42px", {"lineHeight": "1.15", "letterSpacing": "-0.5px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h1": ["62px", {"lineHeight": "1.1", "letterSpacing": "-1px", "fontWeight": "400"}],
+                        "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "body-lg": ["17px", {"lineHeight": "1.7", "fontWeight": "300"}],
+                        "h3": ["15px", {"lineHeight": "1.2", "letterSpacing": "-0.2px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fafaf8;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background">
+<!-- TopAppBar -->
+<header class="bg-[#fafaf8] text-[#1a1916] flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 border-b border-[#e8e6e0]">
+<div class="flex items-center gap-4">
+<a href="../index.html" class="material-symbols-outlined text-[#1a1916] cursor-pointer active:opacity-80">home</a>
+<a href="../index.html"><span class="font-serif text-xl font-black text-[#1a1916] hover:opacity-70">Nokri</span></a>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border-subtle cursor-pointer active:opacity-80">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="close-up portrait of a professional woman with a calm expression against a soft-lit studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDszi03bA27w1Q7J1BUoqEyIUFHpsTwWD67995-zm4zwpNBqvo91m-9yJqZrtTVxh_s0l_MonyzPlhzp0zRFLQCzuw0d8Lo-yPvAjN9i53u27iQBCSw1xiIHIDoeXMzS1YuBitjPXWeIuDHHgKgb6jqZltYZdIC7s-m8JWuGaD5OWj4SjgIuJ2yjvf5ccbk1zCnzkIDO9gKKKi7uR_8Cii_39zZ_QMKIq6SDqnRAiDOH1x32xvbPTIV2sAyJHrcxvsPclGJGDjO"/>
+</div>
+</header>
+<main class="max-w-[960px] mx-auto px-6 py-8 flex flex-col gap-8">
+<!-- Header Section -->
+<section class="flex flex-col gap-1">
+<p class="font-label-caps text-on-surface-variant uppercase">Overview</p>
+<h1 class="font-h2 text-primary">Dashboard</h1>
+</section>
+<!-- Search Velocity Chart (applications per week) -->
+<section class="bg-surface border border-border-subtle p-6 flex flex-col gap-6">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<h3 class="font-h3 text-primary">Search Velocity</h3>
+<p class="font-body-sm text-on-surface-variant">Applications submitted per week</p>
+</div>
+<div class="flex items-center gap-1 text-status-success">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="font-label-caps">+12%</span>
+</div>
+</div>
+<!-- Simplified Bar Chart Representation -->
+<div class="h-32 flex items-end justify-between gap-2 pt-4">
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-secondary-fixed h-[40%]"></div>
+<span class="font-label-caps text-[9px]">W1</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-secondary-fixed h-[65%]"></div>
+<span class="font-label-caps text-[9px]">W2</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-secondary-fixed h-[55%]"></div>
+<span class="font-label-caps text-[9px]">W3</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary h-[85%]"></div>
+<span class="font-label-caps text-[9px] font-bold">W4</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-secondary-fixed h-[30%]"></div>
+<span class="font-label-caps text-[9px]">W5</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-secondary-fixed h-[70%]"></div>
+<span class="font-label-caps text-[9px]">W6</span>
+</div>
+</div>
+</section>
+<!-- Pipeline Status Summary Cards -->
+<section class="grid grid-cols-2 gap-px bg-border-subtle border border-border-subtle">
+<div class="bg-surface p-6 flex flex-col gap-2">
+<span class="font-label-caps text-on-surface-variant uppercase">Interviews</span>
+<div class="flex items-baseline gap-2">
+<span class="font-h1 text-[42px] leading-none">5</span>
+<span class="material-symbols-outlined text-secondary text-lg">calendar_today</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Scheduled this month</p>
+</div>
+<div class="bg-surface p-6 flex flex-col gap-2">
+<span class="font-label-caps text-on-surface-variant uppercase">Offers</span>
+<div class="flex items-baseline gap-2">
+<span class="font-h1 text-[42px] leading-none text-primary">2</span>
+<span class="material-symbols-outlined text-secondary text-lg">workspace_premium</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Pending review</p>
+</div>
+<div class="bg-surface p-6 flex flex-col gap-2">
+<span class="font-label-caps text-on-surface-variant uppercase">Active</span>
+<div class="flex items-baseline gap-2">
+<span class="font-h1 text-[42px] leading-none">14</span>
+<span class="material-symbols-outlined text-secondary text-lg">near_me</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Live applications</p>
+</div>
+<div class="bg-surface p-6 flex flex-col gap-2">
+<span class="font-label-caps text-on-surface-variant uppercase">Leads</span>
+<div class="flex items-baseline gap-2">
+<span class="font-h1 text-[42px] leading-none">32</span>
+<span class="material-symbols-outlined text-secondary text-lg">explore</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">In discovery</p>
+</div>
+</section>
+<!-- Recent Evaluations -->
+<section class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<h2 class="font-h3 text-primary">Recent Evaluations</h2>
+<button class="text-secondary font-label-caps border-b border-secondary pb-px">View Lab</button>
+</div>
+<div class="flex flex-col border border-border-subtle divide-y divide-border-subtle">
+<!-- Eval Item 1 -->
+<div class="bg-surface p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex flex-col gap-1">
+<span class="font-h3 text-primary">Senior UX Architect</span>
+<span class="font-body-sm text-on-surface-variant">Stripe • Applied 2d ago</span>
+</div>
+<div class="w-10 h-10 border border-primary flex items-center justify-center bg-primary text-white font-serif text-lg font-bold">
+                        A
+                    </div>
+</div>
+<!-- Eval Item 2 -->
+<div class="bg-surface p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex flex-col gap-1">
+<span class="font-h3 text-primary">Product Lead</span>
+<span class="font-body-sm text-on-surface-variant">Linear • Applied 4d ago</span>
+</div>
+<div class="w-10 h-10 border border-border-subtle flex items-center justify-center bg-white text-primary font-serif text-lg font-bold">
+                        B
+                    </div>
+</div>
+<!-- Eval Item 3 -->
+<div class="bg-surface p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex flex-col gap-1">
+<span class="font-h3 text-primary">Frontend Engineer</span>
+<span class="font-body-sm text-on-surface-variant">Vercel • Applied 1w ago</span>
+</div>
+<div class="w-10 h-10 border border-border-subtle flex items-center justify-center bg-white text-primary font-serif text-lg font-bold">
+                        A
+                    </div>
+</div>
+<!-- Eval Item 4 -->
+<div class="bg-surface p-4 flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex flex-col gap-1">
+<span class="font-h3 text-primary">Systems Designer</span>
+<span class="font-body-sm text-on-surface-variant">Adobe • Applied 1w ago</span>
+</div>
+<div class="w-10 h-10 border border-error bg-error-container flex items-center justify-center text-error font-serif text-lg font-bold">
+                        D
+                    </div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="mt-auto pt-12 pb-24 flex flex-col gap-8 border-t border-border-subtle">
+<div class="flex justify-between items-center">
+<span class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400">© 2024 Nokri. Structured Intelligence.</span>
+<div class="flex gap-4">
+<span class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-primary cursor-pointer transition-colors">Privacy</span>
+<span class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-primary cursor-pointer transition-colors">Terms</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full bg-[#fafaf8] flex justify-around items-center h-16 z-50 border-t border-border-subtle">
+<div class="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Dash</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Eval</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Lab</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Track</span>
+</div>
+</nav>
+<!-- Contextual FAB (Only on dashboard) -->
+<button class="fixed bottom-20 right-6 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 400;">add</span>
+</button>
+</body></html>

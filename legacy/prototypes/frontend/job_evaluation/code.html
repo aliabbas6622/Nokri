@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,700;0,800;1,400;1,800&amp;family=Work+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#ebe7e6",
+                        "secondary-fixed": "#e7e2d8",
+                        "surface": "#ffffff",
+                        "tertiary-fixed-dim": "#cac5c8",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fdf8f7",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#ddd9d8",
+                        "surface-bright": "#fdf8f7",
+                        "on-secondary-container": "#65625a",
+                        "surface-container-low": "#f7f3f1",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e6e2dc",
+                        "status-success": "#4ade80",
+                        "primary-container": "#1d1b18",
+                        "inverse-primary": "#cac6c1",
+                        "inverse-surface": "#313030",
+                        "text-on-dark": "#ffffff",
+                        "outline-variant": "#cbc6bd",
+                        "secondary-container": "#e4dfd5",
+                        "on-tertiary-fixed-variant": "#494648",
+                        "on-tertiary-container": "#878385",
+                        "primary": "#000000",
+                        "border-subtle": "#e8e6e0",
+                        "secondary": "#615e56",
+                        "inverse-on-surface": "#f4f0ef",
+                        "on-primary-fixed": "#1d1b18",
+                        "outline": "#7a776f",
+                        "tertiary-fixed": "#e7e1e3",
+                        "on-primary-container": "#86837f",
+                        "surface-tint": "#605e5a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "text-muted-dark": "rgba(255, 255, 255, 0.55)",
+                        "on-background": "#1c1b1b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#1d1c16",
+                        "on-secondary-fixed-variant": "#49473f",
+                        "secondary-fixed-dim": "#cbc6bc",
+                        "surface-variant": "#e6e2e0",
+                        "on-secondary": "#ffffff",
+                        "tag-bg": "#f0ede6",
+                        "surface-container-highest": "#e6e2e0",
+                        "on-primary-fixed-variant": "#484743",
+                        "bg-base": "#fafaf8",
+                        "on-surface": "#1c1b1b",
+                        "on-tertiary-fixed": "#1d1b1d",
+                        "tertiary": "#000000",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#cac6c1",
+                        "tertiary-container": "#1d1b1d",
+                        "surface-container": "#f1edec",
+                        "on-surface-variant": "#494740"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-max": "960px",
+                        "gutter": "48px",
+                        "section-padding": "80px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Newsreader"],
+                        "body-sm": ["Work Sans"],
+                        "h1": ["Newsreader"],
+                        "body-md": ["Work Sans"],
+                        "label-caps": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "h3": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "h2": ["42px", {"lineHeight": "1.15", "letterSpacing": "-0.5px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h1": ["62px", {"lineHeight": "1.1", "letterSpacing": "-1px", "fontWeight": "400"}],
+                        "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "body-lg": ["17px", {"lineHeight": "1.7", "fontWeight": "300"}],
+                        "h3": ["15px", {"lineHeight": "1.2", "letterSpacing": "-0.2px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-bg-base text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="bg-[#fafaf8] dark:bg-zinc-950 text-[#1a1916] dark:text-zinc-100 flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 border-b border-[#e8e6e0] dark:border-zinc-800">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer active:opacity-80">arrow_back</span>
+<span class="font-serif text-lg font-bold tracking-tight">Nokri</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-border-subtle">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="professional headshot of a person in high-end corporate attire with neutral background and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD49fzm7fPtICq7YkbQc-gIMo5oudVyYwtRSJj-8ez5qnDdT0lR-z07PjXfq9VBi1zphQNQOE24hHYugiaEN1uJNXT8Ws_hwnPVmBjV7CVlDYtwM-lfTFutOh3NRtI49VORmE3xk_fzHckR4-Q1UghvfkVmOinlBB0ckV02Ww6B0EkPlGkiwNpk6WNM1tbWxzrNCCiW-KZWMg7eRbFBS8J7WJtNYqpnYdp_smz8I2lLFboQRbpBF4QFoK5vePiw5jKKeITCd4PF"/>
+</div>
+</header>
+<main class="flex-grow max-w-[960px] mx-auto w-full p-6">
+<!-- Job Header Section -->
+<section class="mb-10 text-center md:text-left">
+<div class="flex items-center justify-center md:justify-start gap-4 mb-2">
+<div class="p-3 bg-white border border-border-subtle rounded-xl flex items-center justify-center w-14 h-14 shadow-sm">
+<img alt="Linear Logo" class="w-full h-full object-contain" data-alt="minimalist clean tech logo for Linear company using sharp geometric shapes and monochrome palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWPtT_9vrMnR7_irDgTgP1Fdg5enU53hk209-Br_5SyxlJcCbgKLTVt0jFYNxNj8ynAb5BaG37z2Ai8o7zSeI6WLpql4JEJAIbWYJEP-53qCan8JXezJgdhraNU0d4lUPlukvXmSsb9Fw_tjri_7RGBtA-s6WFLWw_Ck50qdtsQHjs6G1kbXmLlrvt6TgihnRG8M3ZPyqwtDKs5t6njG4_113m4qEYxfZiO0zTXnneNsRpfuN74A0Hk29IwliEIllTE6yvorg6"/>
+</div>
+<div>
+<h1 class="font-h2 text-h2 leading-none mb-1">Senior Product Designer</h1>
+<p class="font-body-md text-secondary tracking-tight">Linear • San Francisco, CA (Remote)</p>
+</div>
+</div>
+</section>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-1 gap-1">
+<!-- Overall Grade Monolith Card -->
+<div class="bg-white border border-border-subtle p-8 flex flex-col items-center justify-center mb-6">
+<span class="font-label-caps text-label-caps text-on-primary-container mb-4 uppercase">Overall Grade</span>
+<div class="relative">
+<div class="font-h1 text-[120px] font-black leading-none tracking-tighter text-primary">A-</div>
+<div class="absolute -top-2 -right-4">
+<span class="flex h-3 w-3 rounded-full bg-status-success"></span>
+</div>
+</div>
+<div class="mt-6 flex gap-2">
+<span class="px-3 py-1 bg-tag-bg text-on-secondary-fixed-variant font-label-caps text-[10px] border border-border-subtle rounded-full">TOP 5% OF ROLES</span>
+<span class="px-3 py-1 bg-tag-bg text-on-secondary-fixed-variant font-label-caps text-[10px] border border-border-subtle rounded-full">HIGH GROWTH</span>
+</div>
+</div>
+<!-- Weighted Dimensions List -->
+<div class="bg-white border border-border-subtle overflow-hidden">
+<div class="p-6 border-b border-border-subtle bg-bg-base">
+<h3 class="font-h3 text-h3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                        Role Dimensions
+                    </h3>
+</div>
+<div class="grid grid-cols-1">
+<!-- Dimension Item -->
+<div class="p-4 flex items-center justify-between border-b border-border-subtle last:border-b-0 hover:bg-bg-base transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<div>
+<p class="font-h3 text-h3">Comp</p>
+<p class="text-[11px] text-secondary uppercase font-label-caps">Weight: 25%</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h3 text-h3">9.2</p>
+<div class="w-24 h-1 bg-surface-container-high rounded-full mt-1">
+<div class="w-[92%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Dimension Item -->
+<div class="p-4 flex items-center justify-between border-b border-border-subtle last:border-b-0 hover:bg-bg-base transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+</div>
+<div>
+<p class="font-h3 text-h3">Growth</p>
+<p class="text-[11px] text-secondary uppercase font-label-caps">Weight: 20%</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h3 text-h3">8.5</p>
+<div class="w-24 h-1 bg-surface-container-high rounded-full mt-1">
+<div class="w-[85%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Dimension Item -->
+<div class="p-4 flex items-center justify-between border-b border-border-subtle last:border-b-0 hover:bg-bg-base transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">balance</span>
+</div>
+<div>
+<p class="font-h3 text-h3">WLB</p>
+<p class="text-[11px] text-secondary uppercase font-label-caps">Weight: 15%</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h3 text-h3">7.8</p>
+<div class="w-24 h-1 bg-surface-container-high rounded-full mt-1">
+<div class="w-[78%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Dimension Item -->
+<div class="p-4 flex items-center justify-between border-b border-border-subtle last:border-b-0 hover:bg-bg-base transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div>
+<p class="font-h3 text-h3">Equity</p>
+<p class="text-[11px] text-secondary uppercase font-label-caps">Weight: 15%</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h3 text-h3">9.0</p>
+<div class="w-24 h-1 bg-surface-container-high rounded-full mt-1">
+<div class="w-[90%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Dimension Item -->
+<div class="p-4 flex items-center justify-between border-b border-border-subtle last:border-b-0 hover:bg-bg-base transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">groups</span>
+</div>
+<div>
+<p class="font-h3 text-h3">Culture</p>
+<p class="text-[11px] text-secondary uppercase font-label-caps">Weight: 10%</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-h3 text-h3">8.2</p>
+<div class="w-24 h-1 bg-surface-container-high rounded-full mt-1">
+<div class="w-[82%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Verdict Section -->
+<div class="mt-6 bg-primary-container p-8 text-on-primary border border-primary">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<h3 class="font-label-caps text-label-caps text-on-primary-container uppercase">AI Verdict</h3>
+</div>
+<p class="font-body-lg text-body-lg leading-relaxed text-surface-container-low italic">
+                    "This role represents a Tier-1 opportunity. Linear's trajectory and the high compensation weighting make it a primary target for wealth building. While the work-life balance scores moderately lower than legacy tech, the craft-centered culture and equity upside provide significant long-term leverage."
+                </p>
+<div class="mt-6 pt-6 border-t border-on-primary-fixed-variant flex items-center justify-between">
+<span class="font-label-caps text-[10px] text-on-primary-container uppercase">Confidence Score</span>
+<span class="font-h3 text-h3 text-on-primary">94%</span>
+</div>
+</div>
+</div>
+<div class="mt-8 flex flex-col gap-3">
+<button class="bg-primary text-white py-4 px-6 font-h3 text-h3 flex items-center justify-center gap-2 transition-all active:opacity-80">
+                Proceed to CV Lab
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="bg-transparent text-primary border border-primary py-4 px-6 font-h3 text-h3 flex items-center justify-center gap-2 transition-all hover:bg-bg-base">
+<span class="material-symbols-outlined">bookmark</span>
+                Save Evaluation
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#fafaf8] dark:bg-zinc-950 text-[#1a1916] dark:text-zinc-100 full-width border-t mt-auto border-t border-[#e8e6e0] dark:border-zinc-800">
+<div class="max-w-[960px] mx-auto py-12 px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400">© 2024 Nokri. Structured Intelligence.</p>
+<div class="flex gap-6">
+<a class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-[#1a1916] dark:hover:text-zinc-200 transition-colors opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-[#1a1916] dark:hover:text-zinc-200 transition-colors opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-[#1a1916] dark:hover:text-zinc-200 transition-colors opacity-80 hover:opacity-100" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

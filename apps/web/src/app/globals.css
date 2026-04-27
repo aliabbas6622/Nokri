@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-newsreader);
+  --font-sans: var(--font-work-sans);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.font-serif {
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+
+.font-sans {
+  font-family: var(--font-work-sans), system-ui, sans-serif;
+}

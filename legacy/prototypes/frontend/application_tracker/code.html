@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;0,800;1,400&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#ebe7e6",
+                    "secondary-fixed": "#e7e2d8",
+                    "surface": "#ffffff",
+                    "tertiary-fixed-dim": "#cac5c8",
+                    "surface-container-lowest": "#ffffff",
+                    "background": "#fdf8f7",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#ddd9d8",
+                    "surface-bright": "#fdf8f7",
+                    "on-secondary-container": "#65625a",
+                    "surface-container-low": "#f7f3f1",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#e6e2dc",
+                    "status-success": "#4ade80",
+                    "primary-container": "#1d1b18",
+                    "inverse-primary": "#cac6c1",
+                    "inverse-surface": "#313030",
+                    "text-on-dark": "#ffffff",
+                    "outline-variant": "#cbc6bd",
+                    "secondary-container": "#e4dfd5",
+                    "on-tertiary-fixed-variant": "#494648",
+                    "on-tertiary-container": "#878385",
+                    "primary": "#000000",
+                    "border-subtle": "#e8e6e0",
+                    "secondary": "#615e56",
+                    "inverse-on-surface": "#f4f0ef",
+                    "on-primary-fixed": "#1d1b18",
+                    "outline": "#7a776f",
+                    "tertiary-fixed": "#e7e1e3",
+                    "on-primary-container": "#86837f",
+                    "surface-tint": "#605e5a",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "text-muted-dark": "rgba(255, 255, 255, 0.55)",
+                    "on-background": "#1c1b1b",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#1d1c16",
+                    "on-secondary-fixed-variant": "#49473f",
+                    "secondary-fixed-dim": "#cbc6bc",
+                    "surface-variant": "#e6e2e0",
+                    "on-secondary": "#ffffff",
+                    "tag-bg": "#f0ede6",
+                    "surface-container-highest": "#e6e2e0",
+                    "on-primary-fixed-variant": "#484743",
+                    "bg-base": "#fafaf8",
+                    "on-surface": "#1c1b1b",
+                    "on-tertiary-fixed": "#1d1b1d",
+                    "tertiary": "#000000",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#cac6c1",
+                    "tertiary-container": "#1d1b1d",
+                    "surface-container": "#f1edec",
+                    "on-surface-variant": "#494740"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "container-max": "960px",
+                    "gutter": "48px",
+                    "section-padding": "80px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "h2": ["Newsreader"],
+                    "body-sm": ["Work Sans"],
+                    "h1": ["Newsreader"],
+                    "body-md": ["Work Sans"],
+                    "label-caps": ["Work Sans"],
+                    "body-lg": ["Work Sans"],
+                    "h3": ["Work Sans"]
+            },
+            "fontSize": {
+                    "h2": ["42px", {"lineHeight": "1.15", "letterSpacing": "-0.5px", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "h1": ["62px", {"lineHeight": "1.1", "letterSpacing": "-1px", "fontWeight": "400"}],
+                    "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["11px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "body-lg": ["17px", {"lineHeight": "1.7", "fontWeight": "300"}],
+                    "h3": ["15px", {"lineHeight": "1.2", "letterSpacing": "-0.2px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #fafaf8;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="bg-[#fafaf8] dark:bg-zinc-950 text-[#1a1916] dark:text-zinc-100 docked full-width top-0 border-b border-[#e8e6e0] dark:border-zinc-800 flat no shadows flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer active:opacity-80">menu</span>
+<h1 class="font-serif text-xl font-black text-[#1a1916] dark:text-zinc-100">Nokri</h1>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border-subtle">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional male in a clean studio setting with soft natural lighting and a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCghX-FfAnqxOx2V21TsfOm53iUggv5irLo63D-X9qG32Ahhjmb6fEICUyhByLpWQcN6Z3XuDmg854clpMkADhYjaQ54Baz7B08iAfAdjAIbwuEh0zyLI4GUi_tTAx1QNx4tGsLelJMSDwDJPkRaJKe0As95CoMaKbqRWmkO6B0Zscc8ZMK5ez4HHwntuh5UjsUuocembHrHdmzTsnXQkq-S522G0xAQWPdrTRhRPRVtP79qFuJ_BUbuE4E6x8wcxgKwQ0TkQIp"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-[960px] mx-auto px-6 pt-8 pb-32">
+<!-- Screen Header -->
+<div class="mb-10">
+<h2 class="font-h1 text-[32px] leading-tight mb-2">Application Tracker</h2>
+<p class="font-body-sm text-on-surface-variant max-w-xs">Monitoring 14 active job cycles across 4 stages of evaluation.</p>
+</div>
+<!-- Status Categories Container -->
+<div class="space-y-12">
+<!-- Category: Offer -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<h3 class="font-label-caps uppercase text-on-surface-variant">Offer · 1</h3>
+</div>
+<div class="grid grid-cols-1 gap-1 bg-border-subtle border border-border-subtle overflow-hidden rounded">
+<!-- Application Card -->
+<div class="bg-white p-4 flex items-center justify-between group cursor-pointer hover:bg-bg-base transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-outline">domain</span>
+</div>
+<div>
+<h4 class="font-h3 text-on-surface">Senior Product Designer</h4>
+<p class="font-body-sm text-on-surface-variant">Linear · Sep 12</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-primary text-white font-label-caps text-[9px] rounded">A+ GRADE</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Onsite -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<h3 class="font-label-caps uppercase text-on-surface-variant">Onsite · 3</h3>
+</div>
+<div class="grid grid-cols-1 gap-1 bg-border-subtle border border-border-subtle overflow-hidden rounded">
+<!-- Card 1 -->
+<div class="bg-white p-4 flex items-center justify-between cursor-pointer hover:bg-bg-base transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-outline">token</span>
+</div>
+<div>
+<h4 class="font-h3 text-on-surface">Staff Engineer</h4>
+<p class="font-body-sm text-on-surface-variant">Stripe · Sep 08</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-tag-bg text-on-primary-container font-label-caps text-[9px] rounded">A GRADE</span>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white p-4 flex items-center justify-between cursor-pointer hover:bg-bg-base transition-colors border-t border-border-subtle">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-outline">database</span>
+</div>
+<div>
+<h4 class="font-h3 text-on-surface">Data Architect</h4>
+<p class="font-body-sm text-on-surface-variant">Snowflake · Sep 05</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-tag-bg text-on-primary-container font-label-caps text-[9px] rounded">B+ GRADE</span>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Technical -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full border border-outline"></span>
+<h3 class="font-label-caps uppercase text-on-surface-variant">Technical · 4</h3>
+</div>
+<div class="grid grid-cols-1 gap-1 bg-border-subtle border border-border-subtle overflow-hidden rounded">
+<div class="bg-white p-4 flex items-center justify-between cursor-pointer hover:bg-bg-base transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-outline">bolt</span>
+</div>
+<div>
+<h4 class="font-h3 text-on-surface">Frontend Lead</h4>
+<p class="font-body-sm text-on-surface-variant">Vercel · Aug 28</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-tag-bg text-on-primary-container font-label-caps text-[9px] rounded">A- GRADE</span>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Screening -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-surface-container-high"></span>
+<h3 class="font-label-caps uppercase text-on-surface-variant">Screening · 6</h3>
+</div>
+<div class="grid grid-cols-1 gap-1 bg-border-subtle border border-border-subtle overflow-hidden rounded">
+<div class="bg-white p-4 flex items-center justify-between cursor-pointer hover:bg-bg-base transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-outline">architecture</span>
+</div>
+<div>
+<h4 class="font-h3 text-on-surface">UX Researcher</h4>
+<p class="font-body-sm text-on-surface-variant">Figma · Aug 24</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-tag-bg text-on-primary-container font-label-caps text-[9px] rounded">B GRADE</span>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">add</span>
+</button>
+<!-- Bottom Navigation Bar (Mobile Primary Shell) -->
+<nav class="fixed bottom-0 left-0 w-full bg-[#fafaf8] border-t border-[#e8e6e0] h-16 flex items-center justify-around px-2 z-50 md:hidden">
+<div class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-[10px]">Dashboard</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-caps text-[10px]">Evaluation</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-label-caps text-[10px]">CV Lab</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-caps text-[10px]">Tracker</span>
+</div>
+</nav>
+<!-- Footer -->
+<footer class="bg-[#fafaf8] dark:bg-zinc-950 text-[#1a1916] dark:text-zinc-100 font-sans text-[10px] uppercase tracking-tighter text-zinc-400 full-width border-t mt-auto border-t border-[#e8e6e0] dark:border-zinc-800 flat no shadows py-12 px-12 pb-32">
+<div class="max-w-[960px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<p>© 2024 Nokri. Structured Intelligence.</p>
+<div class="flex gap-8">
+<a class="text-zinc-400 dark:text-zinc-500 hover:text-[#1a1916] dark:hover:text-zinc-200 transition-colors" href="#">Privacy</a>
+<a class="text-zinc-400 dark:text-zinc-500 hover:text-[#1a1916] dark:hover:text-zinc-200 transition-colors" href="#">Terms</a>
+<a class="text-zinc-400 dark:text-zinc-500 hover:text-[#1a1916] dark:hover:text-zinc-200 transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nokri - AI Career Intelligence</title>
+<style>
+:root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --border: #e8e6e0;
+    --text: #1a1916;
+    --muted: #6b6860;
+    --accent: #1a1916;
+    --tag-bg: #f0ede6;
+    --success: #4ade80;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Work Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
+header { text-align: center; margin-bottom: 64px; }
+.logo {
+    font-family: 'Newsreader', serif;
+    font-size: 48px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+}
+.logo span { font-style: italic; color: var(--muted); }
+.tagline {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 500px;
+    margin: 0 auto;
+}
+h2 {
+    font-family: 'Newsreader', serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+}
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+.card:hover {
+    border-color: var(--text);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
+.card-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--tag-bg);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+}
+.card-icon.run { background: #dcfce7; color: #166534; }
+.card-icon.web { background: #dbeafe; color: #1e40af; }
+.card-icon.db { background: #fef3c7; color: #92400e; }
+.card-icon.code { background: #f3e8ff; color: #7c3aed; }
+.card-icon.service { background: #fee2e2; color: #dc2626; }
+.card-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+}
+.card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    flex: 1;
+}
+.card-meta {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.card-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+}
+.card-status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+}
+.section-group { margin-bottom: 48px; }
+footer {
+    text-align: center;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+footer a { color: inherit; text-decoration: none; }
+footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1 class="logo">Nokri</h1>
+        <p class="tagline">AI-powered career management platform. Discover jobs, evaluate offers, build resumes, track applications.</p>
+    </header>
+
+    <!-- Services Status -->
+    <section class="section-group">
+        <h2>Services</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon run">⚡</div>
+                <div class="card-title">Job Discovery Service</div>
+                <div class="card-desc">Scrapes and aggregates job listings from Greenhouse, Lever, Ashby, and Wellfound.</div>
+                <div class="card-meta">
+                    Port 8000
+                    <span class="card-status">Running</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon run">⚡</div>
+                <div class="card-title">CV Maker Service</div>
+                <div class="card-desc">Generates AI-tailored CVs with ATS-friendly PDF rendering using 3 templates.</div>
+                <div class="card-meta">
+                    Port 8001
+                    <span class="card-status">Running</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon run">⚡</div>
+                <div class="card-title">Reviews Service</div>
+                <div class="card-desc">Scrapes company reviews from Glassdoor and Blind for research.</div>
+                <div class="card-meta">
+                    Port 8002
+                    <span class="card-status">Running</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frontend Apps -->
+    <section class="section-group">
+        <h2>Frontend Applications</h2>
+        <div class="grid">
+            <a href="frontend/dashboard/code.html" class="card">
+                <div class="card-icon web">◈</div>
+                <div class="card-title">Dashboard</div>
+                <div class="card-desc">Main app dashboard with search velocity, pipeline status, and recent evaluations.</div>
+                <div class="card-meta">Next.js App Router</div>
+            </a>
+            <a href="frontend/onboarding/code.html" class="card">
+                <div class="card-icon web">◎</div>
+                <div class="card-title">Onboarding</div>
+                <div class="card-desc">Multi-step welcome flow with career goals selection.</div>
+                <div class="card-meta">Next.js App Router</div>
+            </a>
+            <a href="frontend/settings/code.html" class="card">
+                <div class="card-icon web">⚙</div>
+                <div class="card-title">Settings</div>
+                <div class="card-desc">Account management, preferences, and connected accounts.</div>
+                <div class="card-meta">Next.js App Router</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Job Search Tools -->
+    <section class="section-group">
+        <h2>Job Search Tools</h2>
+        <div class="grid">
+            <a href="frontend/job_evaluation/code.html" class="card">
+                <div class="card-icon web">▤</div>
+                <div class="card-title">Job Evaluation</div>
+                <div class="card-desc">Evaluate roles across 10 weighted dimensions with A-F grades.</div>
+                <div class="card-meta">frontend/job_evaluation/</div>
+            </a>
+            <a href="frontend/company_research/code.html" class="card">
+                <div class="card-icon web">◉</div>
+                <div class="card-title">Company Research</div>
+                <div class="card-desc">Detailed company profiles with culture, compensation, and reviews.</div>
+                <div class="card-meta">frontend/company_research/</div>
+            </a>
+            <a href="frontend/portal_scanner/code.html" class="card">
+                <div class="card-icon web">⌕</div>
+                <div class="card-title">Portal Scanner</div>
+                <div class="card-desc">Auto-discover roles from 45+ job portals.</div>
+                <div class="card-meta">frontend/portal_scanner/</div>
+            </a>
+            <a href="frontend/application_tracker/code.html" class="card">
+                <div class="card-icon web">☰</div>
+                <div class="card-title">Application Tracker</div>
+                <div class="card-desc">Pipeline stages from Offer to Screening with grade indicators.</div>
+                <div class="card-meta">frontend/application_tracker/</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- CV & Interview -->
+    <section class="section-group">
+        <h2>CV & Interview Prep</h2>
+        <div class="grid">
+            <a href="frontend/cv_lab/code.html" class="card">
+                <div class="card-icon web">◧</div>
+                <div class="card-title">CV Lab</div>
+                <div class="card-desc">Tailor resumes to specific job descriptions with AI alignment scoring.</div>
+                <div class="card-meta">frontend/cv_lab/</div>
+            </a>
+            <a href="frontend/interview_prep/code.html" class="card">
+                <div class="card-icon web">◨</div>
+                <div class="card-title">Interview Prep</div>
+                <div class="card-desc">STAR story builder with expandable cards and question practice.</div>
+                <div class="card-meta">frontend/interview_prep/</div>
+            </a>
+            <a href="frontend/email_templates/code.html" class="card">
+                <div class="card-icon web">✉</div>
+                <div class="card-title">Email Templates</div>
+                <div class="card-desc">Personalized outreach templates for every stage of your search.</div>
+                <div class="card-meta">frontend/email_templates/</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Analytics & Marketing -->
+    <section class="section-group">
+        <h2>Analytics & Marketing</h2>
+        <div class="grid">
+            <a href="frontend/analytics/code.html" class="card">
+                <div class="card-icon web">⏶</div>
+                <div class="card-title">Analytics</div>
+                <div class="card-desc">Conversion funnel, grade distribution, velocity charts, and AI insights.</div>
+                <div class="card-meta">frontend/analytics/</div>
+            </a>
+            <a href="frontend/career_ops_saas_landing.html" class="card">
+                <div class="card-icon web">◈</div>
+                <div class="card-title">Landing Page</div>
+                <div class="card-desc">Marketing landing page with features, pricing, and waitlist signup.</div>
+                <div class="card-meta">frontend/</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Backend Services -->
+    <section class="section-group">
+        <h2>Backend Services</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon service">🔍</div>
+                <div class="card-title">Jobs Search (Scraper)</div>
+                <div class="card-desc">Job discovery service with search, scraping, deduplication, and quality filtering agents.</div>
+                <div class="card-meta">nokri-tools/Jobs Search/</div>
+            </div>
+            <div class="card">
+                <div class="card-icon service">📄</div>
+                <div class="card-title">CV Maker</div>
+                <div class="card-desc">FastAPI service with Tailor Agent, Structure Agent, and Render Agent pipeline.</div>
+                <div class="card-meta">CV maker/</div>
+            </div>
+            <div class="card">
+                <div class="card-icon service">⭐</div>
+                <div class="card-title">Reviews</div>
+                <div class="card-desc">Company reviews scraper for Glassdoor and Blind with caching and merging.</div>
+                <div class="card-meta">nokri-tools/Reviews/</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database -->
+    <section class="section-group">
+        <h2>Database</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon db">🗄</div>
+                <div class="card-title">PostgreSQL Schema</div>
+                <div class="card-desc">Tables: user_profiles, job_listings, cvs, application_tracking</div>
+                <div class="card-meta">db/schema.sql</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Nokri · AI Career Intelligence</p>
+        <p style="margin-top: 8px; font-size: 12px;">
+            Design System: Newsreader + Work Sans · Warm neutral palette
+        </p>
+    </footer>
+</div>
+</body>
+</html>

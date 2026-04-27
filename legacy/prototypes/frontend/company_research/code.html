@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,700;0,800;1,400;1,800&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "surface-container-high": "#ebe7e6",
+                "secondary-fixed": "#e7e2d8",
+                "surface": "#ffffff",
+                "tertiary-fixed-dim": "#cac5c8",
+                "surface-container-lowest": "#ffffff",
+                "background": "#fdf8f7",
+                "on-primary": "#ffffff",
+                "surface-dim": "#ddd9d8",
+                "surface-bright": "#fdf8f7",
+                "on-secondary-container": "#65625a",
+                "surface-container-low": "#f7f3f1",
+                "error": "#ba1a1a",
+                "primary-fixed": "#e6e2dc",
+                "status-success": "#4ade80",
+                "primary-container": "#1d1b18",
+                "inverse-primary": "#cac6c1",
+                "inverse-surface": "#313030",
+                "text-on-dark": "#ffffff",
+                "outline-variant": "#cbc6bd",
+                "secondary-container": "#e4dfd5",
+                "on-tertiary-fixed-variant": "#494648",
+                "on-tertiary-container": "#878385",
+                "primary": "#000000",
+                "border-subtle": "#e8e6e0",
+                "secondary": "#615e56",
+                "inverse-on-surface": "#f4f0ef",
+                "on-primary-fixed": "#1d1b18",
+                "outline": "#7a776f",
+                "tertiary-fixed": "#e7e1e3",
+                "on-primary-container": "#86837f",
+                "surface-tint": "#605e5a",
+                "on-error-container": "#93000a",
+                "on-tertiary": "#ffffff",
+                "text-muted-dark": "rgba(255, 255, 255, 0.55)",
+                "on-background": "#1c1b1b",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed": "#1d1c16",
+                "on-secondary-fixed-variant": "#49473f",
+                "secondary-fixed-dim": "#cbc6bc",
+                "surface-variant": "#e6e2e0",
+                "on-secondary": "#ffffff",
+                "tag-bg": "#f0ede6",
+                "surface-container-highest": "#e6e2e0",
+                "on-primary-fixed-variant": "#484743",
+                "bg-base": "#fafaf8",
+                "on-surface": "#1c1b1b",
+                "on-tertiary-fixed": "#1d1b1d",
+                "tertiary": "#000000",
+                "on-error": "#ffffff",
+                "primary-fixed-dim": "#cac6c1",
+                "tertiary-container": "#1d1b1d",
+                "surface-container": "#f1edec",
+                "on-surface-variant": "#494740"
+            },
+            fontFamily: {
+                "h2": ["Newsreader"],
+                "body-sm": ["Work Sans"],
+                "h1": ["Newsreader"],
+                "body-md": ["Work Sans"],
+                "label-caps": ["Work Sans"],
+                "body-lg": ["Work Sans"],
+                "h3": ["Work Sans"]
+            }
+        }
+    }
+}
+</script>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    body { background-color: #fafaf8; }
+    .metric-ring { transform: rotate(-90deg); }
+    .company-card:hover { border-color: #1a1916; }
+    .review-card:hover { background: #f7f3f1; }
+    .tab-active { border-bottom: 2px solid #1a1916; color: #1a1916; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-on-background">
+<!-- TopAppBar -->
+<header class="bg-[#fafaf8] flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 border-b border-[#e8e6e0]">
+    <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined cursor-pointer text-primary">arrow_back</span>
+        <span class="font-serif text-xl font-black text-[#1a1916]">Nokri</span>
+    </div>
+    <div class="flex items-center gap-3">
+        <button class="p-2 rounded-lg hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-secondary">share</span>
+        </button>
+        <button class="p-2 rounded-lg hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-secondary">bookmark_border</span>
+        </button>
+    </div>
+</header>
+
+<main class="flex-1 max-w-[960px] mx-auto w-full pb-32">
+    <!-- Company Header -->
+    <section class="px-6 py-8 border-b border-border-subtle bg-surface">
+        <div class="flex items-start gap-5 mb-6">
+            <div class="w-20 h-20 bg-surface-container rounded-2xl flex items-center justify-center shadow-sm border border-border-subtle">
+                <span class="font-serif text-3xl font-bold text-primary">L</span>
+            </div>
+            <div class="flex-1">
+                <div class="flex items-start justify-between mb-2">
+                    <div>
+                        <h1 class="font-h1 text-h2 mb-1">Linear</h1>
+                        <p class="font-body-md text-secondary">Project Management Software</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 bg-status-success/10 text-status-success font-label-caps text-[10px] uppercase rounded-full">High Match</span>
+                        <span class="px-3 py-1 bg-tag-bg font-label-caps text-[10px] uppercase rounded-full">A- Grade</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-secondary">
+                    <span class="flex items-center gap-1 text-[13px]">
+                        <span class="material-symbols-outlined text-[16px]">location_on</span>
+                        San Francisco, CA
+                    </span>
+                    <span class="flex items-center gap-1 text-[13px]">
+                        <span class="material-symbols-outlined text-[16px]">public</span>
+                        Linear.app
+                    </span>
+                    <span class="flex items-center gap-1 text-[13px]">
+                        <span class="material-symbols-outlined text-[16px]">group</span>
+                        50-200 employees
+                    </span>
+                    <span class="flex items-center gap-1 text-[13px]">
+                        <span class="material-symbols-outlined text-[16px]">business</span>
+                        Series B
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-4 gap-px bg-border-subtle border border-border-subtle rounded-xl overflow-hidden">
+            <div class="bg-surface p-4 text-center">
+                <p class="font-h1 text-[32px] text-primary mb-1">A</p>
+                <p class="font-label-caps text-[10px] text-secondary uppercase">Culture Score</p>
+            </div>
+            <div class="bg-surface p-4 text-center">
+                <p class="font-h1 text-[32px] text-primary mb-1">$180k</p>
+                <p class="font-label-caps text-[10px] text-secondary uppercase">Median TC</p>
+            </div>
+            <div class="bg-surface p-4 text-center">
+                <p class="font-h1 text-[32px] text-primary mb-1">4.8★</p>
+                <p class="font-label-caps text-[10px] text-secondary uppercase">Glassdoor</p>
+            </div>
+            <div class="bg-surface p-4 text-center">
+                <p class="font-h1 text-[32px] text-primary mb-1">92%</p>
+                <p class="font-label-caps text-[10px] text-secondary uppercase">Would Refer</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs -->
+    <div class="px-6 bg-surface border-b border-border-subtle sticky top-16 z-40">
+        <div class="flex gap-8">
+            <button class="py-4 font-label-caps text-[11px] uppercase tracking-wider text-primary border-b-2 border-primary">Overview</button>
+            <button class="py-4 font-label-caps text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors">Culture</button>
+            <button class="py-4 font-label-caps text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors">Compensation</button>
+            <button class="py-4 font-label-caps text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors">Reviews</button>
+            <button class="py-4 font-label-caps text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors">Jobs</button>
+        </div>
+    </div>
+
+    <div class="px-6 py-8">
+        <!-- AI Insight Banner -->
+        <div class="bg-primary-container p-6 rounded-xl mb-8 border border-primary">
+            <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                <div>
+                    <h3 class="font-label-caps text-[11px] uppercase tracking-wider text-on-primary-container mb-2">AI Insight</h3>
+                    <p class="font-body-md text-surface-container-low leading-relaxed">Linear shows exceptional culture scores for product-minded engineers who value craft and autonomy. The 4-day work week experiment in 2024 was successful. Equity is competitive but base salaries run 10-15% below FAANG. Best fit for engineers who prioritize impact over compensation.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Roles Preview -->
+        <section class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-h3 text-h3">Open Roles</h2>
+                <button class="font-label-caps text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors">View all 12</button>
+            </div>
+            <div class="grid grid-cols-1 gap-3">
+                <div class="company-card bg-white border border-border-subtle rounded-xl p-4 flex items-center justify-between hover:shadow-md transition-all cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary">code</span>
+                        </div>
+                        <div>
+                            <h3 class="font-h3 text-body-md">Senior Frontend Engineer</h3>
+                            <p class="font-body-sm text-secondary">Engineering · Remote · $160-200k</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-1 bg-tag-bg rounded text-[10px] font-label-caps">A Grade</span>
+                        <span class="material-symbols-outlined text-secondary">chevron_right</span>
+                    </div>
+                </div>
+                <div class="company-card bg-white border border-border-subtle rounded-xl p-4 flex items-center justify-between hover:shadow-md transition-all cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary">storage</span>
+                        </div>
+                        <div>
+                            <h3 class="font-h3 text-body-md">Backend Engineer</h3>
+                            <p class="font-body-sm text-secondary">Engineering · Remote · $150-190k</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-1 bg-tag-bg rounded text-[10px] font-label-caps">A- Grade</span>
+                        <span class="material-symbols-outlined text-secondary">chevron_right</span>
+                    </div>
+                </div>
+                <div class="company-card bg-white border border-border-subtle rounded-xl p-4 flex items-center justify-between hover:shadow-md transition-all cursor-pointer">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-secondary">palette</span>
+                        </div>
+                        <div>
+                            <h3 class="font-h3 text-body-md">Product Designer</h3>
+                            <p class="font-body-sm text-secondary">Design · Remote · $140-175k</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-2 py-1 bg-secondary-fixed rounded text-[10px] font-label-caps">B+ Grade</span>
+                        <span class="material-symbols-outlined text-secondary">chevron_right</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Culture Dimensions -->
+        <section class="mb-8">
+            <h2 class="font-h3 text-h3 mb-4">Culture Dimensions</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white border border-border-subtle rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-h3 text-body-md">Craft & Quality</span>
+                        <span class="font-h3 text-primary">9.4</span>
+                    </div>
+                    <div class="h-2 bg-surface-container rounded-full overflow-hidden">
+                        <div class="h-full bg-primary rounded-full" style="width: 94%"></div>
+                    </div>
+                    <p class="font-body-sm text-secondary mt-2 text-[12px]">Obsessive about product excellence and attention to detail</p>
+                </div>
+                <div class="bg-white border border-border-subtle rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-h3 text-body-md">Autonomy</span>
+                        <span class="font-h3 text-primary">9.1</span>
+                    </div>
+                    <div class="h-2 bg-surface-container rounded-full overflow-hidden">
+                        <div class="h-full bg-primary rounded-full" style="width: 91%"></div>
+                    </div>
+                    <p class="font-body-sm text-secondary mt-2 text-[12px]">High trust environment with minimal process overhead</p>
+                </div>
+                <div class="bg-white border border-border-subtle rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-h3 text-body-md">Work-Life Balance</span>
+                        <span class="font-h3 text-primary">8.7</span>
+                    </div>
+                    <div class="h-2 bg-surface-container rounded-full overflow-hidden">
+                        <div class="h-full bg-primary rounded-full" style="width: 87%"></div>
+                    </div>
+                    <p class="font-body-sm text-secondary mt-2 text-[12px]">4-day work week, sustainable pace, no crunch culture</p>
+                </div>
+                <div class="bg-white border border-border-subtle rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-h3 text-body-md">Growth</span>
+                        <span class="font-h3 text-primary">7.8</span>
+                    </div>
+                    <div class="h-2 bg-surface-container rounded-full overflow-hidden">
+                        <div class="h-full bg-secondary rounded-full" style="width: 78%"></div>
+                    </div>
+                    <p class="font-body-sm text-secondary mt-2 text-[12px]">Flat org, fewer promotion layers, lateral growth</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compensation Data -->
+        <section class="mb-8">
+            <h2 class="font-h3 text-h3 mb-4">Compensation Ranges</h2>
+            <div class="bg-white border border-border-subtle rounded-xl overflow-hidden">
+                <div class="grid grid-cols-4 gap-px bg-border-subtle">
+                    <div class="bg-bg-base p-4">
+                        <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Level</p>
+                        <p class="font-h3 text-body-md">Senior</p>
+                    </div>
+                    <div class="bg-bg-base p-4">
+                        <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Base</p>
+                        <p class="font-h3 text-body-md">$160-180k</p>
+                    </div>
+                    <div class="bg-bg-base p-4">
+                        <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Equity</p>
+                        <p class="font-h3 text-body-md">0.05-0.1%</p>
+                    </div>
+                    <div class="bg-bg-base p-4">
+                        <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary mb-2">Total</p>
+                        <p class="font-h3 text-body-md text-status-success">$180-220k</p>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-border-subtle">
+                    <p class="font-body-sm text-secondary text-[12px]">* Ranges based on 23 self-reported salaries from Glassdoor, Levels, and Blind. Equity valued at current 409a. Total includes estimated annual equity vesting.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Reviews -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-h3 text-h3">Recent Reviews</h2>
+                <button class="font-label-caps text-[11px] uppercase tracking-wider text-secondary hover:text-primary transition-colors">View all 127</button>
+            </div>
+            <div class="space-y-3">
+                <div class="review-card bg-white border border-border-subtle rounded-xl p-5 cursor-pointer transition-colors">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px] text-status-success" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="font-h3 text-body-md">5.0</span>
+                            </span>
+                            <span class="text-secondary text-[13px]">·</span>
+                            <span class="text-secondary text-[13px]">Senior Engineer</span>
+                            <span class="text-secondary text-[13px]">·</span>
+                            <span class="text-secondary text-[13px]">2 weeks ago</span>
+                        </div>
+                    </div>
+                    <p class="font-body-md text-[14px] leading-relaxed">"Best engineering culture I've experienced. Small team, huge impact. Everyone cares deeply about craft and the product shows it. Only downside is compensation trails big tech, but the autonomy and 4-day weeks more than make up for it."</p>
+                </div>
+                <div class="review-card bg-white border border-border-subtle rounded-xl p-5 cursor-pointer transition-colors">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px] text-status-success" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="font-h3 text-body-md">4.0</span>
+                            </span>
+                            <span class="text-secondary text-[13px]">·</span>
+                            <span class="text-secondary text-[13px]">Product Designer</span>
+                            <span class="text-secondary text-[13px]">·</span>
+                            <span class="text-secondary text-[13px]">1 month ago</span>
+                        </div>
+                    </div>
+                    <p class="font-body-md text-[14px] leading-relaxed">"Design team is small but mighty. You own your work end-to-end which is refreshing. Fast-paced but not stressful. Would love more design systems investment but overall highly recommend."</p>
+                </div>
+                <div class="review-card bg-white border border-border-subtle rounded-xl p-5 cursor-pointer transition-colors">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[18px] text-status-success" style="font-variation-settings: 'FILL' 1;">star</span>
+                                <span class="font-h3 text-body-md">4.5</span>
+                            </span>
+                            <span class="text-secondary text-[13px]">·</span>
+                            <span class="text-secondary text-[13px]">Engineering Manager</span>
+                            <span class="text-secondary text-[13px]">·</span>
+                            <span class="text-secondary text-[13px]">3 months ago</span>
+                        </div>
+                    </div>
+                    <p class="font-body-md text-[14px] leading-relaxed">"Genuinely mission-driven team. Leadership communicates transparently about company direction. Hard to find this level of trust at other companies. Growth paths are less defined than bigger orgs, but you learn a ton."</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-surface border-t border-border-subtle p-4 z-40">
+    <div class="max-w-[960px] mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <div>
+                <p class="font-label-caps text-[10px] uppercase tracking-wider text-secondary">A- Grade Match</p>
+                <p class="font-h3 text-body-md">Senior Frontend Engineer</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <button class="px-5 py-3 border border-primary text-primary rounded-lg font-label-caps text-[11px] uppercase tracking-wider hover:bg-bg-base transition-colors">
+                Save Job
+            </button>
+            <button class="px-5 py-3 bg-primary text-white rounded-lg font-label-caps text-[11px] uppercase tracking-wider hover:opacity-85 transition-opacity flex items-center gap-2">
+                Start Evaluation
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

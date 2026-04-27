@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+crawl4ai
+litellm
+playwright
+pydantic
+asyncio
+python-dotenv
+python-jobspy
+instructor
+httpx
+beautifulsoup4
+datasketch
+numpy>=1.26.3
+python-toon

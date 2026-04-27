@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;0,900;1,400&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#ebe7e6",
+                        "secondary-fixed": "#e7e2d8",
+                        "surface": "#ffffff",
+                        "tertiary-fixed-dim": "#cac5c8",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fdf8f7",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#ddd9d8",
+                        "surface-bright": "#fdf8f7",
+                        "on-secondary-container": "#65625a",
+                        "surface-container-low": "#f7f3f1",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e6e2dc",
+                        "status-success": "#4ade80",
+                        "primary-container": "#1d1b18",
+                        "inverse-primary": "#cac6c1",
+                        "inverse-surface": "#313030",
+                        "text-on-dark": "#ffffff",
+                        "outline-variant": "#cbc6bd",
+                        "secondary-container": "#e4dfd5",
+                        "on-tertiary-fixed-variant": "#494648",
+                        "on-tertiary-container": "#878385",
+                        "primary": "#000000",
+                        "border-subtle": "#e8e6e0",
+                        "secondary": "#615e56",
+                        "inverse-on-surface": "#f4f0ef",
+                        "on-primary-fixed": "#1d1b18",
+                        "outline": "#7a776f",
+                        "tertiary-fixed": "#e7e1e3",
+                        "on-primary-container": "#86837f",
+                        "surface-tint": "#605e5a",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "text-muted-dark": "rgba(255, 255, 255, 0.55)",
+                        "on-background": "#1c1b1b",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#1d1c16",
+                        "on-secondary-fixed-variant": "#49473f",
+                        "secondary-fixed-dim": "#cbc6bc",
+                        "surface-variant": "#e6e2e0",
+                        "on-secondary": "#ffffff",
+                        "tag-bg": "#f0ede6",
+                        "surface-container-highest": "#e6e2e0",
+                        "on-primary-fixed-variant": "#484743",
+                        "bg-base": "#fafaf8",
+                        "on-surface": "#1c1b1b",
+                        "on-tertiary-fixed": "#1d1b1d",
+                        "tertiary": "#000000",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#cac6c1",
+                        "tertiary-container": "#1d1b1d",
+                        "surface-container": "#f1edec",
+                        "on-surface-variant": "#494740"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "h2": ["Newsreader"],
+                        "body-sm": ["Work Sans"],
+                        "h1": ["Newsreader"],
+                        "body-md": ["Work Sans"],
+                        "label-caps": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "h3": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "h2": ["42px", {"lineHeight": "1.15", "letterSpacing": "-0.5px", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h1": ["62px", {"lineHeight": "1.1", "letterSpacing": "-1px", "fontWeight": "400"}],
+                        "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "body-lg": ["17px", {"lineHeight": "1.7", "fontWeight": "300"}],
+                        "h3": ["15px", {"lineHeight": "1.2", "letterSpacing": "-0.2px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fafaf8;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background-color: #e8e6e0;
+        }
+        .bento-item {
+            background-color: #ffffff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-background selection:bg-secondary-fixed">
+<!-- Top Navigation -->
+<header class="flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 bg-[#fafaf8] border-b border-[#e8e6e0]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">menu</span>
+<span class="font-serif text-xl font-black text-[#1a1916]">Nokri</span>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border-subtle bg-surface-container">
+<img alt="User profile photo" data-alt="professional headshot of a person with a neutral expression against a clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIlA53-0l5qo9fz8zXJKHHujJt0l2H8c-Tfo_-WL0ecrUqgFj-L61bsEvDQfsUyJ_eAwI7LLaenp2Bd_zeJFCSFWt4aIwGdReJhxKwQNcDBBjAdGUvWbtQKWBDwJhBxjg1qP4sQRTJpa5ST8_4nBnwvVxmumeQc-8y96xlFjAEpLScj5VyuQ-EqZxi_CI31_s1EF8NPFGwjWnHaTejWwFeIxcPj_21VLgmzNsBC7TLPsYR5Btt7L4bQkV7_FJA8kqJ-NpWzZgF"/>
+</div>
+</header>
+<main class="max-w-[960px] mx-auto min-h-screen pb-32">
+<!-- Page Header -->
+<section class="px-6 py-8 border-b border-border-subtle">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">LABORATORY ACTIVE</span>
+</div>
+<h1 class="font-h1 text-h2 mb-2">CV Lab</h1>
+<p class="font-body-lg text-body-lg text-secondary">Tailor your professional narrative with precision intelligence.</p>
+</section>
+<!-- Bento Layout for Mobile -->
+<div class="bento-grid border-b border-border-subtle">
+<!-- Master CV Section -->
+<div class="bento-item p-6">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-h3 text-h3 mb-1 uppercase tracking-wider">Master CV</h3>
+<p class="font-body-sm text-body-sm text-on-secondary-container">Your core professional source of truth.</p>
+</div>
+<button class="text-primary hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<div class="aspect-[1/1.414] bg-surface-container-low border border-border-subtle rounded-lg flex flex-col p-6 overflow-hidden relative group">
+<div class="space-y-4 opacity-40">
+<div class="h-4 bg-on-surface-variant w-1/3 rounded"></div>
+<div class="h-2 bg-on-surface-variant w-full rounded"></div>
+<div class="h-2 bg-on-surface-variant w-full rounded"></div>
+<div class="h-2 bg-on-surface-variant w-2/3 rounded"></div>
+<div class="mt-8 space-y-2">
+<div class="h-3 bg-on-surface-variant w-1/4 rounded"></div>
+<div class="h-2 bg-on-surface-variant w-full rounded"></div>
+<div class="h-2 bg-on-surface-variant w-full rounded"></div>
+</div>
+</div>
+<div class="absolute inset-0 bg-surface/40 backdrop-blur-[1px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-primary text-white px-4 py-2 text-label-caps rounded">PREVIEW MASTER</button>
+</div>
+</div>
+</div>
+<!-- Tailor Interface Section -->
+<div class="bento-item p-6 bg-surface-container-lowest">
+<h3 class="font-h3 text-h3 mb-4 uppercase tracking-wider">Tailor New Version</h3>
+<div class="space-y-4">
+<div class="group">
+<label class="font-label-caps text-label-caps mb-2 block">Job Description</label>
+<textarea class="w-full bg-bg-base border border-border-subtle p-4 font-body-sm focus:ring-0 focus:border-primary resize-none placeholder:text-outline-variant" placeholder="Paste the job description here to initiate AI alignment..." rows="6"></textarea>
+</div>
+<button class="w-full bg-primary text-white py-4 font-label-caps tracking-widest flex items-center justify-center gap-2 hover:bg-zinc-800 transition-colors">
+<span class="material-symbols-outlined text-[18px]">auto_fix</span>
+                        TAILOR CV
+                    </button>
+</div>
+</div>
+<!-- Job Specific Versions -->
+<div class="bento-item p-6">
+<h3 class="font-h3 text-h3 mb-4 uppercase tracking-wider">Specific Versions</h3>
+<div class="space-y-1">
+<!-- Version Item -->
+<div class="flex items-center justify-between p-4 border border-border-subtle hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-12 bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">description</span>
+</div>
+<div>
+<div class="font-h3 text-body-md">Senior Product Designer</div>
+<div class="font-body-sm text-[11px] text-on-secondary-container">Tailored 2h ago • 98% Match</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-secondary-container">chevron_right</span>
+</div>
+<!-- Version Item -->
+<div class="flex items-center justify-between p-4 border border-border-subtle hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-12 bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">description</span>
+</div>
+<div>
+<div class="font-h3 text-body-md">UX Strategy Lead</div>
+<div class="font-body-sm text-[11px] text-on-secondary-container">Tailored Dec 12 • 92% Match</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-secondary-container">chevron_right</span>
+</div>
+<!-- Version Item -->
+<div class="flex items-center justify-between p-4 border border-border-subtle hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-12 bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">description</span>
+</div>
+<div>
+<div class="font-h3 text-body-md">Creative Director</div>
+<div class="font-body-sm text-[11px] text-on-secondary-container">Tailored Nov 28 • 85% Match</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-secondary-container">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Document Preview Overlay (Contextual View) -->
+<div class="bento-item p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-h3 text-h3 uppercase tracking-wider">Active Preview</h3>
+<div class="flex gap-2">
+<button class="p-2 border border-border-subtle hover:bg-bg-base">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+<button class="p-2 border border-border-subtle hover:bg-bg-base">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+<div class="bg-white shadow-xl border border-border-subtle p-8 min-h-[400px]">
+<header class="border-b-2 border-primary pb-4 mb-6">
+<h2 class="font-serif text-2xl font-bold">ALEXANDER VANCE</h2>
+<p class="font-label-caps text-on-secondary-container">PRODUCT DESIGNER &amp; STRATEGIST</p>
+</header>
+<div class="space-y-6">
+<section>
+<h4 class="font-label-caps border-b border-border-subtle mb-2">EXPERIENCE</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between font-h3 text-body-sm">
+<span>Senior Designer @ TechFlow</span>
+<span class="text-on-secondary-container">2021 — Pres.</span>
+</div>
+<p class="text-[12px] leading-relaxed mt-1 text-on-secondary-container">Led design for core AI workspace features, resulting in a 40% increase in user retention across enterprise segments.</p>
+</div>
+</div>
+</section>
+<section>
+<h4 class="font-label-caps border-b border-border-subtle mb-2">SKILLS</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container-high text-[10px] font-medium">SYSTEMS DESIGN</span>
+<span class="px-2 py-1 bg-surface-container-high text-[10px] font-medium">STRATEGY</span>
+<span class="px-2 py-1 bg-surface-container-high text-[10px] font-medium">PROTOTYPING</span>
+</div>
+</section>
+</div>
+</div>
+<div class="mt-6 flex gap-3">
+<button class="flex-1 bg-primary text-white py-3 font-label-caps text-center hover:opacity-90">DOWNLOAD PDF</button>
+<button class="flex-1 border border-primary text-primary py-3 font-label-caps text-center hover:bg-bg-base">EDIT TEXT</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#fafaf8] border-t border-[#e8e6e0]">
+<div class="max-w-[960px] mx-auto py-12 px-6 flex flex-col gap-6 items-center">
+<div class="flex gap-6">
+<a class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-[#1a1916]" href="#">Privacy</a>
+<a class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-[#1a1916]" href="#">Terms</a>
+<a class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-[#1a1916]" href="#">Support</a>
+</div>
+<p class="font-sans text-[10px] uppercase tracking-tighter text-zinc-400">© 2024 Nokri. Structured Intelligence.</p>
+</div>
+</footer>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-[#fafaf8] border-t border-[#e8e6e0] h-20 px-6 flex items-center justify-between z-50">
+<div class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Dashboard</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Evaluation</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span class="font-sans text-[10px] uppercase tracking-widest">CV Lab</span>
+<div class="w-1 h-1 rounded-full bg-primary mt-0.5"></div>
+</div>
+<div class="flex flex-col items-center gap-1 text-zinc-500">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-sans text-[10px] uppercase tracking-widest font-semibold">Tracker</span>
+</div>
+</nav>
+</body></html>

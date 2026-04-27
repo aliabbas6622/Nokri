@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,700;0,800;1,400;1,800&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "surface-container-high": "#ebe7e6",
+                "secondary-fixed": "#e7e2d8",
+                "surface": "#ffffff",
+                "tertiary-fixed-dim": "#cac5c8",
+                "surface-container-lowest": "#ffffff",
+                "background": "#fdf8f7",
+                "on-primary": "#ffffff",
+                "surface-dim": "#ddd9d8",
+                "surface-bright": "#fdf8f7",
+                "on-secondary-container": "#65625a",
+                "surface-container-low": "#f7f3f1",
+                "error": "#ba1a1a",
+                "primary-fixed": "#e6e2dc",
+                "status-success": "#4ade80",
+                "primary-container": "#1d1b18",
+                "inverse-primary": "#cac6c1",
+                "inverse-surface": "#313030",
+                "text-on-dark": "#ffffff",
+                "outline-variant": "#cbc6bd",
+                "secondary-container": "#e4dfd5",
+                "on-tertiary-fixed-variant": "#494648",
+                "on-tertiary-container": "#878385",
+                "primary": "#000000",
+                "border-subtle": "#e8e6e0",
+                "secondary": "#615e56",
+                "inverse-on-surface": "#f4f0ef",
+                "on-primary-fixed": "#1d1b18",
+                "outline": "#7a776f",
+                "tertiary-fixed": "#e7e1e3",
+                "on-primary-container": "#86837f",
+                "surface-tint": "#605e5a",
+                "on-error-container": "#93000a",
+                "on-tertiary": "#ffffff",
+                "text-muted-dark": "rgba(255, 255, 255, 0.55)",
+                "on-background": "#1c1b1b",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed": "#1d1c16",
+                "on-secondary-fixed-variant": "#49473f",
+                "secondary-fixed-dim": "#cbc6bc",
+                "surface-variant": "#e6e2e0",
+                "on-secondary": "#ffffff",
+                "tag-bg": "#f0ede6",
+                "surface-container-highest": "#e6e2e0",
+                "on-primary-fixed-variant": "#484743",
+                "bg-base": "#fafaf8",
+                "on-surface": "#1c1b1b",
+                "on-tertiary-fixed": "#1d1b1d",
+                "tertiary": "#000000",
+                "on-error": "#ffffff",
+                "primary-fixed-dim": "#cac6c1",
+                "tertiary-container": "#1d1b1d",
+                "surface-container": "#f1edec",
+                "on-surface-variant": "#494740"
+            },
+            fontFamily: {
+                "h2": ["Newsreader"],
+                "body-sm": ["Work Sans"],
+                "h1": ["Newsreader"],
+                "body-md": ["Work Sans"],
+                "label-caps": ["Work Sans"],
+                "body-lg": ["Work Sans"],
+                "h3": ["Work Sans"]
+            }
+        }
+    }
+}
+</script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+        background-color: #fafaf8;
+    }
+    .step-dot {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .step-dot.active {
+        width: 32px;
+        background: #1a1916;
+    }
+    .slide-in {
+        animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    .fade-in {
+        animation: fadeIn 0.4s ease-out forwards;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .card-hover {
+        transition: all 0.2s ease;
+    }
+    .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    .card-hover.selected {
+        border-color: #1a1916;
+        background: #f7f3f1;
+    }
+    .progress-fill {
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: #1a1916;
+    }
+</style>
+</head>
+<body class="min-h-screen flex flex-col font-body-md text-on-background">
+<!-- Top Bar -->
+<header class="px-6 py-4 flex justify-between items-center border-b border-border-subtle bg-surface">
+    <div class="flex items-center gap-2">
+        <span class="font-serif text-lg font-bold text-[#1a1916]">Nokri</span>
+    </div>
+    <button class="text-secondary hover:text-primary transition-colors font-label-caps text-[11px] uppercase tracking-wider">
+        Skip setup
+    </button>
+</header>
+
+<!-- Progress Indicator -->
+<div class="px-6 py-4 bg-surface border-b border-border-subtle">
+    <div class="max-w-md mx-auto">
+        <div class="flex items-center justify-between mb-3">
+            <span class="font-label-caps text-[10px] text-secondary uppercase tracking-wider">Step 2 of 4</span>
+            <span class="font-label-caps text-[10px] text-secondary uppercase tracking-wider">50%</span>
+        </div>
+        <div class="h-1 bg-secondary-fixed rounded-full overflow-hidden">
+            <div class="h-full bg-primary rounded-full progress-fill" style="width: 50%"></div>
+        </div>
+    </div>
+</div>
+
+<main class="flex-1 flex items-center justify-center px-6 py-12">
+    <div class="w-full max-w-2xl">
+        <!-- Step 2: Career Goals -->
+        <div class="slide-in">
+            <div class="text-center mb-10">
+                <div class="w-16 h-16 bg-secondary-fixed rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <span class="material-symbols-outlined text-[28px] text-secondary" style="font-variation-settings: 'FILL' 1;">flag</span>
+                </div>
+                <h1 class="font-h1 text-h2 mb-3">What are your career goals?</h1>
+                <p class="font-body-lg text-secondary max-w-md mx-auto">Help us understand your direction so we can evaluate offers against what matters most to you.</p>
+            </div>
+
+            <div class="space-y-3">
+                <!-- Goal Option -->
+                <div class="card-hover border border-border-subtle rounded-xl p-5 cursor-pointer bg-surface selected" onclick="selectGoal(this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-secondary">payments</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-h3 text-body-md mb-1">Maximize compensation</h3>
+                            <p class="font-body-sm text-secondary">Prioritize salary, equity, and total compensation in role evaluation</p>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center flex-shrink-0">
+                            <div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goal Option -->
+                <div class="card-hover border border-border-subtle rounded-xl p-5 cursor-pointer bg-surface" onclick="selectGoal(this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-secondary">trending_up</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-h3 text-body-md mb-1">Fast career growth</h3>
+                            <p class="font-body-sm text-secondary">Focus on roles with clear advancement paths and learning opportunities</p>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border-2 border-border-subtle flex-shrink-0"></div>
+                    </div>
+                </div>
+
+                <!-- Goal Option -->
+                <div class="card-hover border border-border-subtle rounded-xl p-5 cursor-pointer bg-surface" onclick="selectGoal(this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-secondary">balance</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-h3 text-body-md mb-1">Work-life balance</h3>
+                            <p class="font-body-sm text-secondary">Prioritize roles with sustainable hours, remote flexibility, and PTO</p>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border-2 border-border-subtle flex-shrink-0"></div>
+                    </div>
+                </div>
+
+                <!-- Goal Option -->
+                <div class="card-hover border border-border-subtle rounded-xl p-5 cursor-pointer bg-surface" onclick="selectGoal(this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-secondary">workspace_premium</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-h3 text-body-md mb-1">Prestige & impact</h3>
+                            <p class="font-body-sm text-secondary">Target high-craft teams at top-tier companies with meaningful work</p>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border-2 border-border-subtle flex-shrink-0"></div>
+                    </div>
+                </div>
+
+                <!-- Goal Option -->
+                <div class="card-hover border border-border-subtle rounded-xl p-5 cursor-pointer bg-surface" onclick="selectGoal(this)">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-secondary">security</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-h3 text-body-md mb-1">Stability & security</h3>
+                            <p class="font-body-sm text-secondary">Focus on established companies with track records of success</p>
+                        </div>
+                        <div class="w-5 h-5 rounded-full border-2 border-border-subtle flex-shrink-0"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex items-center justify-between mt-10 pt-6 border-t border-border-subtle">
+                <button class="flex items-center gap-2 text-secondary hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    <span class="font-label-caps text-[11px] uppercase tracking-wider">Back</span>
+                </button>
+                <button class="bg-primary text-white px-8 py-3 rounded-lg font-label-caps text-[11px] uppercase tracking-wider hover:opacity-85 transition-opacity flex items-center gap-2">
+                    Continue
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Decorative Background Element -->
+<div class="fixed bottom-0 left-0 right-0 h-64 pointer-events-none overflow-hidden opacity-30">
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+
+<script>
+function selectGoal(element) {
+    // Remove selected state from all cards
+    document.querySelectorAll('.card-hover').forEach(card => {
+        card.classList.remove('selected');
+        const radio = card.querySelector('.w-5.h-5');
+        if (radio) {
+            radio.classList.remove('border-primary');
+            radio.classList.add('border-border-subtle');
+            const inner = radio.querySelector('.bg-primary');
+            if (inner) inner.classList.remove('bg-primary');
+        }
+    });
+
+    // Add selected state to clicked card
+    element.classList.add('selected');
+    const radio = element.querySelector('.w-5.h-5');
+    if (radio) {
+        radio.classList.remove('border-border-subtle');
+        radio.classList.add('border-primary');
+        const inner = document.createElement('div');
+        inner.className = 'w-2.5 h-2.5 rounded-full bg-primary';
+        radio.appendChild(inner);
+    }
+}
+</script>
+</body>
+</html>
