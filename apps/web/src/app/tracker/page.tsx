@@ -1,6 +1,49 @@
 'use client';
 
+import { useState, useEffect } from 'react';
+import { supabase } from '@/lib/supabase';
+import { discoverJobs } from '@/lib/api';
+
 export default function TrackerPage() {
+  const [loading, setLoading] = useState(true);
+  const [trackingData, setTrackingData] = useState<any[]>([]);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchLocation, setSearchLocation] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
+
+  useEffect(() => {
+    fetchTracking();
+  }, []);
+
+  async function fetchTracking() {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from('application_tracking')
+      .select('*, job_listings(*)');
+    if (data) setTrackingData(data);
+    setLoading(false);
+  }
+
+  const handleSearch = async () => {
+    setIsSearching(true);
+    try {
+      await discoverJobs(searchQuery, searchLocation);
+      await fetchTracking(); // Refresh
+      setShowSearch(false);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  const sections = [
+    { label: 'Offer', color: 'bg-[#4ade80]', filter: (t: any) => t.status === 'Offer' },
+    { label: 'Interview', color: 'bg-[#000]', filter: (t: any) => t.stage === 'Interview' },
+    { label: 'Applied', color: 'bg-[#ebe7e6]', filter: (t: any) => t.status === 'Applied' && t.stage === 'Initial' },
+  ];
+
   return (
     <div className="min-h-screen bg-[#fafaf8]">
       {/* Header */}
@@ -16,124 +59,90 @@ export default function TrackerPage() {
 
       <main className="max-w-[960px] mx-auto px-6 pt-8 pb-32">
         {/* Screen Header */}
-        <div className="mb-10">
-          <h2 className="font-serif text-[62px] leading-tight mb-2" style={{ fontFamily: 'Newsreader, serif', fontWeight: 400 }}>Application Tracker</h2>
-          <p className="text-[13px] text-[#494740] max-w-xs">Monitoring 14 active job cycles across 4 stages of evaluation.</p>
+        <div className="mb-10 flex justify-between items-end">
+          <div>
+            <h2 className="font-serif text-[62px] leading-tight mb-2" style={{ fontFamily: 'Newsreader, serif', fontWeight: 400 }}>Application Tracker</h2>
+            <p className="text-[13px] text-[#494740] max-w-xs">Monitoring {trackingData.length} active job cycles.</p>
+          </div>
+          <button
+            onClick={() => setShowSearch(true)}
+            className="bg-[#000] text-white px-6 py-2 text-[11px] tracking-[0.1em] rounded uppercase"
+          >
+            Discover Jobs
+          </button>
         </div>
+
+        {/* Search Modal (Simple) */}
+        {showSearch && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60] p-6">
+            <div className="bg-white p-8 w-full max-w-md space-y-4">
+              <h3 className="font-serif text-2xl">Find New Opportunities</h3>
+              <input
+                className="w-full border p-3 text-sm"
+                placeholder="Role (e.g. Software Engineer)"
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+              />
+              <input
+                className="w-full border p-3 text-sm"
+                placeholder="Location (e.g. Remote)"
+                value={searchLocation}
+                onChange={e => setSearchLocation(e.target.value)}
+              />
+              <div className="flex gap-2 pt-4">
+                <button
+                  onClick={() => setShowSearch(false)}
+                  className="flex-1 border py-2 text-[11px] tracking-widest uppercase"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSearch}
+                  disabled={isSearching}
+                  className="flex-1 bg-black text-white py-2 text-[11px] tracking-widest uppercase disabled:opacity-50"
+                >
+                  {isSearching ? 'Searching...' : 'Search'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Status Categories */}
         <div className="space-y-12">
-          {/* Offer */}
-          <section>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#4ade80]"></span>
-              <h3 className="text-[11px] tracking-[0.1em] uppercase text-[#494740]">Offer · 1</h3>
-            </div>
-            <div className="grid grid-cols-1 gap-1 bg-[#e8e6e0] border border-[#e8e6e0] overflow-hidden rounded">
-              <div className="bg-white p-4 flex items-center justify-between group cursor-pointer hover:bg-[#fafaf8] transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-[#f1edec] flex items-center justify-center rounded">
-                    <span className="material-symbols-outlined text-[#7a776f]">domain</span>
-                  </div>
-                  <div>
-                    <h4 className="text-[15px] font-medium text-[#1c1b1b]">Senior Product Designer</h4>
-                    <p className="text-[13px] text-[#494740]">Linear · Sep 12</p>
-                  </div>
+          {sections.map(section => {
+            const jobs = trackingData.filter(section.filter);
+            return (
+              <section key={section.label}>
+                <div className="flex items-center gap-2 mb-4">
+                  <span className={`w-2 h-2 rounded-full ${section.color}`}></span>
+                  <h3 className="text-[11px] tracking-[0.1em] uppercase text-[#494740]">{section.label} · {jobs.length}</h3>
                 </div>
-                <div className="flex flex-col items-end gap-1">
-                  <span className="px-2 py-0.5 bg-[#000] text-white text-[9px] tracking-[0.1em] rounded">A+ GRADE</span>
-                  <span className="material-symbols-outlined text-[#494740] group-hover:translate-x-1 transition-transform">chevron_right</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Onsite */}
-          <section>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#000]"></span>
-              <h3 className="text-[11px] tracking-[0.1em] uppercase text-[#494740]">Onsite · 3</h3>
-            </div>
-            <div className="grid grid-cols-1 gap-1 bg-[#e8e6e0] border border-[#e8e6e0] overflow-hidden rounded">
-              {[
-                { title: 'Staff Engineer', company: 'Stripe', date: 'Sep 08', grade: 'A GRADE', bg: 'bg-tag-bg' },
-                { title: 'Data Architect', company: 'Snowflake', date: 'Sep 05', grade: 'B+ GRADE', bg: 'bg-tag-bg' },
-              ].map((job, i) => (
-                <div key={job.title} className={`bg-white p-4 flex items-center justify-between cursor-pointer hover:bg-[#fafaf8] transition-colors ${i > 0 ? 'border-t border-[#e8e6e0]' : ''}`}>
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-[#f1edec] flex items-center justify-center rounded">
-                      <span className="material-symbols-outlined text-[#7a776f]">{i === 0 ? 'token' : 'database'}</span>
+                <div className="grid grid-cols-1 gap-1 bg-[#e8e6e0] border border-[#e8e6e0] overflow-hidden rounded">
+                  {jobs.length > 0 ? jobs.map((t, i) => (
+                    <div key={t.id} className="bg-white p-4 flex items-center justify-between group cursor-pointer hover:bg-[#fafaf8] transition-colors">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 bg-[#f1edec] flex items-center justify-center rounded">
+                          <span className="material-symbols-outlined text-[#7a776f]">domain</span>
+                        </div>
+                        <div>
+                          <h4 className="text-[15px] font-medium text-[#1c1b1b]">{t.job_listings?.title}</h4>
+                          <p className="text-[13px] text-[#494740]">{t.job_listings?.company} · {new Date(t.created_at).toLocaleDateString()}</p>
+                        </div>
+                      </div>
+                      <div className="flex flex-col items-end gap-1">
+                        <span className="material-symbols-outlined text-[#494740] group-hover:translate-x-1 transition-transform">chevron_right</span>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="text-[15px] font-medium text-[#1c1b1b]">{job.title}</h4>
-                      <p className="text-[13px] text-[#494740]">{job.company} · {job.date}</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-col items-end gap-1">
-                    <span className={`px-2 py-0.5 ${job.bg} text-[#494648] text-[9px] tracking-[0.1em] rounded`}>{job.grade}</span>
-                    <span className="material-symbols-outlined text-[#494740]">chevron_right</span>
-                  </div>
+                  )) : (
+                    <div className="bg-white p-8 text-center text-[13px] text-[#494740]">No items in this stage.</div>
+                  )}
                 </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Technical */}
-          <section>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full border border-[#7a776f]"></span>
-              <h3 className="text-[11px] tracking-[0.1em] uppercase text-[#494740]">Technical · 4</h3>
-            </div>
-            <div className="bg-white border border-[#e8e6e0] overflow-hidden rounded">
-              <div className="p-4 flex items-center justify-between cursor-pointer hover:bg-[#fafaf8] transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-[#f1edec] flex items-center justify-center rounded">
-                    <span className="material-symbols-outlined text-[#7a776f]">bolt</span>
-                  </div>
-                  <div>
-                    <h4 className="text-[15px] font-medium text-[#1c1b1b]">Frontend Lead</h4>
-                    <p className="text-[13px] text-[#494740]">Vercel · Aug 28</p>
-                  </div>
-                </div>
-                <div className="flex flex-col items-end gap-1">
-                  <span className="px-2 py-0.5 bg-tag-bg text-[#494648] text-[9px] tracking-[0.1em] rounded">A- GRADE</span>
-                  <span className="material-symbols-outlined text-[#494740]">chevron_right</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Screening */}
-          <section>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#ebe7e6]"></span>
-              <h3 className="text-[11px] tracking-[0.1em] uppercase text-[#494740]">Screening · 6</h3>
-            </div>
-            <div className="bg-white border border-[#e8e6e0] overflow-hidden rounded">
-              <div className="p-4 flex items-center justify-between cursor-pointer hover:bg-[#fafaf8] transition-colors">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-[#f1edec] flex items-center justify-center rounded">
-                    <span className="material-symbols-outlined text-[#7a776f]">architecture</span>
-                  </div>
-                  <div>
-                    <h4 className="text-[15px] font-medium text-[#1c1b1b]">UX Researcher</h4>
-                    <p className="text-[13px] text-[#494740]">Figma · Aug 24</p>
-                  </div>
-                </div>
-                <div className="flex flex-col items-end gap-1">
-                  <span className="px-2 py-0.5 bg-tag-bg text-[#494648] text-[9px] tracking-[0.1em] rounded">B GRADE</span>
-                  <span className="material-symbols-outlined text-[#494740]">chevron_right</span>
-                </div>
-              </div>
-            </div>
-          </section>
+              </section>
+            );
+          })}
         </div>
       </main>
-
-      {/* FAB */}
-      <button className="fixed right-6 bottom-24 w-14 h-14 bg-[#000] text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform z-40">
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'wght' 600" }}>add</span>
-      </button>
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 w-full bg-[#fafaf8] border-t border-[#e8e6e0] h-16 flex items-center justify-around px-2 z-50 md:hidden">

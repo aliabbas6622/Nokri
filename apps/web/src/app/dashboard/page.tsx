@@ -1,9 +1,62 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { supabase } from '@/lib/supabase';
 
 export default function DashboardPage() {
-  const [loading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState({
+    interviews: 0,
+    offers: 0,
+    active: 0,
+    leads: 0,
+  });
+  const [recentEvaluations, setRecentEvaluations] = useState<any[]>([]);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        // Fetch stats from application_tracking
+        const { data: trackingData, error: trackingError } = await supabase
+          .from('application_tracking')
+          .select('status, stage');
+
+        if (trackingData) {
+          const newStats = {
+            interviews: trackingData.filter(t => t.stage === 'Interview').length,
+            offers: trackingData.filter(t => t.status === 'Offer').length,
+            active: trackingData.filter(t => t.status === 'Applied' || t.status === 'Interview').length,
+            leads: 0, // Will fetch from job_listings
+          };
+
+          // Fetch leads from job_listings (jobs not yet in tracking)
+          const { count: jobCount } = await supabase
+            .from('job_listings')
+            .select('*', { count: 'exact', head: true });
+
+          newStats.leads = (jobCount || 0) - trackingData.length;
+          setStats(newStats);
+        }
+
+        // Fetch recent evaluations (CVs)
+        const { data: cvData } = await supabase
+          .from('cvs')
+          .select('*, job_listings(title, company)')
+          .order('id', { ascending: false })
+          .limit(4);
+
+        if (cvData) {
+          setRecentEvaluations(cvData);
+        }
+      } catch (err) {
+        console.error('Error fetching dashboard data:', err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchData();
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#fafaf8]">
@@ -25,45 +78,13 @@ export default function DashboardPage() {
           <h1 className="font-serif text-[42px] leading-none" style={{ fontFamily: 'Newsreader, serif', fontWeight: 400 }}>Dashboard</h1>
         </section>
 
-        {/* Search Velocity Chart */}
-        <section className="bg-white border border-[#e8e6e0] p-6 flex flex-col gap-6">
-          <div className="flex justify-between items-end">
-            <div className="flex flex-col">
-              <h3 className="text-[15px] font-medium text-primary">Search Velocity</h3>
-              <p className="text-[13px] text-[#494740]">Applications submitted per week</p>
-            </div>
-            <div className="flex items-center gap-1 text-[#4ade80]">
-              <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>trending_up</span>
-              <span className="text-[11px] tracking-[0.1em]">+12%</span>
-            </div>
-          </div>
-          <div className="h-32 flex items-end justify-between gap-2 pt-4">
-            {[
-              { label: 'W1', height: '40%' },
-              { label: 'W2', height: '65%' },
-              { label: 'W3', height: '55%' },
-              { label: 'W4', height: '85%', active: true },
-              { label: 'W5', height: '30%' },
-              { label: 'W6', height: '70%' },
-            ].map((week) => (
-              <div key={week.label} className="flex-1 flex flex-col items-center gap-2">
-                <div
-                  className={`w-full h-[${week.height}] ${week.active ? 'bg-[#000]' : 'bg-[#e7e2d8]'}`}
-                  style={{ height: week.height }}
-                ></div>
-                <span className="text-[9px] tracking-[0.1em]">{week.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Pipeline Status Cards */}
         <section className="grid grid-cols-2 gap-px bg-[#e8e6e0] border border-[#e8e6e0]">
           {[
-            { label: 'Interviews', value: '5', icon: 'calendar_today', suffix: 'Scheduled this month' },
-            { label: 'Offers', value: '2', icon: 'workspace_premium', suffix: 'Pending review' },
-            { label: 'Active', value: '14', icon: 'near_me', suffix: 'Live applications' },
-            { label: 'Leads', value: '32', icon: 'explore', suffix: 'In discovery' },
+            { label: 'Interviews', value: stats.interviews.toString(), icon: 'calendar_today', suffix: 'Scheduled this month' },
+            { label: 'Offers', value: stats.offers.toString(), icon: 'workspace_premium', suffix: 'Pending review' },
+            { label: 'Active', value: stats.active.toString(), icon: 'near_me', suffix: 'Live applications' },
+            { label: 'Leads', value: stats.leads.toString(), icon: 'explore', suffix: 'In discovery' },
           ].map((card) => (
             <div key={card.label} className="bg-white p-6 flex flex-col gap-2">
               <span className="text-[11px] tracking-[0.1em] uppercase text-[#494740]">{card.label}</span>
@@ -83,22 +104,23 @@ export default function DashboardPage() {
             <a href="/cv-lab" className="text-[#615e56] text-[11px] tracking-[0.1em] border-b border-[#615e56] pb-px">View Lab</a>
           </div>
           <div className="flex flex-col border border-[#e8e6e0] divide-y divide-[#e8e6e0]">
-            {[
-              { title: 'Senior UX Architect', company: 'Stripe', time: '2d ago', grade: 'A', gradeBg: 'bg-[#000] text-white' },
-              { title: 'Product Lead', company: 'Linear', time: '4d ago', grade: 'B', gradeBg: 'bg-white text-[#000] border border-[#e8e6e0]' },
-              { title: 'Frontend Engineer', company: 'Vercel', time: '1w ago', grade: 'A', gradeBg: 'bg-white text-[#000] border border-[#e8e6e0]' },
-              { title: 'Systems Designer', company: 'Adobe', time: '1w ago', grade: 'D', gradeBg: 'bg-[#ffdad6] text-[#ba1a1a]' },
-            ].map((item) => (
-              <a key={item.title} href="/evaluation" className="bg-white p-4 flex items-center justify-between hover:bg-[#f7f3f1] transition-colors cursor-pointer">
-                <div className="flex flex-col gap-1">
-                  <span className="text-[15px] font-medium text-primary">{item.title}</span>
-                  <span className="text-[13px] text-[#494740]">{item.company} • Applied {item.time}</span>
-                </div>
-                <div className={`w-10 h-10 border flex items-center justify-center font-serif text-lg font-bold ${item.gradeBg}`}>
-                  {item.grade}
-                </div>
-              </a>
-            ))}
+            {recentEvaluations.length > 0 ? (
+              recentEvaluations.map((item) => (
+                <a key={item.id} href={`/evaluation?id=${item.id}`} className="bg-white p-4 flex items-center justify-between hover:bg-[#f7f3f1] transition-colors cursor-pointer">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[15px] font-medium text-primary">{item.job_listings?.title}</span>
+                    <span className="text-[13px] text-[#494740]">{item.job_listings?.company}</span>
+                  </div>
+                  <div className={`w-10 h-10 border flex items-center justify-center font-serif text-lg font-bold bg-white text-[#000] border-[#e8e6e0]`}>
+                    A
+                  </div>
+                </a>
+              ))
+            ) : (
+              <div className="bg-white p-8 text-center text-[#494740] text-[13px]">
+                No evaluations yet. Go to CV Lab to start.
+              </div>
+            )}
           </div>
         </section>
       </main>
@@ -122,11 +144,6 @@ export default function DashboardPage() {
           <span className="text-[10px] uppercase tracking-widest font-semibold">Track</span>
         </a>
       </nav>
-
-      {/* FAB */}
-      <button className="fixed bottom-20 right-6 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform z-40">
-        <span className="material-symbols-outlined">add</span>
-      </button>
     </div>
   );
 }
