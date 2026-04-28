@@ -8,7 +8,7 @@ export default function CVLabPage() {
   const [loading, setLoading] = useState(false);
   const [jobs, setJobs] = useState<any[]>([]);
   const [selectedJobId, setSelectedJobId] = useState<number | null>(null);
-  const [userEmail] = useState('demo@example.com'); // In a real app, this would be from Auth
+  const [userEmail] = useState('ali.abbas@example.com'); // In a real app, this would be from Auth
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
   const [template, setTemplate] = useState<'modern' | 'minimal' | 'classic'>('modern');
