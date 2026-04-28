@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from agents import orchestrator
 from agents.token_tracker import tracker
+from database import save_job_listings
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -35,6 +36,7 @@ class DiscoverRequest(BaseModel):
     limit: int = Field(default=20, ge=1, le=50)
     max_age_days: int = Field(default=30, ge=1, le=90)
     structured_only: bool = False
+    save_to_db: bool = True
 
 @app.get("/health")
 async def health():
@@ -63,6 +65,12 @@ async def discover(request: DiscoverRequest):
             location=request.location,
             limit=request.limit
         )
+
+        if request.save_to_db and jobs:
+            saved_jobs = await save_job_listings(jobs)
+            # Replace jobs with saved ones to include IDs
+            jobs = saved_jobs
+
         return {
             "jobs": jobs,
             "count": len(jobs),
@@ -74,7 +82,7 @@ async def discover(request: DiscoverRequest):
         }
     except Exception as e:
         print(f"ERROR in /discover: {str(e)}", file=sys.stderr)
-        raise HTTPException(status_code=500, detail="Internal processing error")
+        raise HTTPException(status_code=500, detail=f"Internal processing error: {str(e)}")
 
 if __name__ == "__main__":
     import uvicorn
