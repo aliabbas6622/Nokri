@@ -1,9 +1,56 @@
 'use client';
 
 import { useState } from 'react';
+import { JobCard, JobListing } from '@/components/pipeline/JobCard';
 
 export default function DashboardPage() {
   const [loading] = useState(false);
+
+  // Demo data for integration check
+  const demoJobs: JobListing[] = [
+    {
+      id: 1,
+      title: 'Senior UX Architect',
+      company: 'Stripe',
+      location: 'San Francisco, CA',
+      job_type: 'Full-time',
+      jd_text: 'We are looking for a Senior UX Architect to join our team. You will be responsible for designing complex payment flows used by millions of businesses. Requirements: 10 years exp...',
+      source: 'Direct',
+      date_posted: '2d ago',
+      red_flags: {
+        unpaid_probation: false,
+        fake_remote: true,
+        fake_remote_evidence: 'Listed as remote but requires 3 days in office per week',
+        vague_scope: false,
+        excessive_experience: true,
+        excessive_experience_evidence: '15 years of React experience required (React is 11 years old)',
+        unpaid_trial_task: false,
+        salary_hidden: true,
+        overall_risk_score: 45,
+        flags_count: 3
+      }
+    },
+    {
+      id: 2,
+      title: 'Frontend Engineer',
+      company: 'Linear',
+      location: 'Remote',
+      job_type: 'Full-time',
+      jd_text: 'Linear is looking for high-quality frontend engineers to help us build the best issue tracker in the world.',
+      source: 'JobSpy',
+      date_posted: '4d ago',
+      red_flags: {
+        flags_count: 0,
+        overall_risk_score: 0,
+        salary_hidden: false,
+        unpaid_probation: false,
+        fake_remote: false,
+        vague_scope: false,
+        excessive_experience: false,
+        unpaid_trial_task: false
+      }
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-[#fafaf8]">
@@ -23,6 +70,23 @@ export default function DashboardPage() {
         <section className="flex flex-col gap-1">
           <p className="text-[11px] tracking-[0.1em] uppercase text-[#494740]">Overview</p>
           <h1 className="font-serif text-[42px] leading-none" style={{ fontFamily: 'Newsreader, serif', fontWeight: 400 }}>Dashboard</h1>
+        </section>
+
+        {/* Discovery Feed */}
+        <section className="flex flex-col gap-6">
+          <div className="flex justify-between items-center">
+            <h2 className="text-[15px] font-medium text-primary">Discover New Leads</h2>
+            <div className="flex gap-2">
+               <span className="text-[11px] tracking-[0.1em] uppercase text-[#9a978f]">Filter: Red Flags</span>
+               <span className="material-symbols-outlined text-sm text-[#9a978f]">filter_list</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {demoJobs.map(job => (
+              <JobCard key={job.id} job={job} />
+            ))}
+          </div>
         </section>
 
         {/* Search Velocity Chart */}
@@ -74,32 +138,6 @@ export default function DashboardPage() {
               <p className="text-[13px] text-[#494740]">{card.suffix}</p>
             </div>
           ))}
-        </section>
-
-        {/* Recent Evaluations */}
-        <section className="flex flex-col gap-4">
-          <div className="flex justify-between items-center">
-            <h2 className="text-[15px] font-medium text-primary">Recent Evaluations</h2>
-            <a href="/cv-lab" className="text-[#615e56] text-[11px] tracking-[0.1em] border-b border-[#615e56] pb-px">View Lab</a>
-          </div>
-          <div className="flex flex-col border border-[#e8e6e0] divide-y divide-[#e8e6e0]">
-            {[
-              { title: 'Senior UX Architect', company: 'Stripe', time: '2d ago', grade: 'A', gradeBg: 'bg-[#000] text-white' },
-              { title: 'Product Lead', company: 'Linear', time: '4d ago', grade: 'B', gradeBg: 'bg-white text-[#000] border border-[#e8e6e0]' },
-              { title: 'Frontend Engineer', company: 'Vercel', time: '1w ago', grade: 'A', gradeBg: 'bg-white text-[#000] border border-[#e8e6e0]' },
-              { title: 'Systems Designer', company: 'Adobe', time: '1w ago', grade: 'D', gradeBg: 'bg-[#ffdad6] text-[#ba1a1a]' },
-            ].map((item) => (
-              <a key={item.title} href="/evaluation" className="bg-white p-4 flex items-center justify-between hover:bg-[#f7f3f1] transition-colors cursor-pointer">
-                <div className="flex flex-col gap-1">
-                  <span className="text-[15px] font-medium text-primary">{item.title}</span>
-                  <span className="text-[13px] text-[#494740]">{item.company} • Applied {item.time}</span>
-                </div>
-                <div className={`w-10 h-10 border flex items-center justify-center font-serif text-lg font-bold ${item.gradeBg}`}>
-                  {item.grade}
-                </div>
-              </a>
-            ))}
-          </div>
         </section>
       </main>
 
