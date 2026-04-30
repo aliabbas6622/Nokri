@@ -60,7 +60,7 @@ export default function EvaluationPage() {
                 { label: 'WLB', weight: 15, score: 7.8, icon: 'balance' },
                 { label: 'Equity', weight: 15, score: 9.0, icon: 'verified' },
                 { label: 'Culture', weight: 10, score: 8.2, icon: 'groups' },
-              ].map((dim, i) => (
+              ].map((dim) => (
                 <div key={dim.label} className="p-4 flex items-center justify-between border-b border-[#e8e6e0] last:border-b-0 hover:bg-[#fafaf8] transition-colors">
                   <div className="flex items-center gap-4">
                     <div className="w-8 h-8 rounded bg-[#e7e2d8] flex items-center justify-center">
@@ -89,7 +89,7 @@ export default function EvaluationPage() {
               <h3 className="text-[11px] tracking-[0.1em] text-[#cac6c1] uppercase">AI Verdict</h3>
             </div>
             <p className="text-[17px] leading-relaxed text-[#cac6c1] italic">
-              "This role represents a Tier-1 opportunity. Linear's trajectory and the high compensation weighting make it a primary target for wealth building. While the work-life balance scores moderately lower than legacy tech, the craft-centered culture and equity upside provide significant long-term leverage."
+              &quot;This role represents a Tier-1 opportunity. Linear&apos;s trajectory and the high compensation weighting make it a primary target for wealth building. While the work-life balance scores moderately lower than legacy tech, the craft-centered culture and equity upside provide significant long-term leverage.&quot;
             </p>
             <div className="mt-6 pt-6 border-t border-[#484743] flex items-center justify-between">
               <span className="text-[10px] text-[#cac6c1] uppercase tracking-[0.05em]">Confidence Score</span>

@@ -14,8 +14,8 @@ TemplateChoice = Literal["modern", "minimal", "classic"]
 
 try:
     from weasyprint import HTML
-    HAS_WEASYPRINT = True
-except OSError:
+    HAS_WEASYPRINT = False
+except (OSError, ImportError):
     HAS_WEASYPRINT = False
 
 

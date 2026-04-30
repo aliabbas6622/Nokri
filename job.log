@@ -1,0 +1,20 @@
+INFO:     Started server process [221378]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55290 - "GET /stats HTTP/1.1" 200 OK
+Orchestrator v3 Error: BrowserType.launch: Executable doesn't exist at /home/jules/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+Discovery v3: software engineer @ Karachi Pakistan
+INFO:     127.0.0.1:55290 - "POST /discover HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [221378]
