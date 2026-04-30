@@ -7,7 +7,9 @@ Returns base64-encoded PDF bytes.
 """
 
 import base64
+from html import escape
 from typing import Literal
+from urllib.parse import urlparse
 from models import StructuredCV
 
 TemplateChoice = Literal["modern", "minimal", "classic"]
@@ -21,44 +23,68 @@ except OSError:
 
 # ─── Shared Helpers ──────────────────────────────────────────────────────────
 
+def _text(value: object) -> str:
+    return escape(str(value or ""), quote=True)
+
+
+def _href(value: str | None) -> str | None:
+    if not value:
+        return None
+    candidate = value.strip()
+    parsed = urlparse(candidate)
+    if not parsed.scheme:
+        candidate = f"https://{candidate}"
+        parsed = urlparse(candidate)
+    if parsed.scheme not in {"http", "https", "mailto"}:
+        return None
+    return escape(candidate, quote=True)
+
+
 def _skills_html(skills: list[str]) -> str:
-    return "".join(f'<span class="skill-tag">{s}</span>' for s in skills)
+    return "".join(f'<span class="skill-tag">{_text(s)}</span>' for s in skills)
 
 
 def _tech_tags(tech: list[str]) -> str:
     if not tech:
         return ""
-    return '<div class="tech-tags">' + "".join(f'<span>{t}</span>' for t in tech) + "</div>"
+    return '<div class="tech-tags">' + "".join(f'<span>{_text(t)}</span>' for t in tech) + "</div>"
 
 
 def _contact_line(cv: StructuredCV) -> str:
     parts = []
     if cv.email:
-        parts.append(cv.email)
+        email = _text(cv.email)
+        href = _href(f"mailto:{cv.email}")
+        parts.append(f'<a href="{href}">{email}</a>' if href else email)
     if cv.phone:
-        parts.append(cv.phone)
+        parts.append(_text(cv.phone))
     if cv.location:
-        parts.append(cv.location)
+        parts.append(_text(cv.location))
     if cv.linkedin:
-        parts.append(f'<a href="{cv.linkedin}">LinkedIn</a>')
+        href = _href(cv.linkedin)
+        if href:
+            parts.append(f'<a href="{href}">LinkedIn</a>')
     if cv.github:
-        parts.append(f'<a href="{cv.github}">GitHub</a>')
+        href = _href(cv.github)
+        if href:
+            parts.append(f'<a href="{href}">GitHub</a>')
     if cv.website:
-        parts.append(f'<a href="{cv.website}">{cv.website}</a>')
+        href = _href(cv.website)
+        parts.append(f'<a href="{href}">{_text(cv.website)}</a>' if href else _text(cv.website))
     return " &nbsp;|&nbsp; ".join(parts)
 
 
 def _work_html(cv: StructuredCV) -> str:
     html = ""
     for exp in cv.work_experience:
-        bullets = "".join(f"<li>{b}</li>" for b in exp.bullets)
+        bullets = "".join(f"<li>{_text(b)}</li>" for b in exp.bullets)
         html += f"""
         <div class="entry">
           <div class="entry-header">
-            <span class="entry-title">{exp.title}</span>
-            <span class="entry-date">{exp.start_date} – {exp.end_date}</span>
+            <span class="entry-title">{_text(exp.title)}</span>
+            <span class="entry-date">{_text(exp.start_date)} - {_text(exp.end_date)}</span>
           </div>
-          <div class="entry-subtitle">{exp.company}</div>
+          <div class="entry-subtitle">{_text(exp.company)}</div>
           <ul>{bullets}</ul>
         </div>
         """
@@ -68,17 +94,17 @@ def _work_html(cv: StructuredCV) -> str:
 def _edu_html(cv: StructuredCV) -> str:
     html = ""
     for edu in cv.education:
-        gpa = f" &nbsp;·&nbsp; GPA: {edu.gpa}" if edu.gpa else ""
+        gpa = f" &nbsp;|&nbsp; GPA: {_text(edu.gpa)}" if edu.gpa else ""
         dates = ""
         if edu.start_date or edu.end_date:
-            dates = f"{edu.start_date or ''} – {edu.end_date or 'Present'}"
+            dates = f"{_text(edu.start_date)} - {_text(edu.end_date or 'Present')}"
         html += f"""
         <div class="entry">
           <div class="entry-header">
-            <span class="entry-title">{edu.degree} in {edu.field}</span>
+            <span class="entry-title">{_text(edu.degree)} in {_text(edu.field)}</span>
             <span class="entry-date">{dates}</span>
           </div>
-          <div class="entry-subtitle">{edu.institution}{gpa}</div>
+          <div class="entry-subtitle">{_text(edu.institution)}{gpa}</div>
         </div>
         """
     return html
@@ -87,13 +113,14 @@ def _edu_html(cv: StructuredCV) -> str:
 def _projects_html(cv: StructuredCV) -> str:
     html = ""
     for proj in cv.projects:
-        name = f'<a href="{proj.url}">{proj.name}</a>' if proj.url else proj.name
+        href = _href(proj.url)
+        name = f'<a href="{href}">{_text(proj.name)}</a>' if href else _text(proj.name)
         html += f"""
         <div class="entry">
           <div class="entry-header">
             <span class="entry-title">{name}</span>
           </div>
-          <p class="proj-desc">{proj.description}</p>
+          <p class="proj-desc">{_text(proj.description)}</p>
           {_tech_tags(proj.tech_stack)}
         </div>
         """
@@ -103,7 +130,7 @@ def _projects_html(cv: StructuredCV) -> str:
 def _certs_html(cv: StructuredCV) -> str:
     if not cv.certifications:
         return ""
-    items = "".join(f"<li>{c}</li>" for c in cv.certifications)
+    items = "".join(f"<li>{_text(c)}</li>" for c in cv.certifications)
     return f"<ul>{items}</ul>"
 
 
@@ -227,7 +254,7 @@ def _render_modern(cv: StructuredCV) -> str:
 <body>
 
 <div class="header">
-  <h1>{cv.full_name}</h1>
+  <h1>{_text(cv.full_name)}</h1>
   <div class="contact">{_contact_line(cv)}</div>
 </div>
 
@@ -240,11 +267,11 @@ def _render_modern(cv: StructuredCV) -> str:
 
     {"<div class='section'><div class='section-title'>Education</div>" + _edu_html(cv) + "</div>" if cv.education else ""}
     {"<div class='section'><div class='section-title'>Certifications</div>" + _certs_html(cv) + "</div>" if cv.certifications else ""}
-    {"<div class='section'><div class='section-title'>Languages</div><ul class=\"sidebar-list\">" + "".join(f"<li>{l}</li>" for l in cv.languages) + "</ul></div>" if cv.languages else ""}
+    {"<div class='section'><div class='section-title'>Languages</div><ul class=\"sidebar-list\">" + "".join(f"<li>{_text(l)}</li>" for l in cv.languages) + "</ul></div>" if cv.languages else ""}
   </div>
 
   <div class="main">
-    {"<div class='section'><div class='section-title'>Profile</div><p class='summary'>" + cv.summary + "</p></div>" if cv.summary else ""}
+    {"<div class='section'><div class='section-title'>Profile</div><p class='summary'>" + _text(cv.summary) + "</p></div>" if cv.summary else ""}
 
     {"<div class='section'><div class='section-title'>Experience</div>" + _work_html(cv) + "</div>" if cv.work_experience else ""}
 
@@ -330,11 +357,11 @@ def _render_minimal(cv: StructuredCV) -> str:
 <body>
 
 <div class="header">
-  <h1>{cv.full_name}</h1>
+  <h1>{_text(cv.full_name)}</h1>
   <div class="contact">{_contact_line(cv)}</div>
 </div>
 
-{"<div class='section'><p class='summary'>" + cv.summary + "</p></div><hr>" if cv.summary else ""}
+{"<div class='section'><p class='summary'>" + _text(cv.summary) + "</p></div><hr>" if cv.summary else ""}
 
 <div class="section">
   <div class="section-title">Skills</div>
@@ -432,11 +459,11 @@ def _render_classic(cv: StructuredCV) -> str:
 <body>
 
 <div class="header">
-  <h1>{cv.full_name}</h1>
+  <h1>{_text(cv.full_name)}</h1>
   <div class="contact">{_contact_line(cv)}</div>
 </div>
 
-{"<div class='section'><div class='section-title'>Professional Summary</div><p class='summary'>" + cv.summary + "</p></div>" if cv.summary else ""}
+{"<div class='section'><div class='section-title'>Professional Summary</div><p class='summary'>" + _text(cv.summary) + "</p></div>" if cv.summary else ""}
 
 <div class="section">
   <div class="section-title">Core Competencies</div>

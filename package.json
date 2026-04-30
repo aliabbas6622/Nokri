@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "description": "Unified runner for Nokri services",
   "scripts": {
-    "dev": "npx concurrently -n \"WEB,CV-MAKER,SCRAPER\" -c \"blue,green,yellow\" \"npm run dev --prefix apps/web\" \"services/cv-maker/.venv/Scripts/python services/cv-maker/main.py\" \"services/job-scraper/.venv/Scripts/python services/job-scraper/main.py\"",
-    "dev:web": "npm run dev --prefix apps/web",
-    "dev:cv": "services/cv-maker/.venv/Scripts/python services/cv-maker/main.py",
-    "dev:scraper": "services/job-scraper/.venv/Scripts/python services/job-scraper/main.py"
+    "dev": "npx concurrently -n \"WEB,CV-MAKER,SCRAPER\" -c \"blue,green,yellow\" \"npm.cmd run dev --prefix apps/web\" \"cd services/cv-maker && .venv\\Scripts\\python.exe main.py\" \"cd services/job-scraper && .venv\\Scripts\\python.exe main.py\"",
+    "dev:web": "npm.cmd run dev --prefix apps/web",
+    "dev:backend": "python main.py",
+    "dev:cv": "cd services/cv-maker && .venv\\Scripts\\python.exe main.py",
+    "dev:scraper": "cd services/job-scraper && .venv\\Scripts\\python.exe main.py",
+    "dev:reviews": "cd services/review-scraper && .venv\\Scripts\\python.exe main.py"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

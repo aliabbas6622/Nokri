@@ -5,7 +5,9 @@ FastAPI entry point with enhanced monitoring and strict validation.
 
 import os
 import sys
-from fastapi import FastAPI, HTTPException
+import json
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from agents import orchestrator
@@ -15,6 +17,18 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
+
+def get_allowed_origins() -> list[str]:
+    raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
+    return [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+
+
+def require_internal_api_key(x_internal_api_key: str | None = Header(default=None)):
+    expected_key = os.getenv("INTERNAL_API_KEY")
+    if expected_key and x_internal_api_key != expected_key:
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+
 app = FastAPI(
     title="Nokri Job Discovery Agent",
     version="2.1.0-hardened"
@@ -23,7 +37,7 @@ app = FastAPI(
 # CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=get_allowed_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -40,7 +54,7 @@ class DiscoverRequest(BaseModel):
 async def health():
     return {"status": "healthy", "version": "2.1.0-hardened"}
 
-@app.get("/stats")
+@app.get("/stats", dependencies=[Depends(require_internal_api_key)])
 async def stats():
     return {
         "status": "healthy",
@@ -52,7 +66,7 @@ async def stats():
         }
     }
 
-@app.post("/discover")
+@app.post("/discover", dependencies=[Depends(require_internal_api_key)])
 async def discover(request: DiscoverRequest):
     """
     Hardened endpoint to discover jobs.
@@ -68,13 +82,40 @@ async def discover(request: DiscoverRequest):
             "count": len(jobs),
             "token_usage": tracker.report(),
             "metrics": {
-                "request_id": os.getpid(), # Simple identifier
+                "request_id": os.getpid(),
                 "status": "success" if jobs else "no_results"
             }
         }
     except Exception as e:
         print(f"ERROR in /discover: {str(e)}", file=sys.stderr)
         raise HTTPException(status_code=500, detail="Internal processing error")
+
+@app.post("/discover/stream", dependencies=[Depends(require_internal_api_key)])
+async def discover_stream(request: DiscoverRequest):
+    """
+    Streaming endpoint that yields NDJSON progress events.
+    """
+    async def event_generator():
+        try:
+            async for event in orchestrator.discover_jobs_streaming(
+                query=request.query,
+                location=request.location,
+                limit=request.limit
+            ):
+                yield f"{json.dumps(event)}\n"
+        except Exception as e:
+            error_event = {"stage": "error", "status": "failed", "message": str(e)}
+            yield f"{json.dumps(error_event)}\n"
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="application/x-ndjson",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        }
+    )
 
 if __name__ == "__main__":
     import uvicorn

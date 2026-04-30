@@ -1,5 +1,7 @@
+/* eslint-disable @next/next/no-page-custom-font */
 import type { Metadata } from "next";
 import { Newsreader, Work_Sans } from "next/font/google";
+import Sidebar from "@/components/Sidebar";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -17,8 +19,8 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Nokri",
-  description: "AI-Powered Career Intelligence",
+  title: "Nokri | AI Career Automation",
+  description: "Next-generation career intelligence and job automation platform.",
 };
 
 export default function RootLayout({
@@ -34,8 +36,13 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={`${newsreader.variable} ${workSans.variable} font-sans antialiased`}>
-        {children}
+      <body className={`${newsreader.variable} ${workSans.variable} font-sans antialiased bg-[#fafaf8] text-[#1a1916]`}>
+        <div className="flex min-h-screen">
+          <Sidebar />
+          <div className="flex-1 flex flex-col min-w-0">
+            {children}
+          </div>
+        </div>
       </body>
     </html>
   );

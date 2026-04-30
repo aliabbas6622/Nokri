@@ -1,32 +1,33 @@
 'use client';
 
+import Image from 'next/image';
+
 export default function EvaluationPage() {
   return (
-    <div className="min-h-screen bg-[#fafaf8] text-[#1c1b1b] flex flex-col">
-      {/* Header */}
-      <header className="bg-[#fafaf8] flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 border-b border-[#e8e6e0]">
-        <div className="flex items-center gap-4">
-          <a href="/dashboard" className="material-symbols-outlined cursor-pointer active:opacity-80">arrow_back</a>
-          <span className="font-serif text-lg font-bold tracking-tight">Nokri</span>
+    <main className="flex-1 max-w-[960px] mx-auto w-full px-6 py-12 flex flex-col gap-12 overflow-y-auto">
+      {/* Job Header */}
+      <section className="flex flex-col gap-6">
+        <div className="flex flex-col gap-2">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-[#6b6860] font-bold">Analysis Engine</p>
+          <h1 className="font-serif text-[48px] leading-[1.1] tracking-tight text-[#1a1916]">Role <span className="italic text-[#6b6860]">Evaluation</span></h1>
         </div>
-        <div className="h-8 w-8 rounded-full bg-[#ebe7e6] flex items-center justify-center overflow-hidden border border-[#e8e6e0]">
-          <img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD49fzm7fPtICq7YkbQc-gIMo5oudVyYwtRSJj-8ez5qnDdT0lR-z07PjXfq9VBi1zphQNQOE24hHYugiaEN1uJNXT8Ws_hwnPVmBjV7CVlDYtwM-lfTFutOh3NRtI49VORmE3xk_fzHckR4-Q1UghvfkVmOinlBB0ckV02Ww6B0EkPlGkiwNpk6WNM1tbWxzrNCCiW-KZWMg7eRbFBS8J7WJtNYqpnYdp_smz8I2lLFboQRbpBF4QFoK5vePiw5jKKeITCd4PF" />
-        </div>
-      </header>
-
-      <main className="flex-grow max-w-[960px] mx-auto w-full p-6">
-        {/* Job Header */}
-        <section className="mb-10 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-4 mb-2">
-            <div className="p-3 bg-white border border-[#e8e6e0] rounded-xl flex items-center justify-center w-14 h-14 shadow-sm">
-              <img alt="Linear Logo" className="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWPtT_9vrMnR7_irDgTgP1Fdg5enU53hk209-Br_5SyxlJcCbgKLTVt0jFYNxNj8ynAb5BaG37z2Ai8o7zSeI6WLpql4JEJAIbWYJEP-53qCan8JXezJgdhraNU0d4lUPlukvXmSsb9Fw_tjri_7RGBtA-s6WFLWw_Ck50qdtsQHjs6G1kbXmLlrvt6TgihnRG8M3ZPyqwtDKs5t6njG4_113m4qEYxfZiO0zTXnneNsRpfuN74A0Hk29IwliEIllTE6yvorg6" />
-            </div>
-            <div>
-              <h1 className="font-serif text-[42px] leading-none mb-1" style={{ fontFamily: 'Newsreader, serif', fontWeight: 400 }}>Senior Product Designer</h1>
-              <p className="text-[15px] text-[#615e56] tracking-tight">Linear • San Francisco, CA (Remote)</p>
-            </div>
+        <div className="flex items-center gap-4 p-6 bg-white border border-[#e8e6e0]">
+          <div className="p-3 bg-white border border-[#e8e6e0] rounded-xl flex items-center justify-center w-14 h-14 shadow-sm">
+            <Image
+              alt="Linear Logo"
+              className="w-full h-full object-contain"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWPtT_9vrMnR7_irDgTgP1Fdg5enU53hk209-Br_5SyxlJcCbgKLTVt0jFYNxNj8ynAb5BaG37z2Ai8o7zSeI6WLpql4JEJAIbWYJEP-53qCan8JXezJgdhraNU0d4lUPlukvXmSsb9Fw_tjri_7RGBtA-s6WFLWw_Ck50qdtsQHjs6G1kbXmLlrvt6TgihnRG8M3ZPyqwtDKs5t6njG4_113m4qEYxfZiO0zTXnneNsRpfuN74A0Hk29IwliEIllTE6yvorg6"
+              width={56}
+              height={56}
+              unoptimized
+            />
           </div>
-        </section>
+          <div>
+            <h2 className="text-[20px] font-bold text-[#1a1916]">Senior Product Designer</h2>
+            <p className="text-[14px] text-[#615e56]">Linear • San Francisco, CA (Remote)</p>
+          </div>
+        </div>
+      </section>
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 gap-1">
@@ -60,7 +61,7 @@ export default function EvaluationPage() {
                 { label: 'WLB', weight: 15, score: 7.8, icon: 'balance' },
                 { label: 'Equity', weight: 15, score: 9.0, icon: 'verified' },
                 { label: 'Culture', weight: 10, score: 8.2, icon: 'groups' },
-              ].map((dim, i) => (
+              ].map((dim) => (
                 <div key={dim.label} className="p-4 flex items-center justify-between border-b border-[#e8e6e0] last:border-b-0 hover:bg-[#fafaf8] transition-colors">
                   <div className="flex items-center gap-4">
                     <div className="w-8 h-8 rounded bg-[#e7e2d8] flex items-center justify-center">
@@ -89,7 +90,7 @@ export default function EvaluationPage() {
               <h3 className="text-[11px] tracking-[0.1em] text-[#cac6c1] uppercase">AI Verdict</h3>
             </div>
             <p className="text-[17px] leading-relaxed text-[#cac6c1] italic">
-              "This role represents a Tier-1 opportunity. Linear's trajectory and the high compensation weighting make it a primary target for wealth building. While the work-life balance scores moderately lower than legacy tech, the craft-centered culture and equity upside provide significant long-term leverage."
+              &quot;This role represents a Tier-1 opportunity. Linear&apos;s trajectory and the high compensation weighting make it a primary target for wealth building. While the work-life balance scores moderately lower than legacy tech, the craft-centered culture and equity upside provide significant long-term leverage.&quot;
             </p>
             <div className="mt-6 pt-6 border-t border-[#484743] flex items-center justify-between">
               <span className="text-[10px] text-[#cac6c1] uppercase tracking-[0.05em]">Confidence Score</span>
@@ -108,27 +109,6 @@ export default function EvaluationPage() {
             Save Evaluation
           </button>
         </div>
-      </main>
-
-      {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 w-full bg-[#fafaf8] border-t border-[#e8e6e0] h-16 flex items-center justify-around px-2 z-50 md:hidden">
-        <a href="/dashboard" className="flex flex-col items-center gap-1 text-zinc-500">
-          <span className="material-symbols-outlined">dashboard</span>
-          <span className="text-[10px] uppercase tracking-[0.05em]">Dashboard</span>
-        </a>
-        <a href="/evaluation" className="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
-          <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>analytics</span>
-          <span className="text-[10px] uppercase tracking-[0.05em]">Evaluation</span>
-        </a>
-        <a href="/cv-lab" className="flex flex-col items-center gap-1 text-zinc-500">
-          <span className="material-symbols-outlined">edit_note</span>
-          <span className="text-[10px] uppercase tracking-[0.05em]">CV Lab</span>
-        </a>
-        <a href="/tracker" className="flex flex-col items-center gap-1 text-zinc-500">
-          <span className="material-symbols-outlined">assignment</span>
-          <span className="text-[10px] uppercase tracking-[0.05em]">Tracker</span>
-        </a>
-      </nav>
-    </div>
+    </main>
   );
 }

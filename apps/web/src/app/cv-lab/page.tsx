@@ -1,254 +1,369 @@
 'use client';
 
-import { useState } from 'react';
-import { generateCV, type CVRequest, type CVResponse, type UserProfile } from '@/lib/api';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { generateCVStream, type CVStageEvent, type CVResponse, type UserProfile, type JobObject } from '@/lib/api';
+import { supabase } from '@/lib/supabase';
+import { useCachedProfile } from '@/hooks/useCache';
+import { CVLabSkeleton, EmptyState } from '@/components/Skeleton';
+import ProgressTracker, { type ProgressStage } from '@/components/ProgressTracker';
 
-const DEMO_USER: UserProfile = {
-  full_name: 'Alexander Vance',
-  email: 'alex.vance@email.com',
-  phone: '+1 (555) 123-4567',
-  location: 'San Francisco, CA',
-  linkedin: 'linkedin.com/in/alexvance',
-  github: 'github.com/alexvance',
-  website: 'alexvance.dev',
-  summary: 'Product Designer & Strategist with 8+ years crafting AI-powered enterprise experiences.',
-  skills: ['Systems Design', 'Figma', 'User Research', 'Prototyping', 'Design Tokens', 'Motion Design'],
+const DEFAULT_PROFILE: UserProfile = {
+  full_name: 'Ali Abbas',
+  email: 'ali.abbas@example.com',
+  phone: '+92 300 1234567',
+  location: 'Lahore, Pakistan',
+  summary: 'Experienced Software Engineer with a focus on AI and automation.',
+  skills: ['Python', 'Next.js', 'TypeScript', 'AI Agents', 'Scraping'],
   work_experience: [
     {
-      company: 'TechFlow',
-      title: 'Senior Product Designer',
-      start_date: 'Jan 2021',
+      company: 'Nokri AI',
+      title: 'Lead Developer',
+      start_date: '2023',
       end_date: 'Present',
-      description: 'Led design for core AI workspace features, resulting in 40% increase in user retention.',
-    },
+      description: 'Building next-gen job automation tools.',
+    }
   ],
-  education: [
-    {
-      institution: 'Stanford University',
-      degree: 'M.S.',
-      field: 'Human-Computer Interaction',
-      end_date: '2018',
-    },
-  ],
-  projects: [
-    {
-      name: 'Design System v2',
-      description: 'Built a scalable design system serving 12 product teams.',
-      tech_stack: ['Figma', 'React', 'Storybook'],
-    },
-  ],
+  education: [],
+  projects: []
 };
 
+const CV_STAGES: ProgressStage[] = [
+  { id: 'analyzing', label: 'Analyzing job requirements...', icon: 'analytics' },
+  { id: 'tailoring', label: 'Tailoring CV narrative...', icon: 'edit_note' },
+  { id: 'structuring', label: 'Structuring content...', icon: 'data_object' },
+  { id: 'rendering', label: 'Rendering PDF...', icon: 'picture_as_pdf' },
+  { id: 'done', label: 'Complete', icon: 'check' },
+];
+
 export default function CVLabPage() {
-  const [jobDescription, setJobDescription] = useState('');
+  const [savedJobs, setSavedJobs] = useState<JobObject[]>([]);
+  const [selectedJob, setSelectedJob] = useState<JobObject | null>(null);
   const [template, setTemplate] = useState<'modern' | 'minimal' | 'classic'>('modern');
-  const [loading, setLoading] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [result, setResult] = useState<CVResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [currentStage, setCurrentStage] = useState('analyzing');
+  const [completedStages, setCompletedStages] = useState<Set<string>>(new Set());
+  const [isLoadingJobs, setIsLoadingJobs] = useState(true);
+
+  const { profile: cachedProfile, isLoading: isLoadingProfile } = useCachedProfile();
+  const [userProfile, setUserProfile] = useState<UserProfile>(DEFAULT_PROFILE);
+
+  // Sync cached profile
+  useEffect(() => {
+    if (cachedProfile) {
+      setUserProfile(cachedProfile);
+    }
+  }, [cachedProfile]);
+
+  // Load saved jobs from DB
+  useEffect(() => {
+    async function loadJobs() {
+      const { data } = await supabase
+        .from('job_listings')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(20);
+
+      if (data) {
+        setSavedJobs(data as unknown as JobObject[]);
+
+        // Check localStorage for selected job
+        const savedJob = localStorage.getItem('selected_job');
+        if (savedJob) {
+          try {
+            const parsed = JSON.parse(savedJob) as JobObject;
+            const exists = data.find(j => j.id === parsed.id);
+            setSelectedJob((exists || data[0]) as unknown as JobObject);
+          } catch {
+            setSelectedJob(data[0] as unknown as JobObject);
+          }
+        } else if (data.length > 0) {
+          setSelectedJob(data[0] as unknown as JobObject);
+        }
+      }
+      setIsLoadingJobs(false);
+    }
+    loadJobs();
+  }, []);
+
+  // Persist selected job to localStorage
+  useEffect(() => {
+    if (selectedJob) {
+      localStorage.setItem('selected_job', JSON.stringify(selectedJob));
+    }
+  }, [selectedJob]);
 
   const handleTailor = async () => {
-    if (!jobDescription.trim()) {
-      setError('Please enter a job description');
+    if (!selectedJob) {
+      setError('No job selected. Please find a job in the Discovery Engine first.');
       return;
     }
 
-    setLoading(true);
+    setIsGenerating(true);
     setError(null);
+    setCompletedStages(new Set());
+    setCurrentStage('analyzing');
     setResult(null);
 
     try {
-      const request: CVRequest = {
-        user_profile: DEMO_USER,
-        job: {
-          title: 'Senior Product Designer',
-          company: 'Target Company',
-          jd_text: jobDescription,
+      const response = await generateCVStream(
+        {
+          user_profile: userProfile,
+          job: selectedJob,
+          template
         },
-        template,
-      };
+        (event: CVStageEvent) => {
+          if (event.stage === 'done') {
+            setCompletedStages(new Set(['analyzing', 'tailoring', 'structuring', 'rendering', 'done']));
+            setCurrentStage('done');
+          } else if (event.stage === 'error') {
+            setError(event.message || 'CV generation failed');
+            setIsGenerating(false);
+          } else {
+            setCurrentStage(event.stage);
+            // Mark previous stages as complete
+            const stageOrder = ['analyzing', 'tailoring', 'structuring', 'rendering', 'done'];
+            const currentIndex = stageOrder.indexOf(event.stage);
+            if (currentIndex > 0) {
+              const completed = new Set(stageOrder.slice(0, currentIndex));
+              setCompletedStages(completed);
+            }
+          }
+        }
+      );
 
-      const response = await generateCV(request);
       setResult(response);
-    } catch (err) {
+
+      // Save CV to database (skip in dev bypass)
+      if (!document.cookie.includes('__nokri_dev_bypass')) {
+        await supabase.from('cvs').insert({
+          job_id: selectedJob.id,
+          cv_json: response.cv_json,
+          pdf_base64: response.pdf_base64,
+          template_used: response.template_used,
+          token_usage: response.token_usage,
+        });
+      }
+
+    } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Failed to generate CV');
     } finally {
-      setLoading(false);
+      setTimeout(() => {
+        setIsGenerating(false);
+      }, 1000);
     }
   };
 
   const downloadPdf = () => {
     if (!result?.pdf_base64) return;
-    const byteCharacters = atob(result.pdf_base64);
-
-    // Check if it's HTML fallback (WeasyPrint not available)
-    if (byteCharacters.trim().startsWith('<!DOCTYPE') || byteCharacters.trim().startsWith('<html')) {
-      // It's HTML - open in new tab
-      const blob = new Blob([byteCharacters], { type: 'text/html' });
-      const url = URL.createObjectURL(blob);
-      window.open(url, '_blank');
-      return;
-    }
-
-    // It's a real PDF
-    const byteNumbers = new Array(byteCharacters.length);
-    for (let i = 0; i < byteCharacters.length; i++) {
-      byteNumbers[i] = byteCharacters.charCodeAt(i);
-    }
-    const byteArray = new Uint8Array(byteNumbers);
-    const blob = new Blob([byteArray], { type: 'application/pdf' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `CV_${result.cv_json.full_name.replace(' ', '_')}_${template}.pdf`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const linkSource = `data:application/pdf;base64,${result.pdf_base64}`;
+    const downloadLink = document.createElement('a');
+    downloadLink.href = linkSource;
+    downloadLink.download = `CV_Tailored_${selectedJob?.company || 'Job'}.pdf`;
+    downloadLink.click();
   };
 
   return (
-    <div className="min-h-screen bg-[#fafaf8]">
+    <main className="flex-1 max-w-[1400px] mx-auto w-full px-6 py-12 flex flex-col gap-12 overflow-y-auto">
       {/* Header */}
-      <header className="flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 bg-[#fafaf8] border-b border-[#e8e6e0]">
-        <div className="flex items-center gap-3">
-          <span className="material-symbols-outlined text-primary cursor-pointer">menu</span>
-          <span className="font-serif text-xl font-black text-[#1a1916]">Nokri</span>
+      <section className="flex justify-between items-end border-b border-[#e8e6e0] pb-8">
+        <div className="flex flex-col gap-2">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-[#6b6860] font-bold">Automation Lab</p>
+          <h1 className="font-serif text-[48px] leading-[1.1] tracking-tight text-[#1a1916]">
+            CV <span className="italic text-[#6b6860]">Tailoring</span>
+          </h1>
         </div>
-        <div className="w-8 h-8 rounded-full overflow-hidden border border-[#e8e6e0] bg-[#ebe7e6]">
-          <img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIlA53-0l5qo9fz8zXJKHHujJt0l2H8c-Tfo_-WL0ecrUqgFj-L61bsEvDQfsUyJ_eAwI7LLaenp2Bd_zeJFCSFWt4aIwGdReJhxKwQNcDBBjAdGUvWbtQKWBDwJhBxjg1qP4sQRTJpa5ST8_4nBnwvVxmumeQc-8y96xlFjAEpLScj5VyuQ-EqZxi_CI31_s1EF8NPFGwjWnHaTejWwFeIxcPj_21VLgmzNsBC7TLPsYR5Btt7L4bQkV7_FJA8kqJ-NpWzZgF" />
+        <div className="flex gap-4">
+          {(['modern', 'minimal', 'classic'] as const).map((t) => (
+            <button
+              key={t}
+              onClick={() => setTemplate(t)}
+              disabled={isGenerating}
+              className={`px-6 py-2 text-[11px] uppercase tracking-widest font-bold border transition-all disabled:opacity-50 ${
+                template === t ? 'bg-[#1a1916] text-white border-[#1a1916]' : 'text-[#6b6860] border-[#e8e6e0] hover:border-[#1a1916]'
+              }`}
+            >
+              {t}
+            </button>
+          ))}
         </div>
-      </header>
+      </section>
 
-      <main className="max-w-[960px] mx-auto min-h-screen pb-32">
-        {/* Page Header */}
-        <section className="px-6 py-8 border-b border-[#e8e6e0]">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#4ade80]"></span>
-            <span className="text-[11px] tracking-[0.1em] text-[#494740] uppercase">Laboratory Active</span>
-          </div>
-          <h1 className="font-serif text-[42px] leading-none mb-2" style={{ fontFamily: 'Newsreader, serif', fontWeight: 400 }}>CV Lab</h1>
-          <p className="text-[17px] leading-relaxed text-[#615e56]">Tailor your professional narrative with precision intelligence.</p>
-        </section>
+      {/* Progress Tracker */}
+      {isGenerating && (
+        <ProgressTracker
+          stages={CV_STAGES}
+          currentStageId={currentStage}
+          completedStages={completedStages}
+        />
+      )}
 
-        {/* Bento Grid */}
-        <div className="border-b border-[#e8e6e0]">
-          {/* Master CV */}
-          <div className="p-6 bg-white border-b border-[#e8e6e0]">
-            <div className="flex justify-between items-start mb-6">
-              <div>
-                <h3 className="text-[15px] tracking-[0.05em] uppercase text-[#494740] mb-1 font-medium">Master CV</h3>
-                <p className="text-[13px] text-[#65625a]">Your core professional source of truth.</p>
-              </div>
-              <button className="text-primary hover:opacity-80 transition-opacity">
-                <span className="material-symbols-outlined">edit</span>
-              </button>
-            </div>
-            <div className="aspect-[1/1.414] bg-[#f7f3f1] border border-[#e8e6e0] rounded-lg flex flex-col p-6 overflow-hidden relative group">
-              <div className="space-y-4 opacity-40">
-                <div className="h-4 bg-[#494740] w-1/3 rounded"></div>
-                <div className="h-2 bg-[#494740] w-full rounded"></div>
-                <div className="h-2 bg-[#494740] w-full rounded"></div>
-                <div className="h-2 bg-[#494740] w-2/3 rounded"></div>
-                <div className="mt-8 space-y-2">
-                  <div className="h-3 bg-[#494740] w-1/4 rounded"></div>
-                  <div className="h-2 bg-[#494740] w-full rounded"></div>
-                </div>
-              </div>
-              <div className="absolute inset-0 bg-white/40 backdrop-blur-[1px] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <button className="bg-primary text-white px-4 py-2 text-[11px] tracking-[0.1em] rounded">PREVIEW MASTER</button>
-              </div>
-            </div>
-          </div>
-
-          {/* Tailor Interface */}
-          <div className="p-6 bg-[#fffdfc]">
-            <h3 className="text-[15px] tracking-[0.05em] uppercase text-[#494740] mb-4 font-medium">Tailor New Version</h3>
-            <div className="space-y-4">
-              <div className="group">
-                <label className="text-[11px] tracking-[0.1em] mb-2 block text-[#494740]">Job Description</label>
-                <textarea
-                  className="w-full bg-[#fafaf8] border border-[#e8e6e0] p-4 text-[13px] leading-[1.6] focus:ring-0 focus:border-[#000] resize-none placeholder:text-[#cbc6bd]"
-                  placeholder="Paste the job description here to initiate AI alignment..."
-                  rows={6}
-                  value={jobDescription}
-                  onChange={(e) => setJobDescription(e.target.value)}
-                />
-              </div>
-
-              <div className="flex gap-3">
-                {(['modern', 'minimal', 'classic'] as const).map((t) => (
-                  <button
-                    key={t}
-                    onClick={() => setTemplate(t)}
-                    className={`flex-1 py-3 text-[11px] tracking-[0.1em] uppercase transition-colors ${
-                      template === t
-                        ? 'bg-[#000] text-white'
-                        : 'bg-[#f0ede6] text-[#494740] hover:bg-[#e6e2dc]'
-                    }`}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                onClick={handleTailor}
-                disabled={loading}
-                className="w-full bg-[#000] text-white py-4 text-[11px] tracking-[0.1em] flex items-center justify-center gap-2 hover:bg-[#383838] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {loading ? (
-                  <>
-                    <span className="animate-spin material-symbols-outlined">progress_activity</span>
-                    TAILORING...
-                  </>
-                ) : (
-                  <>
-                    <span className="material-symbols-outlined text-[18px]">auto_fix</span>
-                    TAILOR CV
-                  </>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 flex-1 min-h-0">
+        {/* Left: Configuration */}
+        <div className="flex flex-col gap-8 h-full">
+          {/* Job Context */}
+          <div className="bg-white border border-[#e8e6e0] p-8 flex flex-col gap-6 shadow-sm">
+            <h3 className="text-[14px] font-bold uppercase tracking-widest text-[#1a1916] flex items-center gap-2">
+              <span className="material-symbols-outlined text-[20px]">work</span> Target Context
+            </h3>
+            {isLoadingJobs ? (
+              <div className="h-32 bg-[#f0ede6] animate-pulse" />
+            ) : savedJobs.length > 0 ? (
+              <div className="flex flex-col gap-4">
+                <select
+                  value={selectedJob?.id || ''}
+                  onChange={(e) => {
+                    const job = savedJobs.find(j => j.id === e.target.value);
+                    setSelectedJob(job || null);
+                  }}
+                  disabled={isGenerating}
+                  className="w-full border border-[#e8e6e0] p-3 text-[14px] outline-none focus:border-[#1a1916] disabled:opacity-50"
+                >
+                  <option value="">Select a saved job...</option>
+                  {savedJobs.map(job => (
+                    <option key={job.id} value={job.id}>
+                      {job.title} @ {job.company}
+                    </option>
+                  ))}
+                </select>
+                {selectedJob && (
+                  <div className="flex flex-col gap-2">
+                    <div className="flex flex-col">
+                      <span className="text-[18px] font-bold text-[#1a1916]">{selectedJob.title}</span>
+                      <span className="text-[14px] text-[#6b6860]">{selectedJob.company} • {selectedJob.location}</span>
+                    </div>
+                    <div className="max-h-[200px] overflow-y-auto text-[13px] text-[#494740] leading-relaxed bg-[#fafaf8] p-4 border border-[#e8e6e0]">
+                      {selectedJob.jd_text}
+                    </div>
+                  </div>
                 )}
-              </button>
-            </div>
-
-            {error && (
-              <div className="mt-4 p-4 bg-[#ffdad6] text-[#93000a] text-[13px] rounded">
-                {error}
               </div>
+            ) : (
+              <EmptyState
+                icon="find_in_page"
+                title="No jobs found"
+                description="Discover jobs first to start tailoring your CV."
+                action={{ label: 'Browse Jobs', href: '/search' }}
+              />
             )}
           </div>
 
-          {/* Result Preview */}
-          {result && (
-            <div className="p-6 bg-white">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-[15px] tracking-[0.05em] uppercase text-[#494740] font-medium">Active Preview</h3>
-                <div className="flex gap-2">
-                  <button onClick={downloadPdf} className="p-2 border border-[#e8e6e0] hover:bg-[#fafaf8]">
-                    <span className="material-symbols-outlined text-[20px]">download</span>
-                  </button>
-                  <button className="p-2 border border-[#e8e6e0] hover:bg-[#fafaf8]">
-                    <span className="material-symbols-outlined text-[20px]">edit</span>
-                  </button>
+          {/* Profile Context */}
+          <div className="bg-white border border-[#e8e6e0] p-8 flex flex-col gap-6 shadow-sm flex-1">
+            <h3 className="text-[14px] font-bold uppercase tracking-widest text-[#1a1916] flex items-center gap-2">
+              <span className="material-symbols-outlined text-[20px]">person</span> Professional Identity
+            </h3>
+            {isLoadingProfile ? (
+              <div className="flex flex-col gap-4">
+                <div className="h-8 bg-[#f0ede6] animate-pulse" />
+                <div className="h-24 bg-[#f0ede6] animate-pulse" />
+              </div>
+            ) : (
+              <div className="flex flex-col gap-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-1">
+                    <label className="text-[10px] uppercase tracking-widest text-[#a19e95] font-bold">Full Name</label>
+                    <input
+                      type="text"
+                      value={userProfile.full_name}
+                      onChange={(e) => setUserProfile({...userProfile, full_name: e.target.value})}
+                      disabled={isGenerating}
+                      className="border-b border-[#e8e6e0] py-1 text-[14px] outline-none focus:border-[#1a1916] disabled:opacity-50"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label className="text-[10px] uppercase tracking-widest text-[#a19e95] font-bold">Email</label>
+                    <input
+                      type="text"
+                      value={userProfile.email}
+                      onChange={(e) => setUserProfile({...userProfile, email: e.target.value})}
+                      disabled={isGenerating}
+                      className="border-b border-[#e8e6e0] py-1 text-[14px] outline-none focus:border-[#1a1916] disabled:opacity-50"
+                    />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-[10px] uppercase tracking-widest text-[#a19e95] font-bold">Professional Summary</label>
+                  <textarea
+                    value={userProfile.summary}
+                    onChange={(e) => setUserProfile({...userProfile, summary: e.target.value})}
+                    disabled={isGenerating}
+                    className="border border-[#e8e6e0] p-3 text-[13px] h-24 resize-none outline-none focus:border-[#1a1916] disabled:opacity-50"
+                  />
                 </div>
               </div>
+            )}
+            <button
+              onClick={handleTailor}
+              disabled={isGenerating || !selectedJob}
+              className="mt-auto bg-[#1a1916] text-white py-4 font-bold uppercase tracking-widest text-[13px] hover:bg-black transition-colors disabled:opacity-50"
+            >
+              {isGenerating ? 'Processing Agent...' : 'Generate Tailored CV'}
+            </button>
+            {error && (
+              <div className="bg-[#ffdad6] text-[#ba1a1a] p-4 font-medium text-[14px] flex items-center justify-between gap-4">
+                <span>{error}</span>
+                <button
+                  onClick={() => setError(null)}
+                  className="text-[#ba1a1a] hover:text-[#8b1a1a]"
+                >
+                  <span className="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
 
-              <div className="bg-white shadow-xl border border-[#e8e6e0] p-8 min-h-[400px]">
-                <header className="border-b-2 border-[#000] pb-4 mb-6">
-                  <h2 className="font-serif text-2xl font-bold">{result.cv_json.full_name}</h2>
-                  <p className="text-[11px] tracking-[0.1em] text-[#65625a] uppercase">{result.cv_json.summary.slice(0, 50)}...</p>
-                </header>
+        {/* Right: Output Preview */}
+        <div className="flex flex-col gap-8 h-full min-h-[600px]">
+          <div className="bg-[#1a1916] text-white p-8 h-full flex flex-col relative shadow-xl overflow-hidden">
+            <div className="flex justify-between items-center mb-8 relative z-10">
+              <h3 className="text-[14px] font-bold uppercase tracking-widest opacity-60">Result Output</h3>
+              {result && (
+                <button
+                  onClick={downloadPdf}
+                  className="bg-white text-black px-6 py-2 text-[11px] font-bold uppercase tracking-widest hover:bg-zinc-200 transition-colors"
+                >
+                  Download PDF
+                </button>
+              )}
+            </div>
 
-                <div className="space-y-6">
-                  <section>
-                    <h4 className="text-[11px] tracking-[0.1em] border-b border-[#e8e6e0] mb-2 uppercase">Experience</h4>
-                    <div className="space-y-4">
+            {isGenerating ? (
+              <div className="flex-1 flex flex-col items-center justify-center gap-6 relative z-10">
+                <div className="w-12 h-12 border-4 border-white/20 border-t-white rounded-full animate-spin" />
+                <div className="text-center">
+                  <p className="font-serif text-2xl italic">Synthesizing Narrative...</p>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#a19e95] mt-2">Agent is aligning skills with job intent</p>
+                </div>
+              </div>
+            ) : result ? (
+              <div className="flex-1 overflow-y-auto pr-4 relative z-10 custom-scrollbar">
+                <div className="bg-white text-black p-12 min-h-full shadow-inner">
+                  <header className="border-b-4 border-black pb-6 mb-8">
+                    <h2 className="font-serif text-3xl font-black">{result.cv_json.full_name}</h2>
+                    <p className="text-[12px] uppercase tracking-widest text-[#6b6860] mt-1">{selectedJob?.title}</p>
+                  </header>
+
+                  <section className="mb-8">
+                    <h4 className="text-[11px] uppercase tracking-widest font-black border-b border-black/10 mb-4 pb-1">Professional Impact</h4>
+                    <p className="text-[14px] leading-relaxed text-[#1a1916]">{result.cv_json.summary}</p>
+                  </section>
+
+                  <section className="mb-8">
+                    <h4 className="text-[11px] uppercase tracking-widest font-black border-b border-black/10 mb-4 pb-1">Targeted Experience</h4>
+                    <div className="flex flex-col gap-6">
                       {result.cv_json.work_experience.map((exp, i) => (
-                        <div key={i}>
-                          <div className="flex justify-between text-[15px] font-medium">
-                            <span>{exp.title} @ {exp.company}</span>
-                            <span className="text-[#65625a]">{exp.start_date} — {exp.end_date}</span>
+                        <div key={i} className="flex flex-col gap-2">
+                          <div className="flex justify-between items-baseline">
+                            <span className="font-bold text-[15px]">{exp.title}</span>
+                            <span className="text-[12px] italic text-[#6b6860]">{exp.company}</span>
                           </div>
-                          <ul className="mt-2 space-y-1">
+                          <ul className="list-disc list-outside ml-4 space-y-1">
                             {exp.bullets.map((bullet, j) => (
-                              <li key={j} className="text-[12px] leading-relaxed text-[#65625a]">• {bullet}</li>
+                              <li key={j} className="text-[13px] leading-relaxed">{bullet}</li>
                             ))}
                           </ul>
                         </div>
@@ -257,70 +372,28 @@ export default function CVLabPage() {
                   </section>
 
                   <section>
-                    <h4 className="text-[11px] tracking-[0.1em] border-b border-[#e8e6e0] mb-2 uppercase">Skills</h4>
+                    <h4 className="text-[11px] uppercase tracking-widest font-black border-b border-black/10 mb-4 pb-1">Key Proficiencies</h4>
                     <div className="flex flex-wrap gap-2">
                       {result.cv_json.skills.map((skill, i) => (
-                        <span key={i} className="px-2 py-1 bg-[#ebe7e6] text-[10px] font-medium">{skill}</span>
+                        <span key={i} className="bg-[#1a1916] text-white px-2 py-1 text-[11px] font-medium">{skill}</span>
                       ))}
                     </div>
                   </section>
                 </div>
               </div>
-
-              <div className="mt-6 p-4 bg-[#f7f3f1] rounded text-[13px]">
-                <p className="text-[#65625a]">
-                  <strong>Token Usage:</strong> {result.token_usage.total_tokens} tokens (${result.token_usage.estimated_cost_usd.toFixed(4)})
-                </p>
+            ) : (
+              <div className="flex-1 flex flex-col items-center justify-center gap-4 text-center opacity-40">
+                <span className="material-symbols-outlined text-[64px]">auto_fix_high</span>
+                <p className="font-serif text-xl italic max-w-[280px]">Tailor your narrative to see the generated intelligence here.</p>
               </div>
+            )}
 
-              <div className="mt-6 flex gap-3">
-                <button
-                  onClick={downloadPdf}
-                  className="flex-1 bg-[#000] text-white py-3 text-[11px] tracking-[0.1em] text-center hover:opacity-90"
-                >
-                  DOWNLOAD PDF
-                </button>
-                <button className="flex-1 border border-[#000] text-[#000] py-3 text-[11px] tracking-[0.1em] text-center hover:bg-[#fafaf8]">
-                  EDIT TEXT
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-[#fafaf8] border-t border-[#e8e6e0]">
-        <div className="max-w-[960px] mx-auto py-12 px-6 flex flex-col gap-6 items-center">
-          <div className="flex gap-6">
-            <a className="text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-[#1a1916]" href="#">Privacy</a>
-            <a className="text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-[#1a1916]" href="#">Terms</a>
-            <a className="text-[10px] uppercase tracking-tighter text-zinc-400 hover:text-[#1a1916]" href="#">Support</a>
+            <span className="material-symbols-outlined absolute -bottom-12 -right-12 text-[300px] opacity-[0.03] rotate-12 pointer-events-none">
+              document_scanner
+            </span>
           </div>
-          <p className="text-[10px] uppercase tracking-tighter text-zinc-400">© 2026 Nokri. AI Career Intelligence.</p>
         </div>
-      </footer>
-
-      {/* Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#fafaf8] border-t border-[#e8e6e0] h-20 px-6 flex items-center justify-between z-50">
-        <a href="/dashboard" className="flex flex-col items-center gap-1 text-zinc-500">
-          <span className="material-symbols-outlined">dashboard</span>
-          <span className="text-[10px] uppercase tracking-widest font-semibold">Dashboard</span>
-        </a>
-        <a href="/evaluation" className="flex flex-col items-center gap-1 text-zinc-500">
-          <span className="material-symbols-outlined">analytics</span>
-          <span className="text-[10px] uppercase tracking-widest font-semibold">Eval</span>
-        </a>
-        <a href="/cv-lab" className="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
-          <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>edit_note</span>
-          <span className="text-[10px] uppercase tracking-widest">Lab</span>
-          <div className="w-1 h-1 rounded-full bg-[#000] mt-0.5"></div>
-        </a>
-        <a href="/tracker" className="flex flex-col items-center gap-1 text-zinc-500">
-          <span className="material-symbols-outlined">assignment</span>
-          <span className="text-[10px] uppercase tracking-widest font-semibold">Track</span>
-        </a>
-      </nav>
-    </div>
+      </div>
+    </main>
   );
 }
