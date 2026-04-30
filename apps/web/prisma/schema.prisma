@@ -1,0 +1,214 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                   String   @id @default(uuid())
+  email                String   @unique
+  tier                 String   @default("free")
+  selected_template_id String?
+  created_at           DateTime @default(now())
+
+  stories      Story[]
+  profiles     Profile?
+  queue_jobs   QueueJob[]
+  pending_urls PendingUrl[]
+  jobs         Job[]
+
+  @@map("users")
+}
+
+model Profile {
+  user_id         String    @id
+  cv_markdown     String?
+  profile_yaml    String?
+  profile_md_cache String?
+  article_digest  String?
+  archetypes      String?
+  compensation    String?
+  updated_at      DateTime?
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("profiles")
+}
+
+model JobListing {
+  id              Int      @id @default(autoincrement())
+  title           String
+  company         String
+  location        String?
+  salary_min      Decimal? @db.Decimal
+  salary_max      Decimal? @db.Decimal
+  salary_currency String?
+  job_type        String?
+  jd_text         String
+  apply_url       String?  @unique
+  date_posted     DateTime? @db.Date
+  source          String?
+  source_score    Decimal? @db.Decimal
+  red_flags       Json?
+
+  cvs                  CV[]
+  application_tracking ApplicationTracking[]
+
+  @@map("job_listings")
+}
+
+model Job {
+  id               String   @id @default(uuid())
+  user_id          String
+  url              String
+  jd_text          String?
+  company          String?
+  normalized_role  String?
+  status           String   @default("pending")
+  grade            String?
+  global_score     Float?
+  template_id_used String?
+  created_at       DateTime @default(now())
+  job_type         String?
+  location         String?
+  salary_range     String?
+  source           String?
+
+  user       User        @relation(fields: [user_id], references: [id])
+  evaluation Evaluation?
+
+  @@map("jobs")
+}
+
+model Evaluation {
+  job_id           String @id
+  dimension_scores Json?
+  markdown_report  String?
+  json_status      Json?
+  summary          String?
+  recommendation   String?
+
+  job Job @relation(fields: [job_id], references: [id])
+
+  @@map("evaluations")
+}
+
+model Story {
+  id            String  @id @default(uuid())
+  user_id       String
+  situation     String
+  task          String
+  action        String
+  result        String
+  reflection    String?
+  tags          String?
+  source_job_id String?
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("stories")
+}
+
+model PendingUrl {
+  id       String   @id @default(uuid())
+  user_id  String
+  url      String
+  source   String?
+  added_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("pending_urls")
+}
+
+model CVTemplate {
+  id            String   @id @default(uuid())
+  name          String
+  html_content  String
+  thumbnail_url String?
+  tier_required String   @default("free")
+  is_default    Boolean  @default(false)
+  created_at    DateTime @default(now())
+
+  @@map("cv_templates")
+}
+
+model QueueJob {
+  id           String    @id @default(uuid())
+  user_id      String
+  type         String
+  payload      Json?
+  status       String    @default("pending")
+  retries      Int       @default(0)
+  created_at   DateTime  @default(now())
+  completed_at DateTime?
+
+  user User @relation(fields: [user_id], references: [id])
+
+  @@map("queue_jobs")
+}
+
+model UserProfile {
+  id              Int      @id @default(autoincrement())
+  full_name       String
+  email           String   @unique
+  phone           String?
+  location        String?
+  linkedin        String?
+  github          String?
+  website         String?
+  summary         String?
+  skills          String[]
+  work_experience Json?
+  education       Json?
+  projects        Json?
+  certifications  String[]
+  languages       String[]
+
+  cvs                  CV[]
+  application_tracking ApplicationTracking[]
+
+  @@map("user_profiles")
+}
+
+model CV {
+  id            Int     @id @default(autoincrement())
+  user_id       Int?
+  job_id        Int?
+  cv_json       Json
+  pdf_base64    String
+  template_used String
+  token_usage   Json?
+
+  user_profile UserProfile? @relation(fields: [user_id], references: [id])
+  job_listing  JobListing?  @relation(fields: [job_id], references: [id])
+
+  @@map("cvs")
+}
+
+model ApplicationTracking {
+  id         Int      @id @default(autoincrement())
+  user_id    Int?
+  job_id     Int?
+  status     String
+  stage      String
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
+
+  user_profile UserProfile? @relation(fields: [user_id], references: [id])
+  job_listing  JobListing?  @relation(fields: [job_id], references: [id])
+
+  @@map("application_tracking")
+}
+
+model CompanyReview {
+  id          String   @id @default(uuid())
+  company_key String   @unique
+  data        Json
+  scraped_at  DateTime @default(now())
+  expires_at  DateTime?
+
+  @@map("company_reviews")
+}

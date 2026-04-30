@@ -5,8 +5,9 @@ Advanced pipeline with ATS routing and content-aware deduplication.
 
 import time
 import sys
+import asyncio
 from typing import List, Dict
-from . import search_agent, quality_filter, scrape_agent, structure_agent, deduplicator
+from . import search_agent, quality_filter, scrape_agent, structure_agent, deduplicator, redflag_agent
 
 # Stats
 ORCHESTRATOR_STATS = {
@@ -43,8 +44,18 @@ async def discover_jobs(query: str, location: str, limit: int = 20) -> List[Dict
         all_jobs = jobspy_results + structured_sgai
         unique_jobs = deduplicator.deduplicate_content(all_jobs)
 
-        # 6. Final Ranking
-        sorted_jobs = sorted(unique_jobs, key=lambda x: x.get("source_score", 0), reverse=True)
+        # 6. Red Flag Scanning (v3.1 improvement)
+        # We scan in parallel for better performance
+        async def enrich_with_redflags(job):
+            report = await redflag_agent.scan_jd(job.get("jd_text", ""))
+            if report:
+                job["red_flags"] = report.model_dump()
+            return job
+
+        enriched_jobs = await asyncio.gather(*[enrich_with_redflags(job) for job in unique_jobs])
+
+        # 7. Final Ranking
+        sorted_jobs = sorted(enriched_jobs, key=lambda x: x.get("source_score", 0), reverse=True)
         final_list = sorted_jobs[:limit]
 
         latency = time.time() - start_time
