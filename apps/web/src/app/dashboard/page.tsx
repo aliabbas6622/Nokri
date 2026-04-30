@@ -1,10 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { JobCard, JobListing } from '@/components/pipeline/JobCard';
 
 export default function DashboardPage() {
   const [loading] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
 
   // Demo data for integration check
   const demoJobs: JobListing[] = [
@@ -60,8 +62,31 @@ export default function DashboardPage() {
           <span className="material-symbols-outlined text-[#1a1916] cursor-pointer active:opacity-80">menu</span>
           <span className="font-serif text-xl font-black text-[#1a1916]">Nokri</span>
         </div>
-        <div className="w-8 h-8 rounded-full overflow-hidden border border-[#e8e6e0] cursor-pointer active:opacity-80">
-          <img alt="User profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDszi03bA27w1Q7J1BUoqEyIUFHpsTwWD67995-zm4zwpNBqvo91m-9yJqZrtTVxh_s0l_MonyzPlhzp0zRFLQCzuw0d8Lo-yPvAjN9i53u27iQBCSw1xiIHIDoeXMzS1YuBitjPXWeIuDHHgKgb6jqZltYZdIC7s-m8JWuGaD5OWj4SjgIuJ2yjvf5ccbk1zCnzkIDO9gKKKi7uR_8Cii_39zZ_QMKIq6SDqnRAiDOH1x32xvbPTIV2sAyJHrcxvsPclGJGDjO" />
+        <div className="relative">
+          <div
+            onClick={() => setShowUserMenu(!showUserMenu)}
+            className="w-8 h-8 rounded-full overflow-hidden border border-[#e8e6e0] cursor-pointer active:opacity-80"
+          >
+            <img alt="User profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDszi03bA27w1Q7J1BUoqEyIUFHpsTwWD67995-zm4zwpNBqvo91m-9yJqZrtTVxh_s0l_MonyzPlhzp0zRFLQCzuw0d8Lo-yPvAjN9i53u27iQBCSw1xiIHIDoeXMzS1YuBitjPXWeIuDHHgKgb6jqZltYZdIC7s-m8JWuGaD5OWj4SjgIuJ2yjvf5ccbk1zCnzkIDO9gKKKi7uR_8Cii_39zZ_QMKIq6SDqnRAiDOH1x32xvbPTIV2sAyJHrcxvsPclGJGDjO" />
+          </div>
+
+          {showUserMenu && (
+            <div className="absolute right-0 mt-2 w-48 bg-white border border-[#e8e6e0] shadow-xl z-[100] py-2 animate-in fade-in zoom-in duration-150">
+              <Link href="/profile" className="flex items-center gap-3 px-4 py-2 text-[13px] text-[#494740] hover:bg-[#fafaf8]">
+                <span className="material-symbols-outlined text-[18px]">person</span>
+                Profile
+              </Link>
+              <Link href="/settings" className="flex items-center gap-3 px-4 py-2 text-[13px] text-[#494740] hover:bg-[#fafaf8]">
+                <span className="material-symbols-outlined text-[18px]">settings</span>
+                Settings
+              </Link>
+              <div className="h-px bg-[#e8e6e0] my-2"></div>
+              <Link href="/onboarding" className="flex items-center gap-3 px-4 py-2 text-[13px] text-[#494740] hover:bg-[#fafaf8]">
+                <span className="material-symbols-outlined text-[18px]">rocket_launch</span>
+                Redo Onboarding
+              </Link>
+            </div>
+          )}
         </div>
       </header>
 
@@ -143,26 +168,26 @@ export default function DashboardPage() {
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 w-full bg-[#fafaf8] flex justify-around items-center h-16 z-50 border-t border-[#e8e6e0]">
-        <a href="/dashboard" className="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
+        <Link href="/dashboard" className="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
           <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>dashboard</span>
           <span className="text-[10px] uppercase tracking-widest font-semibold">Dash</span>
-        </a>
-        <a href="/evaluation" className="flex flex-col items-center gap-1 text-zinc-500">
+        </Link>
+        <Link href="/evaluation" className="flex flex-col items-center gap-1 text-zinc-500">
           <span className="material-symbols-outlined">analytics</span>
           <span className="text-[10px] uppercase tracking-widest font-semibold">Eval</span>
-        </a>
-        <a href="/cv-lab" className="flex flex-col items-center gap-1 text-zinc-500">
+        </Link>
+        <Link href="/cv-lab" className="flex flex-col items-center gap-1 text-zinc-500">
           <span className="material-symbols-outlined">edit_note</span>
           <span className="text-[10px] uppercase tracking-widest font-semibold">Lab</span>
-        </a>
-        <a href="/tracker" className="flex flex-col items-center gap-1 text-zinc-500">
+        </Link>
+        <Link href="/tracker" className="flex flex-col items-center gap-1 text-zinc-500">
           <span className="material-symbols-outlined">assignment</span>
           <span className="text-[10px] uppercase tracking-widest font-semibold">Track</span>
-        </a>
+        </Link>
       </nav>
 
       {/* FAB */}
-      <button className="fixed bottom-20 right-6 w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform z-40">
+      <button className="fixed bottom-20 right-6 w-14 h-14 bg-[#000] text-white rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform z-40">
         <span className="material-symbols-outlined">add</span>
       </button>
     </div>

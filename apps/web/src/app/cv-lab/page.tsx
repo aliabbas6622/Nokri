@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { generateCV, type CVRequest, type CVResponse, type UserProfile } from '@/lib/api';
 
 const DEMO_USER: UserProfile = {
@@ -102,15 +103,15 @@ export default function CVLabPage() {
       {/* Header */}
       <header className="bg-[#fafaf8] border-b border-[#e8e6e0] h-16 sticky top-0 z-50 px-6 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <span className="material-symbols-outlined text-[#1a1916] cursor-pointer">menu</span>
+          <Link href="/dashboard" className="material-symbols-outlined text-[#1a1916] cursor-pointer">arrow_back</Link>
           <h1 className="font-serif text-xl font-black text-[#1a1916]">Nokri</h1>
         </div>
-        <div className="flex items-center gap-4">
+        <Link href="/profile" className="flex items-center gap-4">
           <div className="flex -space-x-2">
             <div className="w-8 h-8 rounded-full bg-[#e8e6e0] border-2 border-[#fafaf8] flex items-center justify-center text-[10px] font-bold">JD</div>
             <div className="w-8 h-8 rounded-full bg-[#000] border-2 border-[#fafaf8] flex items-center justify-center text-[10px] font-bold text-white">AV</div>
           </div>
-        </div>
+        </Link>
       </header>
 
       <main className="max-w-[960px] mx-auto py-12 px-6">
@@ -296,23 +297,23 @@ export default function CVLabPage() {
 
       {/* Bottom Navigation */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#fafaf8] border-t border-[#e8e6e0] h-20 px-6 flex items-center justify-between z-50">
-        <a href="/dashboard" className="flex flex-col items-center gap-1 text-zinc-500">
+        <Link href="/dashboard" className="flex flex-col items-center gap-1 text-zinc-500">
           <span className="material-symbols-outlined">dashboard</span>
           <span className="text-[10px] uppercase tracking-widest font-semibold">Dashboard</span>
-        </a>
-        <a href="/evaluation" className="flex flex-col items-center gap-1 text-zinc-500">
+        </Link>
+        <Link href="/evaluation" className="flex flex-col items-center gap-1 text-zinc-500">
           <span className="material-symbols-outlined">analytics</span>
           <span className="text-[10px] uppercase tracking-widest font-semibold">Eval</span>
-        </a>
-        <a href="/cv-lab" className="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
+        </Link>
+        <Link href="/cv-lab" className="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
           <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>edit_note</span>
           <span className="text-[10px] uppercase tracking-widest">Lab</span>
           <div className="w-1 h-1 rounded-full bg-[#000] mt-0.5"></div>
-        </a>
-        <a href="/tracker" className="flex flex-col items-center gap-1 text-zinc-500">
+        </Link>
+        <Link href="/tracker" className="flex flex-col items-center gap-1 text-zinc-500">
           <span className="material-symbols-outlined">assignment</span>
           <span className="text-[10px] uppercase tracking-widest font-semibold">Track</span>
-        </a>
+        </Link>
       </nav>
     </div>
   );

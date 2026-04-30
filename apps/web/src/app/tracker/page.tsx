@@ -1,17 +1,19 @@
 'use client';
 
+import Link from 'next/link';
+
 export default function TrackerPage() {
   return (
     <div className="min-h-screen bg-[#fafaf8]">
       {/* Header */}
       <header className="bg-[#fafaf8] flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 border-b border-[#e8e6e0]">
         <div className="flex items-center gap-4">
-          <span className="material-symbols-outlined cursor-pointer active:opacity-80">menu</span>
+          <Link href="/dashboard" className="material-symbols-outlined cursor-pointer active:opacity-80 text-[#1a1916]">arrow_back</Link>
           <h1 className="font-serif text-xl font-black text-[#1a1916]">Nokri</h1>
         </div>
-        <div className="w-8 h-8 rounded-full overflow-hidden border border-[#e8e6e0]">
+        <Link href="/profile" className="w-8 h-8 rounded-full overflow-hidden border border-[#e8e6e0]">
           <img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCghX-FfAnqxOx2V21TsfOm53iUggv5irLo63D-X9qG32Ahhjmb6fEICUyhByLpWQcN6Z3XuDmg854clpMkADhYjaQ54Baz7B08iAfAdjAIbwuEh0zyLI4GUi_tTAx1QNx4tGsLelJMSDwDJPkRaJKe0As95CoMaKbqRWmkO6B0Zscc8ZMK5ez4HHwntuh5UjsUuocembHrHdmzTsnXQkq-S522G0xAQWPdrTRhRPRVtP79qFuJ_BUbuE4E6x8wcxgKwQ0TkQIp" />
-        </div>
+        </Link>
       </header>
 
       <main className="max-w-[960px] mx-auto px-6 pt-8 pb-32">
@@ -137,22 +139,22 @@ export default function TrackerPage() {
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 w-full bg-[#fafaf8] border-t border-[#e8e6e0] h-16 flex items-center justify-around px-2 z-50 md:hidden">
-        <a href="/dashboard" className="flex flex-col items-center gap-1 text-zinc-500">
+        <Link href="/dashboard" className="flex flex-col items-center gap-1 text-zinc-500">
           <span className="material-symbols-outlined">dashboard</span>
           <span className="text-[10px] uppercase tracking-[0.05em]">Dashboard</span>
-        </a>
-        <a href="/evaluation" className="flex flex-col items-center gap-1 text-zinc-500">
+        </Link>
+        <Link href="/evaluation" className="flex flex-col items-center gap-1 text-zinc-500">
           <span className="material-symbols-outlined">analytics</span>
           <span className="text-[10px] uppercase tracking-[0.05em]">Evaluation</span>
-        </a>
-        <a href="/cv-lab" className="flex flex-col items-center gap-1 text-zinc-500">
+        </Link>
+        <Link href="/cv-lab" className="flex flex-col items-center gap-1 text-zinc-500">
           <span className="material-symbols-outlined">edit_note</span>
           <span className="text-[10px] uppercase tracking-[0.05em]">CV Lab</span>
-        </a>
-        <a href="/tracker" className="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
+        </Link>
+        <Link href="/tracker" className="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
           <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>assignment</span>
           <span className="text-[10px] uppercase tracking-[0.05em]">Tracker</span>
-        </a>
+        </Link>
       </nav>
     </div>
   );
