@@ -67,16 +67,13 @@ export default function CVLabPage() {
     if (!result?.pdf_base64) return;
     const byteCharacters = atob(result.pdf_base64);
 
-    // Check if it's HTML fallback (WeasyPrint not available)
     if (byteCharacters.trim().startsWith('<!DOCTYPE') || byteCharacters.trim().startsWith('<html')) {
-      // It's HTML - open in new tab
       const blob = new Blob([byteCharacters], { type: 'text/html' });
       const url = URL.createObjectURL(blob);
       window.open(url, '_blank');
       return;
     }
 
-    // It's a real PDF
     const byteNumbers = new Array(byteCharacters.length);
     for (let i = 0; i < byteCharacters.length; i++) {
       byteNumbers[i] = byteCharacters.charCodeAt(i);
@@ -91,153 +88,180 @@ export default function CVLabPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafaf8] text-[#1c1b1b]">
+    <div className="min-h-screen bg-[#f9f9f9] text-[#1a1a1a] font-sans flex flex-col">
       {/* Header */}
-      <header className="bg-[#fafaf8] flex justify-between items-center w-full px-6 h-16 sticky top-0 z-50 border-b border-[#e8e6e0]">
-        <div className="flex items-center gap-4">
-          <a href="/dashboard" className="material-symbols-outlined cursor-pointer active:opacity-80 text-[#1a1916]">arrow_back</a>
-          <span className="font-serif text-lg font-bold tracking-tight">Nokri CV Lab</span>
+      <header className="bg-white/80 backdrop-blur-md flex justify-between items-center w-full px-8 h-20 sticky top-0 z-50 border-b border-[#e2e2e2]">
+        <div className="flex items-center gap-6">
+          <a href="/dashboard" className="material-symbols-outlined cursor-pointer hover:bg-zinc-100 p-2 rounded-full transition-colors text-black no-underline">arrow_back</a>
+          <span className="font-serif text-2xl font-black tracking-tight">Nokri</span>
+        </div>
+        <div className="h-10 w-10 rounded-full overflow-hidden border-2 border-white shadow-sm ring-1 ring-zinc-200">
+          <img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD49fzm7fPtICq7YkbQc-gIMo5oudVyYwtRSJj-8ez5qnDdT0lR-z07PjXfq9VBi1zphQNQOE24hHYugiaEN1uJNXT8Ws_hwnPVmBjV7CVlDYtwM-lfTFutOh3NRtI49VORmE3xk_fzHckR4-Q1UghvfkVmOinlBB0ckV02Ww6B0EkPlGkiwNpk6WNM1tbWxzrNCCiW-KZWMg7eRbFBS8J7WJtNYqpnYdp_smz8I2lLFboQRbpBF4QFoK5vePiw5jKKeITCd4PF" />
         </div>
       </header>
 
-      <main className="max-w-[960px] mx-auto p-6 flex flex-col gap-10">
-        <section>
-          <h1 className="font-serif text-[42px] leading-tight mb-2">CV Intelligence Lab</h1>
-          <p className="text-[#65625a] text-[15px]">Select a template and provide a job description to generate a tailored version of your profile.</p>
+      <main className="max-w-[1140px] mx-auto w-full px-8 py-12 flex flex-col gap-10">
+        <section className="flex flex-col gap-2">
+          <p className="text-[12px] tracking-[0.15em] uppercase font-bold text-zinc-400">Intelligence</p>
+          <h1 className="font-serif text-5xl font-medium tracking-tight">CV Lab</h1>
         </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#e8e6e0] border border-[#e8e6e0] overflow-hidden rounded-xl">
-          {/* Left Column: Input */}
-          <div className="p-6 bg-white flex flex-col gap-6">
-            <div>
-              <h3 className="text-[11px] tracking-[0.1em] uppercase text-[#494740] mb-4 font-medium">1. Choose Template</h3>
-              <div className="flex gap-2">
-                {(['modern', 'minimal', 'classic'] as const).map((t) => (
-                  <button
-                    key={t}
-                    onClick={() => setTemplate(t)}
-                    className={`flex-1 py-3 text-[10px] tracking-[0.1em] uppercase transition-all rounded ${
-                      template === t
-                        ? 'bg-[#000] text-white'
-                        : 'bg-[#f0ede6] text-[#494740] hover:bg-[#e6e2dc]'
-                    }`}
-                  >
-                    {t}
-                  </button>
-                ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left Side: Configuration */}
+          <div className="lg:col-span-4 flex flex-col gap-8">
+            <div className="bg-white p-8 rounded-[1.5rem] border border-[#e2e2e2] shadow-sm flex flex-col gap-8">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-4">1. Select Aesthetic</h3>
+                <div className="flex flex-col gap-2">
+                  {(['modern', 'minimal', 'classic'] as const).map((t) => (
+                    <button
+                      key={t}
+                      onClick={() => setTemplate(t)}
+                      className={`w-full py-4 px-6 text-xs font-bold uppercase tracking-widest transition-all rounded-xl border flex items-center justify-between group ${
+                        template === t
+                          ? 'bg-black border-black text-white shadow-lg'
+                          : 'bg-zinc-50 border-zinc-100 text-zinc-500 hover:bg-white hover:border-zinc-200'
+                      }`}
+                    >
+                      {t}
+                      <span className={`material-symbols-outlined text-lg ${template === t ? 'opacity-100' : 'opacity-0 group-hover:opacity-40'}`}>check_circle</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <div>
-              <h3 className="text-[11px] tracking-[0.1em] uppercase text-[#494740] mb-4 font-medium">2. Job Description</h3>
-              <textarea
-                className="w-full bg-[#fafaf8] border border-[#e8e6e0] p-4 text-[13px] leading-[1.6] focus:outline-none focus:border-[#000] resize-none h-[240px] rounded-lg"
-                placeholder="Paste the target job description here..."
-                value={jobDescription}
-                onChange={(e) => setJobDescription(e.target.value)}
-              />
-            </div>
-
-            <button
-              onClick={handleTailor}
-              disabled={loading}
-              className="w-full bg-[#000] text-white py-4 text-[11px] tracking-[0.1em] uppercase font-bold flex items-center justify-center gap-2 hover:bg-[#222] transition-colors disabled:opacity-50"
-            >
-              {loading ? 'Processing...' : 'Tailor CV with AI'}
-            </button>
-
-            {error && (
-              <div className="p-4 bg-[#ffdad6] text-[#93000a] text-[13px] rounded-lg border border-[#ffb4ab]">
-                {error}
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-4">2. Context Alignment</h3>
+                <textarea
+                  className="w-full bg-zinc-50 border border-zinc-100 p-5 text-sm leading-[1.6] focus:outline-none focus:bg-white focus:border-black focus:ring-4 focus:ring-zinc-100 transition-all resize-none h-[280px] rounded-[1rem] placeholder:text-zinc-300"
+                  placeholder="Paste the target job description here..."
+                  value={jobDescription}
+                  onChange={(e) => setJobDescription(e.target.value)}
+                />
               </div>
-            )}
+
+              <button
+                onClick={handleTailor}
+                disabled={loading}
+                className="w-full bg-black text-white py-5 rounded-full text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-zinc-800 active:scale-[0.98] transition-all disabled:opacity-30 shadow-xl"
+              >
+                {loading ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                    Synthesizing...
+                  </>
+                ) : (
+                  <>
+                    <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>auto_fix</span>
+                    Tailor Profile
+                  </>
+                )}
+              </button>
+
+              {error && (
+                <div className="p-4 bg-red-50 text-red-600 text-xs font-medium rounded-xl border border-red-100 animate-in fade-in slide-in-from-top-2">
+                  {error}
+                </div>
+              )}
+            </div>
           </div>
 
-          {/* Right Column: Preview/Result */}
-          <div className="p-6 bg-[#fafaf8] flex flex-col items-center justify-center min-h-[400px]">
-            {!result && !loading && (
-              <div className="text-center opacity-30 flex flex-col items-center gap-4">
-                <span className="material-symbols-outlined text-[64px]">auto_fix</span>
-                <p className="text-[13px] uppercase tracking-widest">Preview will appear here</p>
-              </div>
-            )}
-
-            {loading && (
-              <div className="flex flex-col items-center gap-4 text-[#494740]">
-                <div className="w-12 h-12 border-2 border-[#e8e6e0] border-t-[#000] rounded-full animate-spin"></div>
-                <p className="text-[13px] uppercase tracking-widest">Tailoring content...</p>
-              </div>
-            )}
-
-            {result && !loading && (
-              <div className="w-full h-full flex flex-col gap-6">
-                <div className="flex justify-between items-center w-full">
-                  <h3 className="text-[11px] tracking-[0.1em] uppercase text-[#494740] font-medium">Tailored Result</h3>
-                  <button onClick={downloadPdf} className="flex items-center gap-2 text-[11px] uppercase tracking-widest font-bold border-b border-[#000] pb-0.5">
-                    Download PDF
-                    <span className="material-symbols-outlined text-[16px]">download</span>
-                  </button>
-                </div>
-
-                <div className="bg-white shadow-sm border border-[#e8e6e0] p-8 rounded-lg flex-grow overflow-y-auto max-h-[500px]">
-                  <h2 className="font-serif text-2xl font-bold mb-1">{result.cv_json.full_name}</h2>
-                  <p className="text-[12px] text-[#65625a] mb-6 leading-relaxed italic">{result.cv_json.summary}</p>
-
-                  <div className="space-y-6">
-                    <section>
-                      <h4 className="text-[10px] tracking-[0.2em] uppercase font-bold text-[#86837f] border-b border-[#e8e6e0] mb-3 pb-1">Experience</h4>
-                      {result.cv_json.work_experience.map((exp, i) => (
-                        <div key={i} className="mb-4 last:mb-0">
-                          <div className="flex justify-between items-baseline mb-1">
-                            <span className="font-bold text-[14px]">{exp.title}</span>
-                            <span className="text-[11px] text-[#86837f]">{exp.start_date} - {exp.end_date}</span>
-                          </div>
-                          <p className="text-[12px] text-[#000] font-medium mb-2">{exp.company}</p>
-                          <ul className="list-disc pl-4 space-y-1">
-                            {exp.bullets.map((b, j) => (
-                              <li key={j} className="text-[12px] text-[#494740]">{b}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </section>
-
-                    <section>
-                      <h4 className="text-[10px] tracking-[0.2em] uppercase font-bold text-[#86837f] border-b border-[#e8e6e0] mb-3 pb-1">Skills</h4>
-                      <div className="flex flex-wrap gap-1.5">
-                        {result.cv_json.skills.map((s, i) => (
-                          <span key={i} className="px-2.5 py-1 bg-[#f0ede6] text-[#494740] text-[10px] rounded">{s}</span>
-                        ))}
-                      </div>
-                    </section>
+          {/* Right Side: Result / Preview */}
+          <div className="lg:col-span-8">
+            <div className="bg-white p-4 rounded-[2rem] border border-[#e2e2e2] shadow-sm min-h-[600px] relative flex flex-col items-center justify-center overflow-hidden">
+              {!result && !loading && (
+                <div className="text-center flex flex-col items-center gap-6 max-w-sm px-10">
+                  <div className="w-20 h-20 bg-zinc-50 rounded-3xl flex items-center justify-center shadow-inner">
+                    <span className="material-symbols-outlined text-[40px] text-zinc-200">description</span>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <h3 className="text-lg font-bold">Waiting for input</h3>
+                    <p className="text-sm text-zinc-400 leading-relaxed">Synthesize your professional history against any role to see the intelligence report here.</p>
                   </div>
                 </div>
-                <div className="text-[10px] text-[#86837f] uppercase tracking-widest text-right">
-                  AI Cost: ${result.token_usage.estimated_cost_usd.toFixed(4)}
+              )}
+
+              {loading && (
+                <div className="flex flex-col items-center gap-6 animate-pulse px-10">
+                  <div className="w-16 h-16 border-4 border-zinc-100 border-t-black rounded-full animate-spin"></div>
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Processing Neural Alignment</p>
                 </div>
-              </div>
-            )}
+              )}
+
+              {result && !loading && (
+                <div className="w-full h-full flex flex-col animate-in fade-in duration-700">
+                  <div className="p-6 border-b border-zinc-100 flex justify-between items-center w-full">
+                    <div className="flex items-center gap-3">
+                       <span className="text-[10px] font-bold uppercase tracking-widest bg-zinc-900 text-white px-3 py-1 rounded-full">Report Ready</span>
+                       <span className="text-[10px] text-zinc-400 font-medium">Cost: ${result.token_usage.estimated_cost_usd.toFixed(4)}</span>
+                    </div>
+                    <button onClick={downloadPdf} className="group flex items-center gap-2 bg-zinc-100 hover:bg-black hover:text-white px-5 py-2.5 rounded-full transition-all">
+                      <span className="text-xs font-bold uppercase tracking-widest">Download PDF</span>
+                      <span className="material-symbols-outlined text-lg group-hover:translate-y-0.5 transition-transform">download</span>
+                    </button>
+                  </div>
+
+                  <div className="p-10 flex-grow overflow-y-auto max-h-[700px] w-full max-w-[700px] mx-auto bg-white">
+                    <div className="flex flex-col gap-8">
+                       <header className="flex flex-col gap-2 border-b-2 border-black pb-8">
+                          <h2 className="font-serif text-4xl font-bold tracking-tight">{result.cv_json.full_name}</h2>
+                          <p className="text-sm text-zinc-500 leading-relaxed italic pr-12">{result.cv_json.summary}</p>
+                       </header>
+
+                       <section className="flex flex-col gap-6">
+                          <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-300">Experience</h4>
+                          <div className="flex flex-col gap-10">
+                            {result.cv_json.work_experience.map((exp, i) => (
+                              <div key={i} className="flex flex-col gap-3 relative pl-6 border-l-2 border-zinc-50 hover:border-zinc-200 transition-colors">
+                                <div className="absolute left-[-2px] top-0 w-[2px] h-6 bg-black"></div>
+                                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                                  <span className="text-lg font-bold tracking-tight">{exp.title}</span>
+                                  <span className="text-[11px] font-black tabular-nums text-zinc-400 uppercase tracking-widest">{exp.start_date} — {exp.end_date}</span>
+                                </div>
+                                <p className="text-xs font-bold text-zinc-900 uppercase tracking-widest">{exp.company}</p>
+                                <ul className="flex flex-col gap-2.5 mt-2">
+                                  {exp.bullets.map((b, j) => (
+                                    <li key={j} className="text-[13px] text-zinc-600 leading-relaxed flex gap-3">
+                                      <span className="text-black/20">•</span>
+                                      {b}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                       </section>
+
+                       <section className="flex flex-col gap-6 pt-4">
+                          <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-300">Core Competencies</h4>
+                          <div className="flex flex-wrap gap-2">
+                            {result.cv_json.skills.map((s, i) => (
+                              <span key={i} className="px-4 py-2 bg-zinc-50 text-zinc-600 text-[11px] font-bold rounded-lg border border-zinc-100 hover:border-zinc-300 hover:bg-white transition-all cursor-default">{s}</span>
+                            ))}
+                          </div>
+                       </section>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </main>
 
-      {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 w-full bg-[#fafaf8] border-t border-[#e8e6e0] h-16 flex items-center justify-around px-2 z-50 md:hidden">
-        <a href="/dashboard" className="flex flex-col items-center gap-1 text-zinc-500">
+      {/* Floating Navigation */}
+      <nav className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-white/90 backdrop-blur-xl border border-zinc-200 shadow-2xl rounded-full h-16 flex items-center justify-around px-8 gap-10 z-50">
+        <a href="/dashboard" className="flex flex-col items-center gap-1 text-zinc-400 hover:text-black transition-colors">
           <span className="material-symbols-outlined">dashboard</span>
-          <span className="text-[10px] uppercase tracking-[0.05em]">Dash</span>
         </a>
-        <a href="/evaluation" className="flex flex-col items-center gap-1 text-zinc-500">
+        <a href="/evaluation" className="flex flex-col items-center gap-1 text-zinc-400 hover:text-black transition-colors">
           <span className="material-symbols-outlined">analytics</span>
-          <span className="text-[10px] uppercase tracking-[0.05em]">Eval</span>
         </a>
-        <a href="/cv-lab" className="flex flex-col items-center gap-1 text-[#1a1916] font-bold">
+        <a href="/cv-lab" className="flex flex-col items-center gap-1 text-black font-bold">
           <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>edit_note</span>
-          <span className="text-[10px] uppercase tracking-[0.05em]">Lab</span>
         </a>
-        <a href="/tracker" className="flex flex-col items-center gap-1 text-zinc-500">
+        <a href="/tracker" className="flex flex-col items-center gap-1 text-zinc-400 hover:text-black transition-colors">
           <span className="material-symbols-outlined">assignment</span>
-          <span className="text-[10px] uppercase tracking-[0.05em]">Track</span>
         </a>
       </nav>
     </div>
