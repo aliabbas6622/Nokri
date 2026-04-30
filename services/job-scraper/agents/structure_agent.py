@@ -1,3 +1,5 @@
+import hashlib
+import sqlite3
 """
 Structure Agent Module (v2)
 Normalizes job data using pruning, TOON compression, and instructor-led LLM extraction.
@@ -14,6 +16,46 @@ from litellm import completion
 from bs4 import BeautifulSoup
 import toon
 from .token_tracker import tracker
+JD_CACHE_DB = "jd_cache.db"
+
+def init_jd_db():
+    conn = sqlite3.connect(JD_CACHE_DB)
+    c = conn.cursor()
+    c.execute('''CREATE TABLE IF NOT EXISTS jd_cache
+                 (jd_hash TEXT PRIMARY KEY, structured_data TEXT)''')
+    conn.commit()
+    conn.close()
+
+init_jd_db()
+
+def get_cached_jd(jd_text: str):
+    if not jd_text: return None
+    jd_hash = hashlib.md5(jd_text.encode('utf-8')).hexdigest()
+    try:
+        conn = sqlite3.connect(JD_CACHE_DB)
+        c = conn.cursor()
+        c.execute("SELECT structured_data FROM jd_cache WHERE jd_hash=?", (jd_hash,))
+        row = c.fetchone()
+        conn.close()
+        if row:
+            return json.loads(row[0])
+    except Exception as e:
+        print(f"JD Cache Read Error: {e}", file=sys.stderr)
+    return None
+
+def set_cached_jd(jd_text: str, structured_data: dict):
+    if not jd_text: return
+    jd_hash = hashlib.md5(jd_text.encode('utf-8')).hexdigest()
+    try:
+        conn = sqlite3.connect(JD_CACHE_DB)
+        c = conn.cursor()
+        c.execute("INSERT OR REPLACE INTO jd_cache (jd_hash, structured_data) VALUES (?, ?)",
+                  (jd_hash, json.dumps(structured_data)))
+        conn.commit()
+        conn.close()
+    except Exception as e:
+        print(f"JD Cache Write Error: {e}", file=sys.stderr)
+
 
 # Define the schema for instructor
 class JobSchema(BaseModel):
@@ -43,18 +85,16 @@ def prune_html(raw_html: str) -> str:
         return raw_html[:2000]
 
 async def structure_single(item: Dict) -> Optional[Dict]:
-    """Processes a single unstructured job using pruning, TOON, and instructor."""
 
-    api_key = os.getenv("GEMINI_API_KEY")
-    is_mock = not api_key or api_key == "your_gemini_api_key_here"
-
-    if is_mock:
-        print("WARNING: Running in mock mode - no GEMINI_API_KEY found", file=sys.stderr)
-        return {
-            **item,
-            "company": item.get("company", "Mock Company (Mock Mode)"),
-            "is_already_structured": True
-        }
+    # Improvement 0: Persistence Cache Check
+    cached_jd = get_cached_jd(item.get("jd_text", ""))
+    if cached_jd:
+        print(f"JD Cache Hit: {item.get('apply_url')}")
+        # Merge source info from current item
+        cached_jd["source_score"] = item.get("source_score", 100)
+        cached_jd["source"] = item.get("source", "unknown")
+        cached_jd["apply_url"] = item.get("apply_url")
+        return cached_jd
 
     # Improvement 1: DOM Pruning
     raw_text = item.get("jd_text", "")
@@ -98,6 +138,7 @@ async def structure_single(item: Dict) -> Optional[Dict]:
         tracker.log(1000)
 
         clean_job = result.model_dump()
+        set_cached_jd(item.get("jd_text", ""), clean_job)
         clean_job["source_score"] = item.get("source_score", 100)
         clean_job["source"] = item.get("source", "unknown")
 

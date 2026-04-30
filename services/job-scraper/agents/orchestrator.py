@@ -1,3 +1,4 @@
+import asyncio
 """
 Orchestrator Module (v3)
 Advanced pipeline with ATS routing and content-aware deduplication.
@@ -26,18 +27,22 @@ async def discover_jobs(query: str, location: str, limit: int = 20) -> List[Dict
         tagged_urls = await search_agent.search(query, location, limit * 3)
 
         # 2. Rank & Preliminary Filter
-        scored_urls = quality_filter.filter_and_rank(tagged_urls, limit * 2)
+        scored_urls = quality_filter.filter_and_rank(tagged_urls, limit * 2, query=query)
+
 
         # 3. Hybrid Scraping (ATS API > JobSpy > Fallback)
-        # 3A. JobSpy
-        jobspy_results = await scrape_agent.scrape_structured(query, location, limit)
-
-        # 3B. Unstructured (Career pages + ATS APIs)
+        # Execute Path A and Path B concurrently
         unstructured_urls = [u for u in scored_urls if not u["is_structured"]]
-        sgai_raw_results = await scrape_agent.scrape_unstructured(unstructured_urls)
 
-        # 4. Intelligent Structuring (LLM only for messy data)
-        structured_sgai = await structure_agent.structure(sgai_raw_results)
+        async def path_b_workflow():
+            sgai_raw_results = await scrape_agent.scrape_unstructured(unstructured_urls)
+            return await structure_agent.structure(sgai_raw_results)
+
+        # 3A & 3B Concurrent Execution
+        jobspy_task = scrape_agent.scrape_structured(query, location, limit)
+        path_b_task = path_b_workflow()
+
+        jobspy_results, structured_sgai = await asyncio.gather(jobspy_task, path_b_task)
 
         # 5. Advanced Deduplication (MinHash)
         all_jobs = jobspy_results + structured_sgai

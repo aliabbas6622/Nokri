@@ -9,14 +9,14 @@ async def test():
         try:
             # Test /stats endpoint
             print("Checking /stats endpoint...")
-            stats_resp = await client.get("http://localhost:8000/stats")
+            stats_resp = await client.get("http://127.0.0.1:8000/stats")
             assert stats_resp.status_code == 200
             print(f"Stats: {json.dumps(stats_resp.json(), indent=2)}")
 
             # Test /discover endpoint
             print("\nChecking /discover endpoint...")
             response = await client.post(
-                "http://localhost:8000/discover",
+                "http://127.0.0.1:8000/discover",
                 json={
                     "query": "software engineer",
                     "location": "Karachi Pakistan",
