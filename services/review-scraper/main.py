@@ -2,7 +2,7 @@ import os
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from models import ReviewRequest, ReviewResponse
+from pipeline.models import ReviewRequest, ReviewResponse
 from pipeline.orchestrator import run_reviews_pipeline
 
 app = FastAPI(

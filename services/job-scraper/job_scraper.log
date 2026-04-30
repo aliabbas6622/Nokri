@@ -1,0 +1,213 @@
+INFO:     Started server process [464443]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51178 - "GET /stats HTTP/1.1" 200 OK
+Discovery v3: software engineer @ Karachi Pakistan
+[INIT].... → Crawl4AI 0.8.6
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io           | ✓ | ⏱: 1.38s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io           | ✓ | ⏱: 0.01s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io           | ✓ | ⏱: 1.41s
+Attempt 1 failed for software engineer Karachi Pakistan jobs site:greenhouse.io: Anti-bot detected. Retrying in 1.59s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io           | ✓ | ⏱: 1.27s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io           | ✓ | ⏱: 0.01s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io           | ✓ | ⏱: 1.29s
+Attempt 2 failed for software engineer Karachi Pakistan jobs site:greenhouse.io: Anti-bot detected. Retrying in 2.87s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io           | ✓ | ⏱: 1.17s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io           | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io           | ✓ | ⏱: 1.18s
+Attempt 3 failed for software engineer Karachi Pakistan jobs site:greenhouse.io: Anti-bot detected. Retrying in 4.12s...
+Google failed for 'software engineer Karachi Pakistan jobs site:greenhouse.io', trying Bing fallback...
+[FETCH]... ↓ https://www.bing.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io             | ✓ | ⏱: 0.85s
+[SCRAPE].. ◆ https://www.bing.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io             | ✓ | ⏱: 0.01s
+[COMPLETE] ● https://www.bing.com/search?q=software engineer Karachi Pakistan
+jobs site:greenhouse.io             | ✓ | ⏱: 0.88s
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:lever.co                     | ✓ | ⏱: 1.11s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:lever.co                     | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:lever.co                     | ✓ | ⏱: 1.12s
+Attempt 1 failed for software engineer Karachi Pakistan site:lever.co: Anti-bot detected. Retrying in 1.81s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:lever.co                     | ✓ | ⏱: 1.33s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:lever.co                     | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:lever.co                     | ✓ | ⏱: 1.34s
+Attempt 2 failed for software engineer Karachi Pakistan site:lever.co: Anti-bot detected. Retrying in 2.57s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:lever.co                     | ✓ | ⏱: 1.21s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:lever.co                     | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:lever.co                     | ✓ | ⏱: 1.22s
+Attempt 3 failed for software engineer Karachi Pakistan site:lever.co: Anti-bot detected. Retrying in 4.55s...
+Google failed for 'software engineer Karachi Pakistan site:lever.co', trying Bing fallback...
+[FETCH]... ↓ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:lever.co                       | ✓ | ⏱: 0.95s
+[SCRAPE].. ◆ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:lever.co                       | ✓ | ⏱: 0.01s
+[COMPLETE] ● https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:lever.co                       | ✓ | ⏱: 0.98s
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                  | ✓ | ⏱: 1.25s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                  | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                  | ✓ | ⏱: 1.27s
+Attempt 1 failed for software engineer Karachi Pakistan site:ashbyhq.com: Anti-bot detected. Retrying in 1.28s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                  | ✓ | ⏱: 1.29s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                  | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                  | ✓ | ⏱: 1.30s
+Attempt 2 failed for software engineer Karachi Pakistan site:ashbyhq.com: Anti-bot detected. Retrying in 2.93s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                  | ✓ | ⏱: 1.07s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                  | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                  | ✓ | ⏱: 1.09s
+Attempt 3 failed for software engineer Karachi Pakistan site:ashbyhq.com: Anti-bot detected. Retrying in 4.23s...
+Google failed for 'software engineer Karachi Pakistan site:ashbyhq.com', trying Bing fallback...
+[FETCH]... ↓ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                    | ✓ | ⏱: 0.64s
+[SCRAPE].. ◆ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                    | ✓ | ⏱: 0.01s
+[COMPLETE] ● https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:ashbyhq.com                    | ✓ | ⏱: 0.67s
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs            | ✓ | ⏱: 1.38s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs            | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs            | ✓ | ⏱: 1.39s
+Attempt 1 failed for software engineer Karachi Pakistan site:linkedin.com/jobs: Anti-bot detected. Retrying in 1.61s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs            | ✓ | ⏱: 1.15s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs            | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs            | ✓ | ⏱: 1.16s
+Attempt 2 failed for software engineer Karachi Pakistan site:linkedin.com/jobs: Anti-bot detected. Retrying in 2.59s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs            | ✓ | ⏱: 1.10s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs            | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs            | ✓ | ⏱: 1.11s
+Attempt 3 failed for software engineer Karachi Pakistan site:linkedin.com/jobs: Anti-bot detected. Retrying in 4.39s...
+Google failed for 'software engineer Karachi Pakistan site:linkedin.com/jobs', trying Bing fallback...
+[FETCH]... ↓ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs              | ✓ | ⏱: 0.64s
+[SCRAPE].. ◆ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs              | ✓ | ⏱: 0.01s
+[COMPLETE] ● https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:linkedin.com/jobs              | ✓ | ⏱: 0.67s
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob           | ✓ | ⏱: 1.38s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob           | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob           | ✓ | ⏱: 1.39s
+Attempt 1 failed for software engineer Karachi Pakistan site:indeed.com/viewjob: Anti-bot detected. Retrying in 1.23s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob           | ✓ | ⏱: 1.20s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob           | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob           | ✓ | ⏱: 1.21s
+Attempt 2 failed for software engineer Karachi Pakistan site:indeed.com/viewjob: Anti-bot detected. Retrying in 2.55s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob           | ✓ | ⏱: 1.21s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob           | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob           | ✓ | ⏱: 1.22s
+Attempt 3 failed for software engineer Karachi Pakistan site:indeed.com/viewjob: Anti-bot detected. Retrying in 4.83s...
+Google failed for 'software engineer Karachi Pakistan site:indeed.com/viewjob', trying Bing fallback...
+[FETCH]... ↓ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob             | ✓ | ⏱: 0.70s
+[SCRAPE].. ◆ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob             | ✓ | ⏱: 0.01s
+[COMPLETE] ● https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:indeed.com/viewjob             | ✓ | ⏱: 0.73s
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs           | ✓ | ⏱: 1.12s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs           | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs           | ✓ | ⏱: 1.13s
+Attempt 1 failed for software engineer Karachi Pakistan site:wellfound.com/jobs: Anti-bot detected. Retrying in 1.33s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs           | ✓ | ⏱: 1.35s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs           | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs           | ✓ | ⏱: 1.36s
+Attempt 2 failed for software engineer Karachi Pakistan site:wellfound.com/jobs: Anti-bot detected. Retrying in 2.98s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs           | ✓ | ⏱: 1.06s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs           | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs           | ✓ | ⏱: 1.07s
+Attempt 3 failed for software engineer Karachi Pakistan site:wellfound.com/jobs: Anti-bot detected. Retrying in 4.35s...
+Google failed for 'software engineer Karachi Pakistan site:wellfound.com/jobs', trying Bing fallback...
+[FETCH]... ↓ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs             | ✓ | ⏱: 0.69s
+[SCRAPE].. ◆ https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs             | ✓ | ⏱: 0.01s
+[COMPLETE] ● https://www.bing.com/search?q=software engineer Karachi Pakistan
+site:wellfound.com/jobs             | ✓ | ⏱: 0.73s
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                   | ✓ | ⏱: 1.42s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                   | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                   | ✓ | ⏱: 1.43s
+Attempt 1 failed for software engineer Karachi Pakistan jobs apply 2026: Anti-bot detected. Retrying in 1.49s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                   | ✓ | ⏱: 1.38s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                   | ✓ | ⏱: 0.01s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                   | ✓ | ⏱: 1.40s
+Attempt 2 failed for software engineer Karachi Pakistan jobs apply 2026: Anti-bot detected. Retrying in 2.15s...
+[FETCH]... ↓ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                   | ✓ | ⏱: 1.33s
+[SCRAPE].. ◆ https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                   | ✓ | ⏱: 0.00s
+[COMPLETE] ● https://www.google.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                   | ✓ | ⏱: 1.34s
+Attempt 3 failed for software engineer Karachi Pakistan jobs apply 2026: Anti-bot detected. Retrying in 4.33s...
+Google failed for 'software engineer Karachi Pakistan jobs apply 2026', trying Bing fallback...
+[FETCH]... ↓ https://www.bing.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                     | ✓ | ⏱: 0.99s
+[SCRAPE].. ◆ https://www.bing.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                     | ✓ | ⏱: 0.04s
+[COMPLETE] ● https://www.bing.com/search?q=software engineer Karachi Pakistan
+jobs apply 2026                     | ✓ | ⏱: 1.06s
+2026-04-30 23:19:34,524 - ERROR - JobSpy:Glassdoor - Glassdoor response status code 400
+2026-04-30 23:19:34,524 - ERROR - JobSpy:Glassdoor - Glassdoor: location not parsed
+2026-04-30 23:19:34,997 - INFO - JobSpy:Linkedin - finished scraping
+PATH A: JobSpy search for software engineer in Karachi Pakistan
+[INIT].... → Crawl4AI 0.8.6
+INFO:     127.0.0.1:51178 - "POST /discover HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [464443]

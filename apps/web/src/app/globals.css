@@ -3,6 +3,63 @@
 @theme inline {
   --font-serif: var(--font-newsreader);
   --font-sans: var(--font-work-sans);
+
+  /* Modern Neutral Palette */
+  --color-bg-base: #f9f9f9;
+  --color-surface: #ffffff;
+  --color-surface-dim: #f0f0f0;
+  --color-border-subtle: #e2e2e2;
+  --color-text-main: #1a1a1a;
+  --color-text-muted: #666666;
+  --color-accent: #000000;
+
+  /* Rounded Edges */
+  --radius-app: 1.5rem;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-base text-text-main antialiased;
+  }
+}
+
+.card-modern {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-modern {
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-modern:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-main);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-dim);
 }
 
 .material-symbols-outlined {
