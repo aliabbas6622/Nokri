@@ -1,0 +1,18 @@
+INFO:     Started server process [235441]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:36562 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36566 - "GET /stats HTTP/1.1" 200 OK
+2026-04-30 21:50:53,038 - ERROR - JobSpy:Glassdoor - Glassdoor response status code 400
+2026-04-30 21:50:53,038 - ERROR - JobSpy:Glassdoor - Glassdoor: location not parsed
+2026-04-30 21:50:53,422 - INFO - JobSpy:Linkedin - finished scraping
+Discovery v3: software engineer @ Karachi Pakistan
+Search cache hit for: software engineer:karachi pakistan
+PATH A: JobSpy search for software engineer in Karachi Pakistan
+[INIT].... → Crawl4AI 0.8.6
+INFO:     127.0.0.1:36566 - "POST /discover HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [235441]

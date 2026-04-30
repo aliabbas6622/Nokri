@@ -11,7 +11,7 @@ import dateutil.parser
 TIER_1 = {
     "points": 100,
     "domains": [
-        "greenhouse.io", "lever.co", "ashbyhq.com", "workday.com",
+        "greenhouse.io", "lever.co", "ashbyhq.com", "workday.com", "breezy.hr", "workable.com", "recruitee.com", "applytojob.com",
         "smartrecruiters.com", "icims.com", "taleo.net", "successfactors.com"
     ]
 }
@@ -34,6 +34,18 @@ TIER_3 = {
 
 EXCLUDED_KEYWORDS = ["ads", "sponsor", "promoted", "redirect", "track"]
 INCLUSION_PATTERNS = ["/jobs/view", "/job/", "/careers/", "/apply"]
+
+
+def get_relevance_score(url: str, query: str) -> int:
+    """Scores relevance based on URL keywords matching the query."""
+    if not query: return 0
+    query_tokens = [t.lower() for t in query.split() if len(t) > 2]
+    url_lower = url.lower()
+    score = 0
+    for token in query_tokens:
+        if token in url_lower:
+            score += 10
+    return min(score, 30)
 
 def get_tier_score(url: str) -> int:
     """Calculates the tier score of a URL."""
@@ -65,7 +77,7 @@ def get_freshness_score(date_posted: Optional[str]) -> int:
     except Exception:
         return 0
 
-def filter_and_rank(tagged_urls: List[Dict], limit: int = 20) -> List[Dict]:
+def filter_and_rank(tagged_urls: List[Dict], limit: int = 20, query: str = "") -> List[Dict]:
     """
     Filters and ranks tagged URLs based on tier and freshness.
     """
@@ -93,8 +105,11 @@ def filter_and_rank(tagged_urls: List[Dict], limit: int = 20) -> List[Dict]:
         if any(keyword in url_lower for keyword in EXCLUDED_KEYWORDS):
             continue
 
+
         tier_score = get_tier_score(url)
-        score = tier_score + freshness_score
+        relevance_score = get_relevance_score(url, query)
+        score = tier_score + freshness_score + relevance_score
+
 
         domain = urllib.parse.urlparse(url).netloc.lower()
         company_key = domain
