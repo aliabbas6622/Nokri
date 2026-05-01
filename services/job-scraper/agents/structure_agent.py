@@ -15,6 +15,23 @@ from bs4 import BeautifulSoup
 import toon
 from .token_tracker import tracker
 
+# LLM response cache - in-memory, reset on restart
+# In production, this should be moved to Redis or shared storage
+llm_cache = {}
+
+
+def needs_llm_structuring(job: dict) -> bool:
+    """
+    Determine if a job needs LLM structuring.
+    JobSpy jobs with required fields already have structured data and don't need LLM.
+    """
+    # JobSpy jobs have these fields populated (based on scrape_structured function)
+    required = ["title", "company", "location", "job_url", "description"]
+    # Note: In our data structure, we use "apply_url" instead of "job_url"
+    # and "jd_text" instead of "description"
+    required = ["title", "company", "location", "apply_url", "jd_text"]
+    return not all(job.get(f) for f in required)
+
 # Define the schema for instructor
 class JobSchema(BaseModel):
     title: str
@@ -55,6 +72,19 @@ async def structure_single(item: Dict) -> Optional[Dict]:
             "company": item.get("company", "Mock Company (Mock Mode)"),
             "is_already_structured": True
         }
+
+    # Optimization 1: Skip LLM for clean JobSpy data
+    if not needs_llm_structuring(item):
+        # Job already has required fields, just ensure it has the expected structure
+        return {
+            **item,
+            "is_already_structured": True
+        }
+
+    # Optimization 3: Add LLM response caching
+    url = item.get("url", "")
+    if url and url in llm_cache:
+        return llm_cache[url]
 
     # Improvement 1: DOM Pruning
     raw_text = item.get("jd_text", "")
@@ -101,6 +131,10 @@ async def structure_single(item: Dict) -> Optional[Dict]:
         clean_job["source_score"] = item.get("source_score", 100)
         clean_job["source"] = item.get("source", "unknown")
 
+        # Cache the result by URL
+        if url:
+            llm_cache[url] = clean_job
+
         return clean_job
     except Exception as e:
         print(f"Error in Instructor LLM extraction: {str(e)}", file=sys.stderr)
@@ -123,3 +157,16 @@ async def structure(results: List[Dict]) -> List[Dict]:
         structured_results.extend([r for r in batch_results if r])
 
     return already_structured + structured_results
+
+
+async def structure_one(raw_job: dict) -> dict | None:
+    """
+    Structure a single job (for streaming).
+    Same logic as structure_single but returns None if structuring fails.
+    """
+    try:
+        result = await structure_single(raw_job)
+        return result
+    except Exception as e:
+        print(f"Error in structure_one: {str(e)}", file=sys.stderr)
+        return None

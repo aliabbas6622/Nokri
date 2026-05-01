@@ -1,0 +1,462 @@
+Create a complete PostgreSQL schema file for the 
+Nokri SaaS job search platform.
+
+Output a single SQL file that can be copy-pasted 
+and run directly in the Supabase SQL editor.
+No Prisma. No ORM. Pure SQL only.
+
+---
+
+## Rules
+
+1. Use UUID for all primary keys not SERIAL
+   Use gen_random_uuid() as default
+
+2. Use TEXT not VARCHAR for all text fields
+   PostgreSQL TEXT is more flexible, same performance
+
+3. Every table needs:
+   created_at TIMESTAMPTZ DEFAULT NOW()
+   updated_at TIMESTAMPTZ DEFAULT NOW()
+
+4. Add unique constraints where needed for upserts
+
+5. Add indexes on all foreign keys and 
+   frequently queried columns
+
+6. Add a trigger to auto-update updated_at 
+   on every table
+
+7. Use JSONB not JSON for all JSON columns
+
+8. All foreign keys must have ON DELETE CASCADE
+   unless specified otherwise
+
+9. Add helpful comments above each table
+   explaining what it stores
+
+10. At the end add Row Level Security (RLS) 
+    policies for Supabase Auth
+    Users should only see their own data
+
+---
+
+## Tables to Create
+
+### 1. users
+Stores authenticated user accounts.
+Links to Supabase Auth via auth.users.
+
+Columns:
+  id          UUID PRIMARY KEY references auth.users
+  email       TEXT UNIQUE NOT NULL
+  tier        TEXT NOT NULL DEFAULT 'free'
+              CHECK tier IN ('free', 'pro', 'teams')
+  full_name   TEXT
+  avatar_url  TEXT
+  created_at  TIMESTAMPTZ DEFAULT NOW()
+  updated_at  TIMESTAMPTZ DEFAULT NOW()
+
+### 2. profiles
+Stores user career profile data.
+One profile per user.
+This is the "source of truth" for CV generation.
+
+Columns:
+  id                UUID PRIMARY KEY
+  user_id           UUID REFERENCES users NOT NULL UNIQUE
+  cv_markdown       TEXT
+  profile_yaml      TEXT
+  profile_md_cache  TEXT
+  article_digest    TEXT
+  archetypes        JSONB DEFAULT '[]'
+  compensation      JSONB DEFAULT '{}'
+  location          TEXT
+  job_title         TEXT
+  years_experience  INTEGER
+  updated_at        TIMESTAMPTZ DEFAULT NOW()
+
+### 3. cv_templates
+Stores CV HTML templates.
+Different templates available per tier.
+
+Columns:
+  id             UUID PRIMARY KEY
+  name           TEXT NOT NULL
+  description    TEXT
+  html_content   TEXT NOT NULL
+  thumbnail_url  TEXT
+  tier_required  TEXT NOT NULL DEFAULT 'free'
+                 CHECK tier_required IN 
+                 ('free', 'pro', 'teams')
+  is_default     BOOLEAN DEFAULT FALSE
+  is_active      BOOLEAN DEFAULT TRUE
+  created_at     TIMESTAMPTZ DEFAULT NOW()
+  updated_at     TIMESTAMPTZ DEFAULT NOW()
+
+### 4. job_listings
+Stores discovered job listings from scraper.
+Shared across all users (not user-specific).
+Deduplication is done via apply_url.
+
+Columns:
+  id              UUID PRIMARY KEY
+  title           TEXT NOT NULL
+  company         TEXT NOT NULL
+  location        TEXT
+  salary_min      NUMERIC
+  salary_max      NUMERIC
+  salary_currency TEXT DEFAULT 'USD'
+  job_type        TEXT CHECK job_type IN 
+                  ('remote', 'hybrid', 'onsite', 
+                   'contract', 'internship')
+  jd_text         TEXT
+  apply_url       TEXT UNIQUE NOT NULL
+  date_posted     DATE
+  source          TEXT
+  source_score    INTEGER DEFAULT 0
+  is_active       BOOLEAN DEFAULT TRUE
+  scraped_at      TIMESTAMPTZ DEFAULT NOW()
+  created_at      TIMESTAMPTZ DEFAULT NOW()
+  updated_at      TIMESTAMPTZ DEFAULT NOW()
+
+### 5. user_jobs
+Links users to job listings they are tracking.
+This is the user's personal pipeline.
+
+Columns:
+  id              UUID PRIMARY KEY
+  user_id         UUID REFERENCES users NOT NULL
+  job_id          UUID REFERENCES job_listings NOT NULL
+  status          TEXT NOT NULL DEFAULT 'discovered'
+                  CHECK status IN (
+                    'discovered',
+                    'saved',
+                    'evaluating',
+                    'evaluated',
+                    'cv_generated',
+                    'applied',
+                    'interviewing',
+                    'offer',
+                    'rejected',
+                    'withdrawn'
+                  )
+  match_score     NUMERIC
+  notes           TEXT
+  created_at      TIMESTAMPTZ DEFAULT NOW()
+  updated_at      TIMESTAMPTZ DEFAULT NOW()
+
+  UNIQUE (user_id, job_id)
+
+### 6. evaluations
+Stores AI evaluation results per user per job.
+
+Columns:
+  id                UUID PRIMARY KEY
+  user_id           UUID REFERENCES users NOT NULL
+  job_id            UUID REFERENCES job_listings NOT NULL
+  user_job_id       UUID REFERENCES user_jobs NOT NULL
+  grade             TEXT CHECK grade IN 
+                    ('A', 'B', 'C', 'D', 'F')
+  global_score      NUMERIC CHECK 
+                    global_score BETWEEN 0 AND 10
+  dimension_scores  JSONB DEFAULT '{}'
+  markdown_report   TEXT
+  json_status       JSONB DEFAULT '{}'
+  summary           TEXT
+  recommendation    TEXT
+  created_at        TIMESTAMPTZ DEFAULT NOW()
+  updated_at        TIMESTAMPTZ DEFAULT NOW()
+
+  UNIQUE (user_id, job_id)
+
+### 7. cvs
+Stores generated CV PDFs per user per job.
+
+Columns:
+  id            UUID PRIMARY KEY
+  user_id       UUID REFERENCES users NOT NULL
+  job_id        UUID REFERENCES job_listings NOT NULL
+  user_job_id   UUID REFERENCES user_jobs NOT NULL
+  template_id   UUID REFERENCES cv_templates NOT NULL
+  file_url      TEXT
+  file_size     INTEGER
+  ats_score     INTEGER
+  token_usage   JSONB DEFAULT '{}'
+  generated_at  TIMESTAMPTZ DEFAULT NOW()
+  created_at    TIMESTAMPTZ DEFAULT NOW()
+  updated_at    TIMESTAMPTZ DEFAULT NOW()
+
+### 8. stories
+Stores STAR behavioral stories for interviews.
+
+Columns:
+  id             UUID PRIMARY KEY
+  user_id        UUID REFERENCES users NOT NULL
+  source_job_id  UUID REFERENCES job_listings
+  title          TEXT NOT NULL
+  situation      TEXT
+  task           TEXT
+  action         TEXT
+  result         TEXT
+  reflection     TEXT
+  tags           TEXT[] DEFAULT '{}'
+  created_at     TIMESTAMPTZ DEFAULT NOW()
+  updated_at     TIMESTAMPTZ DEFAULT NOW()
+
+### 9. pending_urls
+Stores job URLs found during scanning
+that haven't been scraped yet.
+
+Columns:
+  id          UUID PRIMARY KEY
+  user_id     UUID REFERENCES users NOT NULL
+  url         TEXT NOT NULL
+  source      TEXT
+  query       TEXT
+  location    TEXT
+  status      TEXT DEFAULT 'pending'
+              CHECK status IN 
+              ('pending', 'processing', 
+               'done', 'failed')
+  created_at  TIMESTAMPTZ DEFAULT NOW()
+  updated_at  TIMESTAMPTZ DEFAULT NOW()
+
+  UNIQUE (user_id, url)
+
+### 10. search_cache
+Caches job search results to avoid 
+re-scraping the same query.
+
+Columns:
+  id               UUID PRIMARY KEY
+  query_normalized TEXT NOT NULL
+  location_normalized TEXT NOT NULL
+  results          JSONB NOT NULL DEFAULT '[]'
+  hit_count        INTEGER DEFAULT 0
+  cached_at        TIMESTAMPTZ DEFAULT NOW()
+  expires_at       TIMESTAMPTZ NOT NULL
+  created_at       TIMESTAMPTZ DEFAULT NOW()
+
+  UNIQUE (query_normalized, location_normalized)
+
+### 11. queue_jobs
+Tracks background job status from Trigger.dev.
+
+Columns:
+  id           UUID PRIMARY KEY
+  user_id      UUID REFERENCES users NOT NULL
+  type         TEXT NOT NULL
+               CHECK type IN (
+                 'evaluation',
+                 'batch',
+                 'scan',
+                 'cv_generation',
+                 'prefetch'
+               )
+  payload      JSONB DEFAULT '{}'
+  status       TEXT NOT NULL DEFAULT 'pending'
+               CHECK status IN (
+                 'pending',
+                 'processing', 
+                 'complete',
+                 'failed',
+                 'cancelled'
+               )
+  retries      INTEGER DEFAULT 0
+  error        TEXT
+  created_at   TIMESTAMPTZ DEFAULT NOW()
+  completed_at TIMESTAMPTZ
+  updated_at   TIMESTAMPTZ DEFAULT NOW()
+
+### 12. usage_tracking
+Tracks monthly usage per user for 
+free tier limit enforcement.
+
+Columns:
+  id              UUID PRIMARY KEY
+  user_id         UUID REFERENCES users NOT NULL
+  month           TEXT NOT NULL
+                  (format: YYYY-MM e.g. "2026-04")
+  evaluations     INTEGER DEFAULT 0
+  cv_generations  INTEGER DEFAULT 0
+  scans           INTEGER DEFAULT 0
+  created_at      TIMESTAMPTZ DEFAULT NOW()
+  updated_at      TIMESTAMPTZ DEFAULT NOW()
+
+  UNIQUE (user_id, month)
+
+---
+
+## Updated_at Trigger
+
+Create one trigger function and apply it to 
+every table that has updated_at column:
+
+CREATE OR REPLACE FUNCTION update_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+Then apply to every relevant table.
+
+---
+
+## Indexes to Create
+
+-- users
+CREATE INDEX idx_users_email ON users(email);
+
+-- profiles  
+CREATE INDEX idx_profiles_user_id ON profiles(user_id);
+CREATE INDEX idx_profiles_job_title ON profiles(job_title);
+
+-- job_listings
+CREATE INDEX idx_job_listings_company 
+  ON job_listings(company);
+CREATE INDEX idx_job_listings_source_score 
+  ON job_listings(source_score DESC);
+CREATE INDEX idx_job_listings_date_posted 
+  ON job_listings(date_posted DESC);
+CREATE INDEX idx_job_listings_is_active 
+  ON job_listings(is_active);
+CREATE INDEX idx_job_listings_scraped_at 
+  ON job_listings(scraped_at DESC);
+
+-- user_jobs
+CREATE INDEX idx_user_jobs_user_id 
+  ON user_jobs(user_id);
+CREATE INDEX idx_user_jobs_job_id 
+  ON user_jobs(job_id);
+CREATE INDEX idx_user_jobs_status 
+  ON user_jobs(user_id, status);
+
+-- evaluations
+CREATE INDEX idx_evaluations_user_id 
+  ON evaluations(user_id);
+CREATE INDEX idx_evaluations_job_id 
+  ON evaluations(job_id);
+CREATE INDEX idx_evaluations_grade 
+  ON evaluations(user_id, grade);
+
+-- cvs
+CREATE INDEX idx_cvs_user_id ON cvs(user_id);
+CREATE INDEX idx_cvs_job_id ON cvs(job_id);
+
+-- stories
+CREATE INDEX idx_stories_user_id ON stories(user_id);
+CREATE INDEX idx_stories_tags ON stories USING gin(tags);
+
+-- pending_urls
+CREATE INDEX idx_pending_urls_user_id 
+  ON pending_urls(user_id, status);
+
+-- search_cache
+CREATE INDEX idx_search_cache_expires 
+  ON search_cache(expires_at);
+
+-- queue_jobs
+CREATE INDEX idx_queue_jobs_user_id 
+  ON queue_jobs(user_id, status);
+
+-- usage_tracking
+CREATE INDEX idx_usage_tracking_user_month 
+  ON usage_tracking(user_id, month);
+
+---
+
+## Row Level Security Policies
+
+Enable RLS on every table except 
+job_listings (which is shared/public) 
+and cv_templates (which is public read).
+and search_cache (which is public).
+
+For every user-specific table apply:
+
+-- Users can only see their own rows
+CREATE POLICY "users_own_data" ON {table}
+  FOR ALL
+  USING (auth.uid() = user_id)
+  WITH CHECK (auth.uid() = user_id);
+
+For job_listings:
+-- Everyone can read job listings
+-- Only service role can insert/update
+CREATE POLICY "job_listings_public_read" 
+  ON job_listings FOR SELECT
+  USING (true);
+
+CREATE POLICY "job_listings_service_write"
+  ON job_listings FOR INSERT
+  WITH CHECK (auth.role() = 'service_role');
+
+For cv_templates:
+-- Everyone can read active templates
+-- Only service role can modify
+CREATE POLICY "cv_templates_public_read"
+  ON cv_templates FOR SELECT
+  USING (is_active = true);
+
+---
+
+## Seed Data
+
+After schema, add seed data for cv_templates:
+
+INSERT INTO cv_templates 
+  (name, description, tier_required, is_default)
+VALUES
+  ('Clean', 
+   'Minimal ATS-optimized template', 
+   'free', 
+   TRUE),
+  ('Professional', 
+   'Traditional format for corporate roles', 
+   'pro', 
+   FALSE),
+  ('Modern', 
+   'Contemporary design with strong typography', 
+   'pro', 
+   FALSE),
+  ('Executive', 
+   'Senior-level format emphasizing leadership', 
+   'teams', 
+   FALSE);
+
+Note: html_content is empty in seed data.
+It will be populated separately via admin.
+
+---
+
+## Output Format
+
+Output ONE complete SQL file.
+Put everything in this order:
+
+1. Comment header with project name and date
+2. Enable required extensions
+   (uuid-ossp, pgcrypto)
+3. Create updated_at trigger function
+4. Create all tables in dependency order
+   (tables with no foreign keys first)
+5. Create all indexes
+6. Enable RLS on all tables
+7. Create all RLS policies
+8. Insert seed data
+
+Make sure the entire file can be run 
+in one shot with zero errors.
+Test mentally for:
+- No forward references 
+  (reference tables created before they are needed)
+- No duplicate constraint names
+- No missing semicolons
+- Correct UUID syntax for Supabase
+
+Output only the SQL. No explanation.
+No markdown. No backticks.
+Just raw SQL ready to paste and run.

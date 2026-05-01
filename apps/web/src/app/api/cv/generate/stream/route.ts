@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
             if (done) break;
             controller.enqueue(value);
           }
-        } catch (e) {
+        } catch {
           // Stream interrupted
         } finally {
           controller.close();

@@ -62,8 +62,6 @@ export default function ProgressTracker({
           const isActive = state === 'active';
           const isCompleted = state === 'completed';
           const isError = state === 'error';
-          const isPending = state === 'pending';
-
           return (
             <div
               key={stage.id}

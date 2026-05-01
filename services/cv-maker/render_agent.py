@@ -134,6 +134,10 @@ def _certs_html(cv: StructuredCV) -> str:
     return f"<ul>{items}</ul>"
 
 
+def _languages_inline(languages: list[str]) -> str:
+    return " &nbsp;|&nbsp; ".join(_text(language) for language in languages)
+
+
 # ─── Template: Modern ────────────────────────────────────────────────────────
 
 def _render_modern(cv: StructuredCV) -> str:

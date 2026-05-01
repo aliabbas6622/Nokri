@@ -1,11 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { generateCVStream, type CVStageEvent, type CVResponse, type UserProfile, type JobObject } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { useCachedProfile } from '@/hooks/useCache';
-import { CVLabSkeleton, EmptyState } from '@/components/Skeleton';
+import { EmptyState } from '@/components/Skeleton';
 import ProgressTracker, { type ProgressStage } from '@/components/ProgressTracker';
 
 const DEFAULT_PROFILE: UserProfile = {
@@ -53,7 +52,7 @@ export default function CVLabPage() {
   // Sync cached profile
   useEffect(() => {
     if (cachedProfile) {
-      setUserProfile(cachedProfile);
+      queueMicrotask(() => setUserProfile(cachedProfile));
     }
   }, [cachedProfile]);
 

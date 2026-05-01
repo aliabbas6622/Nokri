@@ -46,8 +46,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Stream the response
-    const encoder = new TextEncoder();
     const stream = new ReadableStream({
       async start(controller) {
         const reader = response.body?.getReader();
@@ -62,7 +60,7 @@ export async function POST(request: NextRequest) {
             if (done) break;
             controller.enqueue(value);
           }
-        } catch (e) {
+        } catch {
           // Stream interrupted
         } finally {
           controller.close();

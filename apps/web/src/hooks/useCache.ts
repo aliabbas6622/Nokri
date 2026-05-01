@@ -32,23 +32,11 @@ if (typeof window !== 'undefined') {
  * Shows stale data with loading indicator until fresh data arrives.
  */
 export function useCachedJobs() {
-  const [jobs, setJobs] = useState<JobObject[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const initialDevBypass = checkDevBypass();
+  const skipDbRef = useRef(initialDevBypass);
+  const [jobs, setJobs] = useState<JobObject[]>(() => cache.get<JobObject[]>(cacheKeys.jobs) || []);
+  const [isLoading, setIsLoading] = useState(() => !initialDevBypass && !cache.get<JobObject[]>(cacheKeys.jobs));
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const skipDbRef = useRef(false);
-
-  // Get initial data from cache
-  useEffect(() => {
-    const cached = cache.get<JobObject[]>(cacheKeys.jobs);
-    if (cached) {
-      setJobs(cached);
-      setIsLoading(false);
-    }
-    skipDbRef.current = checkDevBypass();
-    if (skipDbRef.current) {
-      setIsLoading(false);
-    }
-  }, []);
 
   // Revalidate on mount and on window focus
   const revalidate = useCallback(async () => {
@@ -100,21 +88,10 @@ export function useCachedJobs() {
  * Hook for user profile with caching
  */
 export function useCachedProfile() {
-  const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const skipDbRef = useRef(false);
-
-  useEffect(() => {
-    const cached = cache.get<UserProfile>(cacheKeys.profile);
-    if (cached) {
-      setProfile(cached);
-      setIsLoading(false);
-    }
-    skipDbRef.current = checkDevBypass();
-    if (skipDbRef.current) {
-      setIsLoading(false);
-    }
-  }, []);
+  const initialDevBypass = checkDevBypass();
+  const skipDbRef = useRef(initialDevBypass);
+  const [profile, setProfile] = useState<UserProfile | null>(() => cache.get<UserProfile>(cacheKeys.profile) || null);
+  const [isLoading, setIsLoading] = useState(() => !initialDevBypass && !cache.get<UserProfile>(cacheKeys.profile));
 
   useEffect(() => {
     if (skipDbRef.current) return;
@@ -147,27 +124,22 @@ export function useCachedProfile() {
  * Hook for dashboard stats with caching
  */
 export function useCachedDashboard() {
+  const initialDevBypass = checkDevBypass();
+  const cachedStats = cache.get<{
+    totalJobs: number;
+    totalCVs: number;
+    trackingCount: number;
+    recentJobs: JobObject[];
+  }>(cacheKeys.dashboardStats);
+  const skipDbRef = useRef(initialDevBypass);
   const [stats, setStats] = useState({
-    totalJobs: 0,
-    totalCVs: 0,
-    trackingCount: 0,
-    recentJobs: [] as JobObject[],
+    totalJobs: cachedStats?.totalJobs || 0,
+    totalCVs: cachedStats?.totalCVs || 0,
+    trackingCount: cachedStats?.trackingCount || 0,
+    recentJobs: cachedStats?.recentJobs || [],
   });
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => !initialDevBypass && !cachedStats);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const skipDbRef = useRef(false);
-
-  useEffect(() => {
-    const cached = cache.get<typeof stats>(cacheKeys.dashboardStats);
-    if (cached) {
-      setStats(cached);
-      setIsLoading(false);
-    }
-    skipDbRef.current = checkDevBypass();
-    if (skipDbRef.current) {
-      setIsLoading(false);
-    }
-  }, []);
 
   const revalidate = useCallback(async () => {
     if (skipDbRef.current) return;

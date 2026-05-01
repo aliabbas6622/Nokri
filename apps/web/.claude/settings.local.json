@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m venv .venv)",
+      "Bash(.venv/Scripts/pip.exe install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(.venv/Scripts/python.exe -c \"from fastapi import FastAPI; print\\('fastapi OK'\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" --max-time 5 http://127.0.0.1:8000/discover -X POST -H \"Content-Type: application/json\" -d '{\"query\":\"test\"}')",
+      "Bash(tasklist /FI \"IMAGENAME eq python.exe\")",
+      "Bash(curl *)"
+    ]
+  }
+}

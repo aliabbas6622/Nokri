@@ -1,0 +1,711 @@
+# Nokri — Full System Performance & Efficiency Upgrade
+## Task for AI Coder Agent
+
+---
+
+## Context
+
+Nokri is a SaaS job search platform. The codebase 
+has these main parts:
+
+- Next.js frontend + API routes
+- Python FastAPI scraper microservice 
+  (services/scraper/)
+- 4-stage job discovery pipeline
+  (search → filter → scrape → structure)
+- Supabase (DB + Auth + Storage)
+- Trigger.dev (background jobs)
+- LiteLLM + Gemini 2.0 Flash (AI layer)
+
+The core problem right now is speed and efficiency.
+Users wait 3-5 minutes for job results.
+LLM calls are wasteful and slow.
+Nothing is cached.
+Everything runs sequentially.
+
+Fix all of this. This is a pure performance and 
+efficiency task. Do not add new features.
+Do not change any API interfaces or schemas.
+
+---
+
+## Fix 1 — Stream Results to Frontend
+### Priority: CRITICAL — Do this first
+
+This single change makes the product feel 10x faster
+without changing actual scraping speed.
+
+IN services/scraper/main.py:
+
+Replace the /discover endpoint with a streaming 
+version using Server-Sent Events:
+
+from fastapi.responses import StreamingResponse
+import json
+
+@app.post("/discover/stream")
+async def discover_stream(request: DiscoverRequest):
+  async def event_generator():
+    async for job in orchestrator.discover_streaming(
+      query=request.query,
+      location=request.location,
+      limit=request.limit
+    ):
+      yield f"data: {json.dumps(job)}\n\n"
+    yield "data: [DONE]\n\n"
+  
+  return StreamingResponse(
+    event_generator(),
+    media_type="text/event-stream",
+    headers={
+      "Cache-Control": "no-cache",
+      "X-Accel-Buffering": "no"
+    }
+  )
+
+Keep the original /discover endpoint working.
+Add /discover/stream as a new endpoint.
+
+IN services/scraper/agents/orchestrator.py:
+
+Add discover_streaming as an async generator:
+
+async def discover_streaming(
+  query: str,
+  location: str,
+  limit: int = 20
+):
+  # Stage 1 + 2 run first (fast — no scraping yet)
+  tagged_urls = await search_agent.search(
+    query, location, limit * 3
+  )
+  scored_urls = quality_filter.filter_and_rank(
+    tagged_urls, limit * 2
+  )
+  
+  # Stage 3+4 yield each job as soon as it's ready
+  # Don't wait for all jobs before yielding any
+  
+  structured_urls = [u for u in scored_urls 
+                     if u["is_structured"]]
+  unstructured_urls = [u for u in scored_urls 
+                       if not u["is_structured"]]
+  
+  # JobSpy results — yield immediately when ready
+  jobspy_jobs = await scrape_agent.scrape_structured(
+    query, location, limit
+  )
+  for job in jobspy_jobs:
+    yield job  # send to frontend immediately
+  
+  # Unstructured — yield each as it completes
+  async for job in scrape_agent.scrape_unstructured_stream(
+    unstructured_urls
+  ):
+    structured = await structure_agent.structure_one(job)
+    if structured:
+      yield structured  # send immediately, don't batch
+
+IN services/scraper/agents/scrape_agent.py:
+
+Add scrape_unstructured_stream as async generator:
+
+async def scrape_unstructured_stream(urls):
+  # Scrape each URL and yield result immediately
+  # Don't wait for all URLs to finish
+  tasks = [scrape_single(url) for url in urls]
+  for coro in asyncio.as_completed(tasks):
+    result = await coro
+    if result:
+      yield result
+
+IN services/scraper/agents/structure_agent.py:
+
+Add structure_one function for single job structuring:
+
+async def structure_one(raw_job: dict) -> dict | None:
+  # Same logic as existing structure() 
+  # but for a single job, not a batch
+  # Returns None if structuring fails
+
+IN app/api/pipeline/scan/route.ts (Next.js):
+
+Add a new route handler for streaming:
+
+export async function POST(req: Request) {
+  const { query, location, limit } = await req.json()
+  
+  const scraperResponse = await fetch(
+    `${SCRAPER_SERVICE_URL}/discover/stream`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, location, limit })
+    }
+  )
+  
+  // Forward the stream directly to the client
+  return new Response(scraperResponse.body, {
+    headers: {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache",
+    }
+  })
+}
+
+IN app/(dashboard)/discover/page.tsx:
+
+Update the search to consume the stream:
+
+async function searchJobs(query, location) {
+  setJobs([])
+  setLoading(true)
+  
+  const response = await fetch("/api/pipeline/scan", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query, location, limit: 20 })
+  })
+  
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    
+    const text = decoder.decode(value)
+    const lines = text.split("\n")
+    
+    for (const line of lines) {
+      if (line.startsWith("data: ")) {
+        const data = line.slice(6)
+        if (data === "[DONE]") {
+          setLoading(false)
+          break
+        }
+        try {
+          const job = JSON.parse(data)
+          // Add each job to UI as it arrives
+          setJobs(prev => [...prev, job])
+        } catch {}
+      }
+    }
+  }
+}
+
+Show a subtle loading indicator that says 
+"Finding jobs..." while stream is active.
+Each JobCard animates in as it arrives.
+Do not show a full-page spinner.
+
+---
+
+## Fix 2 — Full Async Concurrent Scraping
+### Priority: HIGH
+
+IN services/scraper/agents/scrape_agent.py:
+
+Replace all sequential scraping with concurrent 
+asyncio execution.
+
+Current (WRONG — sequential):
+for url in urls:
+  result = await scrape(url)
+  results.append(result)
+
+Replace with (CORRECT — concurrent):
+import asyncio
+
+# Run all scraping tasks simultaneously
+# Max 10 concurrent workers to avoid bans
+semaphore = asyncio.Semaphore(10)
+
+async def scrape_with_limit(url):
+  async with semaphore:
+    return await scrape_single(url)
+
+results = await asyncio.gather(
+  *[scrape_with_limit(url) for url in urls],
+  return_exceptions=True
+)
+
+# Filter out exceptions
+valid = [r for r in results 
+         if r and not isinstance(r, Exception)]
+
+Apply this pattern everywhere sequential scraping 
+exists in the codebase.
+
+Also replace Crawl4AI with Jina Reader API for 
+simple page fetching — much faster, no browser needed:
+
+async def fetch_with_jina(url: str) -> str:
+  jina_url = f"https://r.jina.ai/{url}"
+  async with httpx.AsyncClient(timeout=10) as client:
+    response = await client.get(
+      jina_url,
+      headers={"Accept": "text/plain"}
+    )
+    return response.text
+
+Use Jina Reader for 80% of pages.
+Only use Playwright when Jina returns empty content
+or when the page requires interaction.
+
+Priority order for fetching:
+1. Jina Reader API (fastest, free)
+2. Crawl4AI (medium speed, handles JS)
+3. Playwright (slowest, last resort)
+
+---
+
+## Fix 3 — Search Result Caching
+### Priority: HIGH
+
+IN Supabase, add this table via Prisma migration:
+
+search_cache:
+  id          uuid primary key
+  query       text not null
+  location    text not null  
+  results     jsonb not null
+  hit_count   integer default 0
+  cached_at   timestamp default now()
+  expires_at  timestamp not null
+
+unique constraint on (query_normalized, 
+                      location_normalized)
+
+IN services/scraper/agents/orchestrator.py:
+
+Before running the pipeline, check cache:
+
+async def discover_jobs(query, location, limit):
+  # Normalize for cache key
+  query_norm = query.lower().strip()
+  location_norm = location.lower().strip()
+  
+  # Check cache first
+  cached = await check_cache(query_norm, location_norm)
+  if cached:
+    await increment_hit_count(cached["id"])
+    return cached["results"][:limit]
+  
+  # Cache miss — run full pipeline
+  results = await run_full_pipeline(
+    query, location, limit
+  )
+  
+  # Store in cache for 6 hours
+  await store_cache(
+    query_norm, 
+    location_norm, 
+    results,
+    expires_at=now() + 6_hours
+  )
+  
+  return results
+
+In Next.js API route, also add a simple 
+in-memory cache layer using a Map with TTL:
+
+const cache = new Map()
+const CACHE_TTL = 1000 * 60 * 30  // 30 minutes
+
+function getCacheKey(query, location) {
+  return `${query.toLowerCase()}_${location.toLowerCase()}`
+}
+
+// Check in-memory before hitting scraper service
+// In-memory cache is per-server, Supabase cache 
+// is shared across all servers
+
+---
+
+## Fix 4 — Profile-Based Pre-fetching
+### Priority: MEDIUM
+
+When a user saves their profile for the first time 
+OR updates their job title/location:
+
+IN app/api/profile/route.ts (after saving profile):
+
+// After successful profile save:
+await triggerClient.sendEvent({
+  name: "profile.updated",
+  payload: {
+    userId: user.id,
+    jobTitle: profile.archetypes[0]?.name,
+    location: profile.compensation?.location
+  }
+})
+
+IN Trigger.dev, create a new job:
+
+client.defineJob({
+  id: "prefetch-jobs-on-profile-update",
+  name: "Pre-fetch jobs when profile updated",
+  version: "1.0.0",
+  trigger: eventTrigger({
+    name: "profile.updated"
+  }),
+  run: async (payload, io) => {
+    const { userId, jobTitle, location } = payload
+    
+    if (!jobTitle || !location) return
+    
+    await io.logger.info(
+      `Pre-fetching jobs for ${jobTitle} in ${location}`
+    )
+    
+    // Hit the scraper service to warm the cache
+    await fetch(
+      `${SCRAPER_SERVICE_URL}/discover`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          query: jobTitle,
+          location: location,
+          limit: 20
+        })
+      }
+    )
+    
+    await io.logger.info("Cache warmed successfully")
+  }
+})
+
+Result: When user opens Discover page after 
+setting up profile, results are already cached.
+Page loads in under 1 second.
+
+---
+
+## Fix 5 — LLM Call Optimization
+### Priority: MEDIUM
+
+IN services/scraper/agents/structure_agent.py:
+
+THREE optimizations to reduce LLM cost and latency:
+
+OPTIMIZATION 1 — Skip LLM for clean JobSpy data
+JobSpy already returns structured data.
+Never call an LLM on JobSpy results.
+Only call LLM for unstructured scraped content.
+Add a flag to track this:
+
+def needs_llm_structuring(job: dict) -> bool:
+  # JobSpy jobs have these fields populated
+  required = ["title", "company", "location", 
+              "job_url", "description"]
+  return not all(job.get(f) for f in required)
+
+OPTIMIZATION 2 — Increase batch size to 10
+Current batch size is 5 jobs per LLM call.
+Gemini 2.0 Flash has 1M token context window.
+Increase to 10 jobs per batch to halve LLM calls:
+
+BATCH_SIZE = 10  # was 5
+
+OPTIMIZATION 3 — Add LLM response caching
+Same JD text from the same URL should never 
+be structured twice. Cache LLM outputs by URL:
+
+llm_cache = {}  # in-memory, reset on restart
+
+async def structure_with_cache(raw_job):
+  url = raw_job.get("url", "")
+  if url and url in llm_cache:
+    return llm_cache[url]
+  
+  result = await call_llm(raw_job)
+  if url and result:
+    llm_cache[url] = result
+  
+  return result
+
+For production, move this cache to Redis or 
+Supabase after initial testing.
+
+---
+
+## Fix 6 — Database Query Optimization
+### Priority: MEDIUM
+
+IN prisma/schema.prisma:
+
+Add missing indexes that are definitely being 
+hit on every request:
+
+model jobs {
+  // Add these indexes:
+  @@index([userId, status])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([company, normalizedRole])
+}
+
+model pending_urls {
+  @@index([userId, source])
+}
+
+model search_cache {
+  @@index([expiresAt])  // for cleanup queries
+}
+
+IN lib/db/context-builder.ts:
+
+Replace multiple sequential DB queries with 
+parallel execution using Promise.all:
+
+Current (WRONG — sequential):
+const profile = await db.profiles.findFirst(...)
+const templates = await db.cv_templates.findMany(...)
+const stories = await db.stories.findMany(...)
+
+Replace with (CORRECT — parallel):
+const [profile, templates, stories] = await Promise.all([
+  db.profiles.findFirst({ where: { userId } }),
+  db.cv_templates.findMany({ 
+    where: { 
+      OR: [
+        { tierRequired: "free" },
+        { tierRequired: user.tier }
+      ]
+    }
+  }),
+  db.stories.findMany({ 
+    where: { userId },
+    take: 10,
+    orderBy: { createdAt: "desc" }
+  })
+])
+
+Apply Promise.all everywhere multiple DB queries 
+run in sequence throughout the entire codebase.
+
+---
+
+## Fix 7 — Frontend Performance
+### Priority: MEDIUM
+
+IN app/(dashboard)/discover/page.tsx:
+
+1. Add virtual scrolling for job results list
+   If more than 20 jobs, only render visible ones:
+   Use @tanstack/react-virtual for this.
+   npm install @tanstack/react-virtual
+
+2. Memoize JobCard components:
+   const JobCard = React.memo(({ job }) => {
+     // component code
+   })
+   This prevents re-rendering all cards when 
+   a new one streams in.
+
+3. Add skeleton loading states:
+   While stream is active show skeleton cards
+   for expected remaining results.
+   Skeleton cards = gray animated placeholder boxes
+   that match JobCard dimensions exactly.
+
+4. Debounce search input:
+   Don't fire search on every keystroke.
+   Wait 300ms after user stops typing.
+   
+   const debouncedSearch = useMemo(
+     () => debounce(handleSearch, 300),
+     []
+   )
+
+IN app/(dashboard)/layout.tsx:
+
+Add these Next.js performance optimizations:
+
+import { unstable_noStore as noStore } from "next/cache"
+
+// Prefetch dashboard routes on hover
+// Use next/link with prefetch={true} for all 
+// sidebar navigation links
+
+---
+
+## Fix 8 — Python Service Optimization
+### Priority: LOW
+
+IN services/scraper/main.py:
+
+1. Add response compression:
+   from fastapi.middleware.gzip import GZipMiddleware
+   app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+2. Add connection pooling for httpx:
+   # Create one shared client, not one per request
+   http_client = httpx.AsyncClient(
+     timeout=30,
+     limits=httpx.Limits(
+       max_connections=100,
+       max_keepalive_connections=20
+     )
+   )
+   
+   @app.on_event("startup")
+   async def startup():
+     app.state.http_client = http_client
+   
+   @app.on_event("shutdown")
+   async def shutdown():
+     await http_client.aclose()
+
+3. Add request timeout middleware:
+   from fastapi import Request
+   import asyncio
+   
+   @app.middleware("http")
+   async def timeout_middleware(request, call_next):
+     try:
+       return await asyncio.wait_for(
+         call_next(request), 
+         timeout=60.0  # 60s max per request
+       )
+     except asyncio.TimeoutError:
+       return JSONResponse(
+         {"error": "Request timeout"},
+         status_code=504
+       )
+
+4. Set worker count based on CPU:
+   In Dockerfile:
+   CMD ["uvicorn", "main:app", 
+        "--host", "0.0.0.0",
+        "--port", "8000",
+        "--workers", "4",
+        "--loop", "uvloop",
+        "--http", "httptools"]
+   
+   Install faster event loop:
+   pip install uvloop httptools
+
+---
+
+## Fix 9 — Add Performance Monitoring
+### Priority: LOW
+
+IN services/scraper/main.py:
+
+Add timing to every endpoint so we know 
+exactly where time is being spent:
+
+import time
+from functools import wraps
+
+def track_time(func):
+  @wraps(func)
+  async def wrapper(*args, **kwargs):
+    start = time.time()
+    result = await func(*args, **kwargs)
+    elapsed = time.time() - start
+    print(f"[PERF] {func.__name__}: {elapsed:.2f}s",
+          flush=True)
+    return result
+  return wrapper
+
+Apply @track_time decorator to:
+- search_agent.search()
+- quality_filter.filter_and_rank()
+- scrape_agent.scrape_structured()
+- scrape_agent.scrape_unstructured()
+- structure_agent.structure()
+- orchestrator.discover_jobs()
+
+Also track per-stage token usage:
+Print after every LLM call:
+print(f"[TOKENS] stage={stage} 
+       tokens={response.usage.total_tokens}",
+      flush=True)
+
+Add a /metrics endpoint:
+
+@app.get("/metrics")
+async def metrics():
+  return {
+    "cache_hits": cache_hit_counter,
+    "cache_misses": cache_miss_counter,
+    "avg_pipeline_time_seconds": avg_time,
+    "total_jobs_scraped": jobs_counter,
+    "total_llm_tokens_used": token_counter,
+    "jina_success_rate": jina_success_rate,
+    "playwright_fallback_rate": playwright_rate
+  }
+
+---
+
+## Expected Results After All Fixes
+
+Time to first result:  60s → 2-3s  (Fix 1)
+Full results time:     5min → 20s  (Fix 2)
+Repeat search time:    5min → <1s  (Fix 3)
+Profile search time:   5min → <1s  (Fix 4)
+LLM token usage:       -70%        (Fix 5)
+DB query time:         -50%        (Fix 6)
+Frontend re-renders:   -90%        (Fix 7)
+Server throughput:     3x          (Fix 8)
+
+---
+
+## Order of Implementation
+
+Do fixes in this exact order.
+Test after each fix before moving to next.
+Do not skip ahead.
+
+1. Fix 1 — Streaming (biggest UX impact)
+2. Fix 2 — Concurrent scraping (biggest speed impact)
+3. Fix 3 — Caching (biggest repeat-user impact)
+4. Fix 5 — LLM optimization (biggest cost impact)
+5. Fix 6 — DB indexes + parallel queries
+6. Fix 4 — Pre-fetching
+7. Fix 7 — Frontend performance
+8. Fix 8 — Python service tuning
+9. Fix 9 — Monitoring (do last, needs everything else)
+
+---
+
+## Do NOT Change
+
+- Any API endpoint URLs or request/response shapes
+- Database schema column names
+- Authentication logic
+- CV generation pipeline
+- Mode prompt files in modes/
+- Any Stripe or billing logic
+- Environment variable names
+
+The rest of the platform depends on these.
+Breaking them breaks everything.
+
+---
+
+## Done When
+
+Run this checklist:
+
+Performance checks:
+- [ ] First job result appears within 3 seconds 
+      of clicking Search
+- [ ] 10 jobs visible within 15 seconds
+- [ ] Searching same query twice returns 
+      instantly from cache
+- [ ] /metrics endpoint returns real numbers
+- [ ] No sequential DB queries remain in 
+      context-builder.ts
+
+Code quality checks:
+- [ ] No new TypeScript errors
+- [ ] No new Python errors  
+- [ ] All existing API endpoints still work
+- [ ] Auth still works
+- [ ] CV generation still works
+
+Show /metrics output after running a test 
+search to confirm token usage and timing.

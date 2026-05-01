@@ -13,6 +13,7 @@ from . import quality_filter
 from . import scrape_agent
 from . import ats_router
 from . import deduplicator
+from . import structure_agent
 
 # Stats
 ORCHESTRATOR_STATS = {
@@ -50,19 +51,21 @@ async def discover_jobs_streaming(query: str, location: str, limit: int = 20) ->
         yield {"stage": "filtering", "status": "complete", "message": f"Filtered to {len(scored_urls)} quality URLs", "count": len(scored_urls)}
         await asyncio.sleep(0.1)
 
-        # 3. Hybrid Scraping (ATS API > JobSpy > Fallback)
-        # 3A. JobSpy
+        # 3. Hybrid Scraping (ATS API > JobSpy > Fallback) - Run in parallel
         log_event("STAGE", {"stage": "scraping", "status": "running"})
         yield {"stage": "scraping", "status": "running", "message": "Scraping job details from multiple sources..."}
-        jobspy_results = await scrape_agent.scrape_structured(query, location, limit)
-        yield {"stage": "scraping", "status": "partial", "message": f"Got {len(jobspy_results)} structured results", "count": len(jobspy_results)}
-        await asyncio.sleep(0.1)
 
-        # 3B. Unstructured (Career pages + ATS APIs)
-        log_event("STAGE", {"stage": "scraping", "status": "running"})
-        yield {"stage": "scraping", "status": "running", "message": "Scraping career pages for additional listings..."}
+        # Prepare scraping tasks
         unstructured_urls = [u for u in scored_urls if not u["is_structured"]]
-        sgai_raw_results = await scrape_agent.scrape_unstructured(unstructured_urls)
+
+        # Run both scraping operations concurrently
+        jobspy_task = scrape_agent.scrape_structured(query, location, limit)
+        sgai_task = scrape_agent.scrape_unstructured(unstructured_urls)
+
+        # Wait for both to complete
+        jobspy_results, sgai_raw_results = await asyncio.gather(jobspy_task, sgai_task)
+
+        yield {"stage": "scraping", "status": "partial", "message": f"Got {len(jobspy_results)} structured results", "count": len(jobspy_results)}
         yield {"stage": "scraping", "status": "complete", "message": f"Scraping complete", "count": len(sgai_raw_results)}
         await asyncio.sleep(0.1)
 
@@ -117,3 +120,44 @@ async def discover_jobs(query: str, location: str, limit: int = 20) -> List[Dict
         if event.get("stage") == "done":
             result = event.get("jobs", [])
     return result
+
+
+async def discover_streaming(
+    query: str,
+    location: str,
+    limit: int = 20
+):
+    """
+    Stream results as they become available, rather than waiting for all to complete.
+    Yields each job immediately when ready.
+    """
+    # Stage 1 + 2 run first (fast — no scraping yet)
+    tagged_urls = await search_agent.search(
+        query, location, limit * 3
+    )
+    scored_urls = quality_filter.filter_and_rank(
+        tagged_urls, limit * 2
+    )
+
+    # Stage 3+4 yield each job as soon as it's ready
+    # Don't wait for all jobs before yielding any
+
+    structured_urls = [u for u in scored_urls
+                       if u["is_structured"]]
+    unstructured_urls = [u for u in scored_urls
+                         if not u["is_structured"]]
+
+    # JobSpy results — yield immediately when ready
+    jobspy_jobs = await scrape_agent.scrape_structured(
+        query, location, limit
+    )
+    for job in jobspy_jobs:
+        yield job  # send to frontend immediately
+
+    # Unstructured — yield each as it completes
+    async for job in scrape_agent.scrape_unstructured_stream(
+        unstructured_urls
+    ):
+        structured = await structure_agent.structure_one(job)
+        if structured:
+            yield structured  # send immediately, don't batch

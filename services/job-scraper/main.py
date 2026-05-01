@@ -6,9 +6,15 @@ FastAPI entry point with enhanced monitoring and strict validation.
 import os
 import sys
 import json
+
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 from agents import orchestrator
 from agents.token_tracker import tracker
@@ -93,11 +99,11 @@ async def discover(request: DiscoverRequest):
 @app.post("/discover/stream", dependencies=[Depends(require_internal_api_key)])
 async def discover_stream(request: DiscoverRequest):
     """
-    Streaming endpoint that yields NDJSON progress events.
+    Streaming endpoint that yields JSON events.
     """
     async def event_generator():
         try:
-            async for event in orchestrator.discover_jobs_streaming(
+            async for event in orchestrator.discover_streaming(
                 query=request.query,
                 location=request.location,
                 limit=request.limit

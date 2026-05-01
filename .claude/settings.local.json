@@ -1,33 +1,14 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx create-next-app@latest nokri-app --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes)",
-      "Bash(npm install *)",
-      "Bash(npm run *)",
       "Bash(pip install *)",
-      "Bash(python -c \"from tailor_agent import run_tailor_agent; print\\('tailor_agent OK'\\)\")",
-      "Bash(python -c \"from main import app; print\\('main OK'\\)\")",
       "Bash(python main.py)",
-      "Bash(curl *)",
-      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('Provider:', d.get\\('token_usage',{}\\).get\\('total_tokens','N/A'\\), 'tokens'\\); print\\('PDF length:', len\\(d.get\\('pdf_base64',''\\)\\), 'chars'\\); print\\('Template:', d.get\\('template_used'\\)\\)\")",
-      "Bash(mv orchestrator.py pipeline/)",
-      "Bash(mv cache.py pipeline/)",
-      "Bash(mv merger.py pipeline/)",
-      "Bash(mv glassdoor.py pipeline/scrapers/)",
-      "Bash(mv indeed.py pipeline/scrapers/)",
-      "Bash(python -c \"from pipeline.orchestrator import run_reviews_pipeline; print\\('orchestrator OK'\\)\")",
-      "Bash(python -c \"from Reviews.pipeline.orchestrator import run_reviews_pipeline; print\\('orchestrator OK'\\)\")",
-      "Bash(sed -i 's/^from models import/from ..models import/' indeed.py)",
-      "Bash(sed -i 's/^from config import/from ..config import/' indeed.py)",
-      "Bash(sed -i 's/^from models import/from ..models import/' blind.py)",
-      "Bash(sed -i 's/^from config import/from ..config import/' blind.py)",
-      "Bash(sed -i 's/^from models import/from ..models import/' levels.py)",
-      "Bash(python -c ' *)",
-      "Bash(python *)",
-      "Bash(claude mcp *)",
-      "Bash(npx skills *)",
-      "Bash(ln -s \"../.env\" \"CV maker/.env\")",
-      "Bash(ln -s \"../.env\" \"nokri-tools/.env\")"
+      "Bash(pip uninstall *)",
+      "Bash(git reset *)",
+      "Bash(git commit *)",
+      "Bash(grep -E \"\\\\.\\(py|txt|md\\)$\")",
+      "Bash(git fetch *)",
+      "Bash(git add *)"
     ]
   }
 }
